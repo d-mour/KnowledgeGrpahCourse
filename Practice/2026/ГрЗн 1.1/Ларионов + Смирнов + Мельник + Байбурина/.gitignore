@@ -1,0 +1,19 @@
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/.*-*/
+.env
+/.ontology-*/
+/ontology/.cache/
+/*.egg-info/
+*.py[cod]
+/build/
+/dist/
+
+# Generated knowledge graph and downloaded API snapshots
+/ontology/data-*.ttl
+/ontology/game.ttl
+/ontology/catalog-v001.xml
+/data/raw/
+/data/reports/embeddings/inferred-matchups.ttl

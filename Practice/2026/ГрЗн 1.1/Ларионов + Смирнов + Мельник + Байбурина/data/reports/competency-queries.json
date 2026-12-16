@@ -1,0 +1,1358 @@
+{
+  "triples": 599625,
+  "scope": "12 text examples, not complete game coverage",
+  "queries": {
+    "cq01": {
+      "question": "Кто контрит Фантом Лансера на миде?",
+      "cq": 1,
+      "parameters": {
+        "cq": 1,
+        "enemy": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/12",
+        "role": 2
+      },
+      "answers": [
+        {
+          "answer": "Позиция 2 (мид) против Phantom Lancer: Leshrac — Pulse Nova: Продолжительный урон по области против «Doppelganger, Juxtapose».",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5244",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5244/effect/SUSTAINED_AOE/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/SUSTAINED_AOE/GROUPED_UNITS",
+          "rule_status": "heuristic",
+          "evidence": "Creates waves of damaging energy around Leshrac, one per second, to damage nearby enemy units. Drains Leshrac's mana with each pulse.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+          ],
+          "conditions": [],
+          "mechanic_score": 5.473894,
+          "family": "units",
+          "contribution": 5.473894,
+          "hero": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/52",
+          "role": 2,
+          "score": 6.021612,
+          "mechanical_score": 6.074511,
+          "reverse_score": 0.3,
+          "reasons": [
+            {
+              "answer": "Leshrac — Pulse Nova: Продолжительный урон по области против «Doppelganger, Juxtapose».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5244",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5244/effect/SUSTAINED_AOE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/SUSTAINED_AOE/GROUPED_UNITS",
+              "rule_status": "heuristic",
+              "evidence": "Creates waves of damaging energy around Leshrac, one per second, to damage nearby enemy units. Drains Leshrac's mana with each pulse.",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+              ],
+              "target_abilities": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+              ],
+              "conditions": [],
+              "mechanic_score": 5.473894,
+              "family": "units",
+              "contribution": 5.473894
+            },
+            {
+              "answer": "Leshrac — Split Earth: Урон по области против «Doppelganger, Juxtapose».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5241",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5241/effect/AOE_DAMAGE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/AOE_DAMAGE/GROUPED_UNITS",
+              "rule_status": "heuristic",
+              "evidence": "Splits the earth under enemies. Deals damage and stuns for a short duration.",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+              ],
+              "target_abilities": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+              ],
+              "conditions": [],
+              "mechanic_score": 1.2,
+              "family": "units",
+              "contribution": 0.36
+            },
+            {
+              "answer": "Leshrac — Diabolic Edict: Урон по области против «Doppelganger, Juxtapose».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5242",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5242/effect/AOE_DAMAGE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/AOE_DAMAGE/GROUPED_UNITS",
+              "rule_status": "heuristic",
+              "evidence": "Saturates the area around Leshrac with magical explosions that deal pure damage to enemy units and buildings. The fewer units available to attack, the more damage those units will take.",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+              ],
+              "target_abilities": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+              ],
+              "conditions": [],
+              "mechanic_score": 1.2,
+              "family": "units",
+              "contribution": 0.108
+            },
+            {
+              "answer": "Leshrac — Split Earth: Оглушение против «Phantom Rush».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5241",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5241/effect/STUN/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/STUN/MOBILITY",
+              "rule_status": "heuristic",
+              "evidence": "Deals damage and stuns for a short duration.",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1221/effect/DASH/self/base"
+              ],
+              "target_abilities": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1221"
+              ],
+              "conditions": [],
+              "mechanic_score": 0.927416,
+              "family": "control",
+              "contribution": 0.092742
+            },
+            {
+              "answer": "Leshrac — Diabolic Edict: Чистый урон против «Высокая броня».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5242",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5242/effect/PURE_DAMAGE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/PURE_DAMAGE/HIGH_ARMOR",
+              "rule_status": "heuristic",
+              "evidence": "Pure",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/record/hero_feature_matrix/12/value/HIGH_ARMOR"
+              ],
+              "target_abilities": [],
+              "conditions": [],
+              "mechanic_score": 0.35,
+              "family": "armor-pressure",
+              "contribution": 0.035
+            },
+            {
+              "answer": "Leshrac — Split Earth: Магический урон против «Высокая броня».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5241",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5241/effect/MAGICAL_DAMAGE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/MAGICAL_DAMAGE/HIGH_ARMOR",
+              "rule_status": "heuristic",
+              "evidence": "Magical",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/record/hero_feature_matrix/12/value/HIGH_ARMOR"
+              ],
+              "target_abilities": [],
+              "conditions": [],
+              "mechanic_score": 0.125,
+              "family": "armor-pressure",
+              "contribution": 0.00375
+            },
+            {
+              "answer": "Leshrac — Pulse Nova: Магический урон против «Высокая броня».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5244",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5244/effect/MAGICAL_DAMAGE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/MAGICAL_DAMAGE/HIGH_ARMOR",
+              "rule_status": "heuristic",
+              "evidence": "Magical",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/record/hero_feature_matrix/12/value/HIGH_ARMOR"
+              ],
+              "target_abilities": [],
+              "conditions": [],
+              "mechanic_score": 0.125,
+              "family": "armor-pressure",
+              "contribution": 0.001125
+            }
+          ]
+        },
+        {
+          "answer": "Позиция 2 (мид) против Phantom Lancer: Sand King — Caustic Finale: Взрыв при смерти цели против «Doppelganger, Juxtapose».",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1226",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1226/effect/DEATH_EXPLOSION/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/DEATH_EXPLOSION/GROUPED_UNITS",
+          "rule_status": "heuristic",
+          "evidence": "Sand King's attacks inject a venom that causes enemy units to violently explode when they die that does a flat amount of damage and an additional amount based on the dying units max health.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+          ],
+          "conditions": [],
+          "mechanic_score": 4.08,
+          "family": "units",
+          "contribution": 4.08,
+          "hero": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/16",
+          "role": 2,
+          "score": 5.798714,
+          "mechanical_score": 6.051422,
+          "reverse_score": 1.3,
+          "reasons": [
+            {
+              "answer": "Sand King — Caustic Finale: Взрыв при смерти цели против «Doppelganger, Juxtapose».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1226",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1226/effect/DEATH_EXPLOSION/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/DEATH_EXPLOSION/GROUPED_UNITS",
+              "rule_status": "heuristic",
+              "evidence": "Sand King's attacks inject a venom that causes enemy units to violently explode when they die that does a flat amount of damage and an additional amount based on the dying units max health.",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+              ],
+              "target_abilities": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+              ],
+              "conditions": [],
+              "mechanic_score": 4.08,
+              "family": "units",
+              "contribution": 4.08
+            },
+            {
+              "answer": "Sand King — Epicenter: Продолжительный урон по области против «Doppelganger, Juxtapose».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5105",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5105/effect/SUSTAINED_AOE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/SUSTAINED_AOE/GROUPED_UNITS",
+              "rule_status": "heuristic",
+              "evidence": "After a cast point of %abilitycastpoint% seconds, Sand King sends a disturbance into the earth, causing it to shudder violently. All enemies caught within range will take damage and become slowed. Each subsequent pulse increases the radius of damage dealt.",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+              ],
+              "target_abilities": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+              ],
+              "conditions": [],
+              "mechanic_score": 4.08,
+              "family": "units",
+              "contribution": 1.224
+            },
+            {
+              "answer": "Sand King — Sand Storm: Продолжительный урон по области против «Doppelganger, Juxtapose».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5103",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5103/effect/SUSTAINED_AOE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/SUSTAINED_AOE/GROUPED_UNITS",
+              "rule_status": "heuristic",
+              "evidence": "Sand King creates a fearsome sandstorm that damages enemy units and grants Sand King Invisibility while he is in it. The effect ends when Sand King leaves the area.",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+              ],
+              "target_abilities": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+              ],
+              "conditions": [],
+              "mechanic_score": 3.870628,
+              "family": "units",
+              "contribution": 0.348357
+            },
+            {
+              "answer": "Sand King — Burrowstrike: Оглушение против «Phantom Rush».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5102",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5102/effect/STUN/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/STUN/MOBILITY",
+              "rule_status": "heuristic",
+              "evidence": "Sand King burrows into the ground and tunnels forward, damaging and stunning enemy units above him as he resurfaces.",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1221/effect/DASH/self/base"
+              ],
+              "target_abilities": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1221"
+              ],
+              "conditions": [],
+              "mechanic_score": 0.954303,
+              "family": "control",
+              "contribution": 0.381721
+            },
+            {
+              "answer": "Sand King — Caustic Finale: Магический урон против «Высокая броня».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1226",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1226/effect/MAGICAL_DAMAGE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/MAGICAL_DAMAGE/HIGH_ARMOR",
+              "rule_status": "heuristic",
+              "evidence": "Magical",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/record/hero_feature_matrix/12/value/HIGH_ARMOR"
+              ],
+              "target_abilities": [],
+              "conditions": [],
+              "mechanic_score": 0.125,
+              "family": "armor-pressure",
+              "contribution": 0.0125
+            },
+            {
+              "answer": "Sand King — Burrowstrike: Магический урон против «Высокая броня».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5102",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5102/effect/MAGICAL_DAMAGE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/MAGICAL_DAMAGE/HIGH_ARMOR",
+              "rule_status": "heuristic",
+              "evidence": "Magical",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/record/hero_feature_matrix/12/value/HIGH_ARMOR"
+              ],
+              "target_abilities": [],
+              "conditions": [],
+              "mechanic_score": 0.125,
+              "family": "armor-pressure",
+              "contribution": 0.00375
+            },
+            {
+              "answer": "Sand King — Sand Storm: Магический урон против «Высокая броня».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5103",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5103/effect/MAGICAL_DAMAGE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/MAGICAL_DAMAGE/HIGH_ARMOR",
+              "rule_status": "heuristic",
+              "evidence": "Magical",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/record/hero_feature_matrix/12/value/HIGH_ARMOR"
+              ],
+              "target_abilities": [],
+              "conditions": [],
+              "mechanic_score": 0.121591,
+              "family": "armor-pressure",
+              "contribution": 0.001094
+            }
+          ]
+        },
+        {
+          "answer": "Позиция 2 (мид) против Phantom Lancer: Earthshaker — Echo Slam: Усиление урона от количества целей против «Doppelganger, Juxtapose».",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5026",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5026/effect/BONUS_DAMAGE_PER_TARGET/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/BONUS_DAMAGE_PER_TARGET/GROUPED_UNITS",
+          "rule_status": "heuristic",
+          "evidence": "Shockwaves travel through the ground, damaging enemy units. Each enemy hit causes an echo to damage nearby units. Real heroes cause two echoes.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+          ],
+          "conditions": [],
+          "mechanic_score": 4.884002,
+          "family": "units",
+          "contribution": 4.884002,
+          "hero": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/7",
+          "role": 2,
+          "score": 5.345395,
+          "mechanical_score": 5.361427,
+          "reverse_score": 0.0,
+          "reasons": [
+            {
+              "answer": "Earthshaker — Echo Slam: Усиление урона от количества целей против «Doppelganger, Juxtapose».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5026",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5026/effect/BONUS_DAMAGE_PER_TARGET/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/BONUS_DAMAGE_PER_TARGET/GROUPED_UNITS",
+              "rule_status": "heuristic",
+              "evidence": "Shockwaves travel through the ground, damaging enemy units. Each enemy hit causes an echo to damage nearby units. Real heroes cause two echoes.",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+              ],
+              "target_abilities": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+              ],
+              "conditions": [],
+              "mechanic_score": 4.884002,
+              "family": "units",
+              "contribution": 4.884002
+            },
+            {
+              "answer": "Earthshaker — Fissure: Урон по области против «Doppelganger, Juxtapose».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5023",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5023/effect/AOE_DAMAGE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/AOE_DAMAGE/GROUPED_UNITS",
+              "rule_status": "heuristic",
+              "evidence": "Slams the ground with a mighty totem, creating an impassable ridge of stone while stunning and damaging enemy units along its line.",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+              ],
+              "target_abilities": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+              ],
+              "conditions": [],
+              "mechanic_score": 1.15931,
+              "family": "units",
+              "contribution": 0.347793
+            },
+            {
+              "answer": "Earthshaker — Fissure: Оглушение против «Phantom Rush».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5023",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5023/effect/STUN/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/STUN/MOBILITY",
+              "rule_status": "heuristic",
+              "evidence": "Slams the ground with a mighty totem, creating an impassable ridge of stone while stunning and damaging enemy units along its line.",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1221/effect/DASH/self/base"
+              ],
+              "target_abilities": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1221"
+              ],
+              "conditions": [],
+              "mechanic_score": 0.899726,
+              "family": "control",
+              "contribution": 0.089973
+            },
+            {
+              "answer": "Earthshaker — Aftershock: Оглушение против «Phantom Rush».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5025",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5025/effect/STUN/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/STUN/MOBILITY",
+              "rule_status": "heuristic",
+              "evidence": "Causes the earth to shake underfoot, adding additional damage and stuns to nearby enemy units when Earthshaker casts his abilities.",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1221/effect/DASH/self/base"
+              ],
+              "target_abilities": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/1221"
+              ],
+              "conditions": [],
+              "mechanic_score": 0.811002,
+              "family": "control",
+              "contribution": 0.02433
+            },
+            {
+              "answer": "Earthshaker — Fissure: Магический урон против «Высокая броня».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5023",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5023/effect/MAGICAL_DAMAGE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/MAGICAL_DAMAGE/HIGH_ARMOR",
+              "rule_status": "heuristic",
+              "evidence": "Magical",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/record/hero_feature_matrix/12/value/HIGH_ARMOR"
+              ],
+              "target_abilities": [],
+              "conditions": [],
+              "mechanic_score": 0.125,
+              "family": "armor-pressure",
+              "contribution": 0.0125
+            },
+            {
+              "answer": "Earthshaker — Echo Slam: Магический урон против «Высокая броня».",
+              "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5026",
+              "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5026/effect/MAGICAL_DAMAGE/enemy/base",
+              "kind": "ability",
+              "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/MAGICAL_DAMAGE/HIGH_ARMOR",
+              "rule_status": "heuristic",
+              "evidence": "Magical",
+              "target_facts": [
+                "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/record/hero_feature_matrix/12/value/HIGH_ARMOR"
+              ],
+              "target_abilities": [],
+              "conditions": [],
+              "mechanic_score": 0.094318,
+              "family": "armor-pressure",
+              "contribution": 0.00283
+            }
+          ]
+        }
+      ],
+      "missing_roles": [],
+      "status": "answered",
+      "notes": [],
+      "example_check_passed": true
+    },
+    "cq02": {
+      "question": "Почему Lion контрит Crystal Maiden?",
+      "cq": 2,
+      "parameters": {
+        "cq": 2,
+        "hero": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/26",
+        "enemy": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/5"
+      },
+      "answers": [
+        {
+          "answer": "Lion — Hex: Превращение против «Freezing Field». Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5045",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5045/effect/HEX/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/HEX/CHANNELING",
+          "rule_status": "heuristic",
+          "evidence": "Transforms an enemy unit into a harmless beast, with all special abilities disabled.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129/effect/CHANNELING/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129"
+          ],
+          "conditions": [
+            "Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё."
+          ],
+          "hero": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/26",
+          "enemy": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/5",
+          "mechanic_score": 2.612973,
+          "family": "control"
+        },
+        {
+          "answer": "Lion — Earth Spike: Оглушение против «Freezing Field». Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5044",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5044/effect/STUN/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/STUN/CHANNELING",
+          "rule_status": "heuristic",
+          "evidence": "Enemy units are hurled into the air, then are stunned and take damage when they fall.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129/effect/CHANNELING/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129"
+          ],
+          "conditions": [
+            "Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё."
+          ],
+          "hero": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/26",
+          "enemy": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/5",
+          "mechanic_score": 1.978166,
+          "family": "control"
+        }
+      ],
+      "missing_roles": [],
+      "status": "answered",
+      "notes": [],
+      "example_check_passed": true
+    },
+    "cq03": {
+      "question": "При каких условиях работает Shackleshot?",
+      "cq": 3,
+      "parameters": {
+        "cq": 3,
+        "subject": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130"
+      },
+      "answers": [
+        {
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130",
+          "conditions": [
+            "A unit or tree behind the target enables the full stun; otherwise only the short stun applies.",
+            "Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё.",
+            "This spell can shackle two enemies together, stunning them both.",
+            "Can shackle the target to an enemy unit or tree at most %shackle_distance% behind the target.",
+            "Shackleshot can be disjointed.",
+            "Shackleshot applies to all units and trees behind the target unit and grants Windranger bonus attack damage for each additional shackled unit and tree. Creeps and trees grant less bonus damage."
+          ],
+          "parameters": [
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/0",
+              "name": "fail_stun_duration",
+              "values": [
+                0.6
+              ],
+              "required_facet": null
+            },
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/1",
+              "name": "stun_duration",
+              "values": [
+                1.75,
+                2.25,
+                2.75,
+                3.25
+              ],
+              "required_facet": null
+            },
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/10",
+              "name": "AbilityCastPoint",
+              "values": [
+                0.15
+              ],
+              "required_facet": null
+            },
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/11",
+              "name": "AbilityManaCost",
+              "values": [
+                70,
+                80,
+                90,
+                100
+              ],
+              "required_facet": null
+            },
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/12",
+              "name": "AbilityCooldown",
+              "values": [
+                16,
+                14,
+                12,
+                10
+              ],
+              "required_facet": null
+            },
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/2",
+              "name": "shackle_distance",
+              "values": [
+                575
+              ],
+              "required_facet": null
+            },
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/3",
+              "name": "arrow_speed",
+              "values": [
+                1650
+              ],
+              "required_facet": null
+            },
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/4",
+              "name": "shackle_count",
+              "values": [
+                1
+              ],
+              "required_facet": null
+            },
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/5",
+              "name": "shackle_angle",
+              "values": [
+                23
+              ],
+              "required_facet": null
+            },
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/6",
+              "name": "bonus_damage_per_hero",
+              "values": [
+                0
+              ],
+              "required_facet": "windrunner_tangled"
+            },
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/7",
+              "name": "bonus_damage_per_other_pct",
+              "values": [
+                0
+              ],
+              "required_facet": "windrunner_tangled"
+            },
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/8",
+              "name": "damage_buff_duration",
+              "values": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "required_facet": "windrunner_tangled"
+            },
+            {
+              "uri": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5130/parameter/9",
+              "name": "AbilityCastRange",
+              "values": [
+                800
+              ],
+              "required_facet": null
+            }
+          ],
+          "answer": "Shackleshot: A unit or tree behind the target enables the full stun; otherwise only the short stun applies. Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё. This spell can shackle two enemies together, stunning them both. Can shackle the target to an enemy unit or tree at most %shackle_distance% behind the target. Shackleshot can be disjointed. Shackleshot applies to all units and trees behind the target unit and grants Windranger bonus attack damage for each additional shackled unit and tree. Creeps and trees grant less bonus damage. Параметры: fail_stun_duration=[0.6]; stun_duration=[1.75, 2.25, 2.75, 3.25]; AbilityCastPoint=[0.15]; AbilityManaCost=[70, 80, 90, 100]; AbilityCooldown=[16, 14, 12, 10]; shackle_distance=[575]; arrow_speed=[1650]; shackle_count=[1]; shackle_angle=[23]; bonus_damage_per_hero=[0]; bonus_damage_per_other_pct=[0]; damage_buff_duration=[0, 0, 0, 0]; AbilityCastRange=[800]"
+        }
+      ],
+      "missing_roles": [],
+      "status": "answered",
+      "notes": [],
+      "example_check_passed": true
+    },
+    "cq04": {
+      "question": "Чем прервать Freezing Field?",
+      "cq": 4,
+      "parameters": {
+        "cq": 4,
+        "subject": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129"
+      },
+      "answers": [
+        {
+          "answer": "Riki — Smoke Screen: Безмолвие против «Freezing Field». Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5142",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5142/effect/SILENCE/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/SILENCE/CHANNELING",
+          "rule_status": "heuristic",
+          "evidence": "Throws down a smoke bomb, silencing enemies and causing them to miss attacks.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129/effect/CHANNELING/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129"
+          ],
+          "conditions": [
+            "Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё."
+          ],
+          "mechanic_score": 3.30926,
+          "family": "control"
+        },
+        {
+          "answer": "Doom — Doom: Безмолвие против «Freezing Field». Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5342",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5342/effect/SILENCE/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/SILENCE/CHANNELING",
+          "rule_status": "heuristic",
+          "evidence": "Inflicts a curse that dispels an enemy and prevents them from casting spells or healing in any way, while taking damage over time.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129/effect/CHANNELING/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129"
+          ],
+          "conditions": [
+            "Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё."
+          ],
+          "mechanic_score": 3.159,
+          "family": "control"
+        },
+        {
+          "answer": "Medusa — Stone Gaze: Оглушение против «Freezing Field». Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5507",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5507/effect/STUN/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/STUN/CHANNELING",
+          "rule_status": "heuristic",
+          "evidence": "Petrified units are stunned, and take bonus physical attack damage.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129/effect/CHANNELING/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129"
+          ],
+          "conditions": [
+            "Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё."
+          ],
+          "mechanic_score": 2.959949,
+          "family": "control"
+        },
+        {
+          "answer": "Scythe of Vyse: Превращение против «Freezing Field». После активации эффекта предмета. Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/96",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/96/effect/HEX/enemy/active-1",
+          "kind": "item",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/HEX/CHANNELING",
+          "rule_status": "heuristic",
+          "evidence": "Active: Hex Turns a target unit into a harmless critter for %sheep_duration% seconds.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129/effect/CHANNELING/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129"
+          ],
+          "conditions": [
+            "После активации эффекта предмета.",
+            "Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё."
+          ],
+          "mechanic_score": 2.53,
+          "family": "control"
+        },
+        {
+          "answer": "Skull Basher: Оглушение против «Freezing Field». Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/143",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/143/effect/STUN/enemy/passive-1",
+          "kind": "item",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/STUN/CHANNELING",
+          "rule_status": "heuristic",
+          "evidence": "Passive: Bash Grants melee heroes a %bash_chance_melee%%% chance on hit to stun the target for %bash_duration% seconds and deal %bonus_chance_damage% bonus physical damage.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129/effect/CHANNELING/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129"
+          ],
+          "conditions": [
+            "Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё."
+          ],
+          "mechanic_score": 2.31,
+          "family": "control"
+        },
+        {
+          "answer": "Abyssal Blade: Оглушение против «Freezing Field». Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/208",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/208/effect/STUN/enemy/passive-2",
+          "kind": "item",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/STUN/CHANNELING",
+          "rule_status": "heuristic",
+          "evidence": "Passive: Bash Grants melee heroes a %bash_chance_melee%%% chance on hit to stun the target for %bash_duration% seconds and deal %bonus_chance_damage% bonus physical damage.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129/effect/CHANNELING/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5129"
+          ],
+          "conditions": [
+            "Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё."
+          ],
+          "mechanic_score": 2.013,
+          "family": "control"
+        }
+      ],
+      "missing_roles": [],
+      "status": "answered",
+      "notes": [],
+      "example_check_passed": true
+    },
+    "cq05": {
+      "question": "Что помогает против иллюзий ПЛ?",
+      "cq": 5,
+      "parameters": {
+        "cq": 5,
+        "enemy": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/12"
+      },
+      "answers": [
+        {
+          "answer": "Axe — Counter Helix: Урон по области в ответ на атаки против «Doppelganger, Juxtapose».",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5009",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5009/effect/ATTACK_TRIGGERED_AOE/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/ATTACK_TRIGGERED_AOE/GROUPED_UNITS",
+          "rule_status": "heuristic",
+          "evidence": "After a set number of attacks, Axe will perform a helix counter attack, dealing pure damage to all nearby enemies.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+          ],
+          "conditions": [],
+          "mechanic_score": 6.0,
+          "family": "units"
+        },
+        {
+          "answer": "Sven — Great Cleave: Рассекающий урон от атак ближнего боя против «Doppelganger, Juxtapose».",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5095",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5095/effect/CLEAVE_DAMAGE/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/CLEAVE_DAMAGE/GROUPED_UNITS",
+          "rule_status": "heuristic",
+          "evidence": "Sven strikes with great force, cleaving all nearby enemy units with his attack.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+          ],
+          "conditions": [],
+          "mechanic_score": 5.693451,
+          "family": "units"
+        },
+        {
+          "answer": "Leshrac — Pulse Nova: Продолжительный урон по области против «Doppelganger, Juxtapose».",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5244",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5244/effect/SUSTAINED_AOE/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/SUSTAINED_AOE/GROUPED_UNITS",
+          "rule_status": "heuristic",
+          "evidence": "Creates waves of damaging energy around Leshrac, one per second, to damage nearby enemy units. Drains Leshrac's mana with each pulse.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+          ],
+          "conditions": [],
+          "mechanic_score": 5.473894,
+          "family": "units"
+        },
+        {
+          "answer": "Radiance: Продолжительный урон по области против «Doppelganger, Juxtapose».",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/137",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/137/effect/SUSTAINED_AOE/enemy/base",
+          "kind": "item",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/SUSTAINED_AOE/GROUPED_UNITS",
+          "rule_status": "heuristic",
+          "evidence": "Toggle: Burn When active, scorches enemies for %aura_damage% magical damage per second. Illusions deal %aura_damage_illusions% magical damage per second. Radius: %aura_radius%",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+          ],
+          "conditions": [],
+          "mechanic_score": 4.08,
+          "family": "units"
+        },
+        {
+          "answer": "Meteor Hammer: Продолжительный урон по области против «Doppelganger, Juxtapose». После активации эффекта предмета.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/223",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/223/effect/SUSTAINED_AOE/enemy/active-1",
+          "kind": "item",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/SUSTAINED_AOE/GROUPED_UNITS",
+          "rule_status": "heuristic",
+          "evidence": "Active: Meteor Hammer CHANNELED - After a successful channel, summons a meteor that strikes a %impact_radius% AoE, stunning enemies for %stun_duration% seconds and dealing impact damage. Continues to deal damage over time to enemies units and buildings for %burn_duration% seconds. Non-building units are also slowed for %burn_slow%%% for the duration of the burn. Building Impact Damage: %impact_damage_buildings% Building Over Time Damage: %burn_dps_buildings% Non-Building Impact Damage: %impact_damage_units% Non-Building Over Time Damage: %burn_dps_units% Channel Duration: %max_duration% seconds. Landing Time: %land_time% seconds.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+          ],
+          "conditions": [
+            "После активации эффекта предмета."
+          ],
+          "mechanic_score": 4.08,
+          "family": "units"
+        },
+        {
+          "answer": "Scythe of Vyse: Противодействие иллюзиям против «Doppelganger, Juxtapose». После активации эффекта предмета.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/96",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/96/effect/ANTI_ILLUSION/enemy/active-1",
+          "kind": "item",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/ANTI_ILLUSION/ILLUSIONS",
+          "rule_status": "heuristic",
+          "evidence": "Instantly destroys illusions.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+          ],
+          "conditions": [
+            "После активации эффекта предмета."
+          ],
+          "mechanic_score": 3.9,
+          "family": "units"
+        }
+      ],
+      "missing_roles": [],
+      "status": "answered",
+      "notes": [],
+      "example_check_passed": true
+    },
+    "cq06": {
+      "question": "Чем обнаруживать невидимых противников?",
+      "cq": 6,
+      "parameters": {
+        "cq": 6
+      },
+      "answers": [
+        {
+          "answer": "Bloodseeker — Thirst: Обнаружение невидимости против «Невидимость». Здоровье врага ниже порога True Sight у Thirst.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5017",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5017/effect/DETECTION/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/DETECTION/INVISIBILITY",
+          "rule_status": "heuristic",
+          "evidence": "Bloodseeker is invigorated by the wounds of his enemies, gaining bonus movement speed when an enemy hero's health falls below %min_bonus_pct%%%, with the bonuses increasing as their health falls further. If an enemy hero's health falls below %invis_threshold_pct%%%, he will also gain vision and True Sight of that hero. Bonuses stack per hero. Unlocks max movement speed for Bloodseeker.",
+          "target_facts": [],
+          "target_abilities": [],
+          "conditions": [
+            "Здоровье врага ниже порога True Sight у Thirst."
+          ],
+          "mechanic_score": 3.5,
+          "family": "vision"
+        },
+        {
+          "answer": "Zeus — Lightning Bolt: Обнаружение невидимости против «Невидимость».",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5111",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5111/effect/DETECTION/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/DETECTION/INVISIBILITY",
+          "rule_status": "heuristic",
+          "evidence": "When cast, Lightning Bolt briefly provides unobstructed vision and True Sight around the target in a %sight_radius_night% radius.",
+          "target_facts": [],
+          "target_abilities": [],
+          "conditions": [],
+          "mechanic_score": 3.5,
+          "family": "vision"
+        },
+        {
+          "answer": "Slardar — Corrosive Haze: Обнаружение невидимости против «Невидимость».",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5117",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5117/effect/DETECTION/enemy/base",
+          "kind": "ability",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/DETECTION/INVISIBILITY",
+          "rule_status": "heuristic",
+          "evidence": "Reduces enemy armor to amplify physical damage and provides True Sight and vision of the targeted unit, revealing invisibility.",
+          "target_facts": [],
+          "target_abilities": [],
+          "conditions": [],
+          "mechanic_score": 3.5,
+          "family": "vision"
+        },
+        {
+          "answer": "Essence Distiller: Обнаружение невидимости против «Невидимость». После активации эффекта предмета.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/1852",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/1852/effect/DETECTION/enemy/active-1",
+          "kind": "item",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/DETECTION/INVISIBILITY",
+          "rule_status": "heuristic",
+          "evidence": "When on enemies, deals %soul_damage_amount% damage per second and provides True Sight over them and shares their vision with the wearer's team.",
+          "target_facts": [],
+          "target_abilities": [],
+          "conditions": [
+            "После активации эффекта предмета."
+          ],
+          "mechanic_score": 3.5,
+          "family": "vision"
+        },
+        {
+          "answer": "Gem of True Sight: Обнаружение невидимости против «Невидимость».",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/30",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/30/effect/DETECTION/enemy/passive-2",
+          "kind": "item",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/DETECTION/INVISIBILITY",
+          "rule_status": "heuristic",
+          "evidence": "Passive: True Sight Grants the ability to see invisible units and wards to any allied vision within %radius% range of its carrier.",
+          "target_facts": [],
+          "target_abilities": [],
+          "conditions": [],
+          "mechanic_score": 3.5,
+          "family": "vision"
+        },
+        {
+          "answer": "Sentry Ward: Обнаружение невидимости против «Невидимость».",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/43",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/43/effect/DETECTION/enemy/base",
+          "kind": "item",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/DETECTION/INVISIBILITY",
+          "rule_status": "heuristic",
+          "evidence": "Use: Plant Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a %true_sight_range% radius.",
+          "target_facts": [],
+          "target_abilities": [],
+          "conditions": [],
+          "mechanic_score": 3.5,
+          "family": "vision"
+        }
+      ],
+      "missing_roles": [],
+      "status": "answered",
+      "notes": [],
+      "example_check_passed": true
+    },
+    "cq07": {
+      "question": "Какие эффекты Lion можно снять развеиванием?",
+      "cq": 7,
+      "parameters": {
+        "cq": 7,
+        "enemy": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/26"
+      },
+      "answers": [
+        {
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5044",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5044/effect/STUN/enemy/base",
+          "cleanser": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5494",
+          "required": "Strong",
+          "scope": "self",
+          "conditions": [
+            "Проверить возможность применения под этим контролем; обычное нажатие предмета не гарантируется."
+          ],
+          "evidence": "Enemy units are hurled into the air, then are stunned and take damage when they fall.",
+          "answer": "Earth Spike: Dark Pact — сильное развеивание (на себе). Проверить возможность применения под этим контролем; обычное нажатие предмета не гарантируется."
+        },
+        {
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5044",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5044/effect/STUN/enemy/base",
+          "cleanser": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5586",
+          "required": "Strong",
+          "scope": "ally",
+          "conditions": [],
+          "evidence": "Enemy units are hurled into the air, then are stunned and take damage when they fall.",
+          "answer": "Earth Spike: Aphotic Shield — сильное развеивание (на союзнике)."
+        },
+        {
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5044",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5044/effect/STUN/enemy/base",
+          "cleanser": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5596",
+          "required": "Strong",
+          "scope": "ally",
+          "conditions": [],
+          "evidence": "Enemy units are hurled into the air, then are stunned and take damage when they fall.",
+          "answer": "Earth Spike: Press The Attack — сильное развеивание (на союзнике)."
+        },
+        {
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5045",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5045/effect/HEX/enemy/base",
+          "cleanser": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5494",
+          "required": "Strong",
+          "scope": "self",
+          "conditions": [
+            "Проверить возможность применения под этим контролем; обычное нажатие предмета не гарантируется."
+          ],
+          "evidence": "Transforms an enemy unit into a harmless beast, with all special abilities disabled.",
+          "answer": "Hex: Dark Pact — сильное развеивание (на себе). Проверить возможность применения под этим контролем; обычное нажатие предмета не гарантируется."
+        },
+        {
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5045",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5045/effect/HEX/enemy/base",
+          "cleanser": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5586",
+          "required": "Strong",
+          "scope": "ally",
+          "conditions": [],
+          "evidence": "Transforms an enemy unit into a harmless beast, with all special abilities disabled.",
+          "answer": "Hex: Aphotic Shield — сильное развеивание (на союзнике)."
+        },
+        {
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5045",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5045/effect/HEX/enemy/base",
+          "cleanser": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5596",
+          "required": "Strong",
+          "scope": "ally",
+          "conditions": [],
+          "evidence": "Transforms an enemy unit into a harmless beast, with all special abilities disabled.",
+          "answer": "Hex: Press The Attack — сильное развеивание (на союзнике)."
+        }
+      ],
+      "missing_roles": [],
+      "status": "answered",
+      "notes": [],
+      "example_check_passed": true
+    },
+    "cq08": {
+      "question": "Какие способности Beastmaster проходят сквозь BKB?",
+      "cq": 8,
+      "parameters": {
+        "cq": 8,
+        "enemy": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/38",
+        "item": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/116"
+      },
+      "answers": [
+        {
+          "ability": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5177",
+          "pierces": true,
+          "answer": "Primal Roar: проходит сквозь невосприимчивость к эффектам."
+        }
+      ],
+      "missing_roles": [],
+      "status": "answered",
+      "notes": [],
+      "example_check_passed": true
+    },
+    "cq09": {
+      "question": "Что купить Anti-Mage на керри против ПЛ в середине игры?",
+      "cq": 9,
+      "parameters": {
+        "cq": 9,
+        "hero": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/1",
+        "enemy": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/12",
+        "role": 1,
+        "phase": "mid"
+      },
+      "answers": [
+        {
+          "answer": "Для Anti-Mage: Battle Fury: Рассекающий урон от атак ближнего боя против «Doppelganger, Juxtapose». Cleave требует атак ближнего боя.",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/145",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/145/effect/CLEAVE_DAMAGE/enemy/reviewed-passive",
+          "kind": "item",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/CLEAVE_DAMAGE/GROUPED_UNITS",
+          "rule_status": "heuristic",
+          "evidence": "Active: Chop Tree Destroy a target tree. Passive: Quell Increases attack damage against non-hero units by %quelling_bonus% for melee heroes, and %quelling_bonus_ranged% for ranged. Passive: Cleave Deals %cleave_damage_percent%%% of attack damage as physical damage in a cone up to %cleave_distance% around the target. Deals %cleave_damage_percent_creep%%% against creeps. (Melee Only)",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/CREATES_ILLUSIONS/area/base",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067/effect/ILLUSION_DEPENDENCE/self/base"
+          ],
+          "target_abilities": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5066",
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5067"
+          ],
+          "conditions": [
+            "Cleave требует атак ближнего боя."
+          ],
+          "item": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/145",
+          "priority": 3,
+          "mechanic_score": 3.4272,
+          "family": "units"
+        }
+      ],
+      "missing_roles": [],
+      "status": "answered",
+      "notes": [],
+      "example_check_passed": true
+    },
+    "cq10": {
+      "question": "Какие уязвимости Lion компенсировать предметами в начале игры?",
+      "cq": 10,
+      "parameters": {
+        "cq": 10,
+        "hero": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/26",
+        "phase": "early"
+      },
+      "answers": [
+        {
+          "answer": "Для Lion: Buckler: Повышение брони против «Низкая броня».",
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/86",
+          "effect": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/86/effect/ARMOR_BUFF/self/passive-1",
+          "kind": "item",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/ARMOR_BUFF/LOW_ARMOR",
+          "rule_status": "heuristic",
+          "evidence": "Passive: Buckler Aura Grants %bonus_aoe_armor% armor to allied player units.",
+          "target_facts": [
+            "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/record/hero_feature_matrix/26/value/LOW_ARMOR"
+          ],
+          "target_abilities": [],
+          "conditions": [],
+          "item": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/86",
+          "priority": 3,
+          "mechanic_score": 1.0,
+          "family": "compensation"
+        }
+      ],
+      "missing_roles": [],
+      "status": "answered",
+      "notes": [],
+      "example_check_passed": true
+    },
+    "cq11": {
+      "question": "Как Lion контрит Crystal Maiden, если у противника активный BKB?",
+      "cq": 11,
+      "parameters": {
+        "cq": 11,
+        "hero": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/26",
+        "enemy": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/5",
+        "item": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/116",
+        "active": true
+      },
+      "answers": [
+        {
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5044",
+          "item": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/116",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/STUN/CHANNELING",
+          "active": true,
+          "pierces": false,
+          "answer": "Earth Spike против Black King Bar: Активный эффект предмета ограничивает это противодействие; явного обхода в графе нет. Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё."
+        },
+        {
+          "source": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5045",
+          "item": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/116",
+          "rule": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/counter-rule/HEX/CHANNELING",
+          "active": true,
+          "pierces": false,
+          "answer": "Hex против Black King Bar: Активный эффект предмета ограничивает это противодействие; явного обхода в графе нет. Невосприимчивость цели: проверить, проходит ли конкретный эффект сквозь неё."
+        }
+      ],
+      "missing_roles": [],
+      "status": "answered",
+      "notes": [],
+      "example_check_passed": true
+    },
+    "cq12": {
+      "question": "Что Shard меняет у Morphling?",
+      "cq": 12,
+      "parameters": {
+        "cq": 12,
+        "hero": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/hero/10",
+        "item": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/item/609",
+        "upgrade": "shard"
+      },
+      "answers": [
+        {
+          "ability": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5055",
+          "upgrade": "shard",
+          "evidence": "Morphling can shift attributes while stunned. Reduces mana cost.",
+          "parameters": [
+            {
+              "parameter": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5055/parameter/2",
+              "name": "mana_cost",
+              "base": [
+                10
+              ],
+              "upgraded": [
+                50
+              ]
+            },
+            {
+              "parameter": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5055/parameter/3",
+              "name": "castable_while_stunned",
+              "base": [
+                0
+              ],
+              "upgraded": [
+                1
+              ]
+            }
+          ],
+          "grants_ability": false,
+          "answer": "Attribute Shift (Agility Gain), shard: Morphling can shift attributes while stunned. Reduces mana cost. mana_cost: база [10], ряд shard [50]; castable_while_stunned: база [0], ряд shard [1]. Итоговое значение не рассчитано: ряд улучшения может задавать модификатор."
+        },
+        {
+          "ability": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5056",
+          "upgrade": "shard",
+          "evidence": "Morphling can shift attributes while stunned. Reduces mana cost.",
+          "parameters": [
+            {
+              "parameter": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5056/parameter/2",
+              "name": "mana_cost",
+              "base": [
+                10
+              ],
+              "upgraded": [
+                50
+              ]
+            },
+            {
+              "parameter": "https://github.com/vladlenblch/dota2-counterpick-knowledge-graph/resource/ability/5056/parameter/3",
+              "name": "castable_while_stunned",
+              "base": [
+                0
+              ],
+              "upgraded": [
+                1
+              ]
+            }
+          ],
+          "grants_ability": false,
+          "answer": "Attribute Shift (Strength Gain), shard: Morphling can shift attributes while stunned. Reduces mana cost. mana_cost: база [10], ряд shard [50]; castable_while_stunned: база [0], ряд shard [1]. Итоговое значение не рассчитано: ряд улучшения может задавать модификатор."
+        }
+      ],
+      "missing_roles": [],
+      "status": "answered",
+      "notes": [],
+      "example_check_passed": true
+    }
+  }
+}
