@@ -1,0 +1,428 @@
+{
+  "demo_missing_pets": [
+    {
+      "listing": "https://example.org/rental-kg#D02"
+    },
+    {
+      "listing": "https://example.org/rental-kg#D05"
+    },
+    {
+      "listing": "https://example.org/rental-kg#D08"
+    },
+    {
+      "listing": "https://example.org/rental-kg#D11"
+    }
+  ],
+  "demo_pet_budget": [
+    {
+      "listing": "https://example.org/rental-kg#D12",
+      "rent": "30000",
+      "metroDistanceM": "278.87121346328917"
+    }
+  ],
+  "demo_shop_park": [
+    {
+      "listing": "https://example.org/rental-kg#D04"
+    },
+    {
+      "listing": "https://example.org/rental-kg#D05"
+    },
+    {
+      "listing": "https://example.org/rental-kg#D06"
+    },
+    {
+      "listing": "https://example.org/rental-kg#D07"
+    },
+    {
+      "listing": "https://example.org/rental-kg#D09"
+    },
+    {
+      "listing": "https://example.org/rental-kg#D10"
+    },
+    {
+      "listing": "https://example.org/rental-kg#D11"
+    },
+    {
+      "listing": "https://example.org/rental-kg#D12"
+    }
+  ],
+  "real_budget": [
+    {
+      "listing": "https://example.org/rental-kg#R02",
+      "rent": "33500"
+    }
+  ],
+  "real_initial_payment": [
+    {
+      "listing": "https://example.org/rental-kg#R02",
+      "knownInitial": "33500"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R04",
+      "knownInitial": "175000"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R05",
+      "knownInitial": "120000"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R06",
+      "knownInitial": "112500"
+    }
+  ],
+  "real_metro_walk": [
+    {
+      "listing": "https://example.org/rental-kg#E128027065",
+      "station": "https://www.openstreetmap.org/node/88803981",
+      "seconds": "627.4233117001312",
+      "withinLimit": "true"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E128027065",
+      "station": "https://www.openstreetmap.org/node/88802787",
+      "seconds": "1310.825195749199",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E128027065",
+      "station": "https://www.openstreetmap.org/node/88833360",
+      "seconds": "1810.0870158712885",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E128027065",
+      "station": "https://www.openstreetmap.org/node/2036840002",
+      "seconds": "1924.911290662206",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E128027065",
+      "station": "https://www.openstreetmap.org/node/88833366",
+      "seconds": "2004.0544359201072",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E128027065",
+      "station": "https://www.openstreetmap.org/node/91264383",
+      "seconds": "3499.7924986979215",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E128027065",
+      "station": "https://www.openstreetmap.org/node/2468455392",
+      "seconds": "4805.889093165148",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E129891108",
+      "station": "https://www.openstreetmap.org/node/88833366",
+      "seconds": "430.32348351287766",
+      "withinLimit": "true"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E129891108",
+      "station": "https://www.openstreetmap.org/node/88833360",
+      "seconds": "638.0046413681192",
+      "withinLimit": "true"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E129891108",
+      "station": "https://www.openstreetmap.org/node/88802787",
+      "seconds": "1094.694222228497",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E129891108",
+      "station": "https://www.openstreetmap.org/node/88803981",
+      "seconds": "1138.1309618827504",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E129891108",
+      "station": "https://www.openstreetmap.org/node/91264383",
+      "seconds": "2112.2614404100227",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E129891108",
+      "station": "https://www.openstreetmap.org/node/2036840002",
+      "seconds": "2777.7369629990762",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E129891108",
+      "station": "https://www.openstreetmap.org/node/2468455392",
+      "seconds": "3271.7232551387738",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E132735378",
+      "station": "https://www.openstreetmap.org/node/88802787",
+      "seconds": "442.81179411724105",
+      "withinLimit": "true"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E132735378",
+      "station": "https://www.openstreetmap.org/node/88833366",
+      "seconds": "813.1424962283595",
+      "withinLimit": "true"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E132735378",
+      "station": "https://www.openstreetmap.org/node/88803981",
+      "seconds": "1056.2780337624213",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E132735378",
+      "station": "https://www.openstreetmap.org/node/88833360",
+      "seconds": "1189.2348396150144",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E132735378",
+      "station": "https://www.openstreetmap.org/node/2036840002",
+      "seconds": "2151.7121420402786",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E132735378",
+      "station": "https://www.openstreetmap.org/node/91264383",
+      "seconds": "2171.880084293112",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E132735378",
+      "station": "https://www.openstreetmap.org/node/2468455392",
+      "seconds": "3784.25685536968",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E146482554",
+      "station": "https://www.openstreetmap.org/node/88803981",
+      "seconds": "534.1828164693823",
+      "withinLimit": "true"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E146482554",
+      "station": "https://www.openstreetmap.org/node/88802787",
+      "seconds": "1200.103255240952",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E146482554",
+      "station": "https://www.openstreetmap.org/node/2036840002",
+      "seconds": "1668.4004612947915",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E146482554",
+      "station": "https://www.openstreetmap.org/node/88833360",
+      "seconds": "1873.2964678250237",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E146482554",
+      "station": "https://www.openstreetmap.org/node/88833366",
+      "seconds": "1893.3324954118593",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E146482554",
+      "station": "https://www.openstreetmap.org/node/91264383",
+      "seconds": "3389.070558189673",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E146482554",
+      "station": "https://www.openstreetmap.org/node/2468455392",
+      "seconds": "4712.648597934398",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E64293061",
+      "station": "https://www.openstreetmap.org/node/88803981",
+      "seconds": "491.2094693712499",
+      "withinLimit": "true"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E64293061",
+      "station": "https://www.openstreetmap.org/node/88802787",
+      "seconds": "1050.097152020254",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E64293061",
+      "station": "https://www.openstreetmap.org/node/2036840002",
+      "seconds": "1612.7842751354387",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E64293061",
+      "station": "https://www.openstreetmap.org/node/88833366",
+      "seconds": "1752.4742240561495",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E64293061",
+      "station": "https://www.openstreetmap.org/node/88833360",
+      "seconds": "1815.7001039570055",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E64293061",
+      "station": "https://www.openstreetmap.org/node/91264383",
+      "seconds": "3248.2122868339634",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E64293061",
+      "station": "https://www.openstreetmap.org/node/2468455392",
+      "seconds": "4654.29980924285",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R04",
+      "station": "https://www.openstreetmap.org/node/88833366",
+      "seconds": "920.7829789407035",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R04",
+      "station": "https://www.openstreetmap.org/node/91264383",
+      "seconds": "1148.9349596093512",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R04",
+      "station": "https://www.openstreetmap.org/node/88833360",
+      "seconds": "1296.105295116492",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R04",
+      "station": "https://www.openstreetmap.org/node/88802787",
+      "seconds": "1835.7245778468475",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R04",
+      "station": "https://www.openstreetmap.org/node/88803981",
+      "seconds": "2224.6478755876183",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R04",
+      "station": "https://www.openstreetmap.org/node/2468455392",
+      "seconds": "2258.9243805149113",
+      "withinLimit": "false"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R04",
+      "station": "https://www.openstreetmap.org/node/2036840002",
+      "seconds": "3436.7442551211566",
+      "withinLimit": "false"
+    }
+  ],
+  "real_sources": [
+    {
+      "listing": "https://example.org/rental-kg#E128027065",
+      "observedOn": "2026-11-26",
+      "sourceUrl": "https://ecoton.spb.ru/detal-object.html?itemid=128027065"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E129891108",
+      "observedOn": "2026-11-26",
+      "sourceUrl": "https://ecoton.spb.ru/detal-object.html?itemid=129891108"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E132735378",
+      "observedOn": "2026-11-26",
+      "sourceUrl": "https://ecoton.spb.ru/detal-object.html?itemid=132735378"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E146482554",
+      "observedOn": "2026-11-26",
+      "sourceUrl": "https://ecoton.spb.ru/detal-object.html?itemid=146482554"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E64293061",
+      "observedOn": "2026-11-26",
+      "sourceUrl": "https://ecoton.spb.ru/detal-object.html?itemid=64293061"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R01",
+      "observedOn": "2026-10-22",
+      "sourceUrl": "https://realty.yandex.ru/offer/5227535735060667195/"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R02",
+      "observedOn": "2026-10-22",
+      "sourceUrl": "https://realty.yandex.ru/offer/5467258361881462548/"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R03",
+      "observedOn": "2026-10-22",
+      "sourceUrl": "https://realty.yandex.ru/offer/4744575448774797879/"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R04",
+      "observedOn": "2026-10-22",
+      "sourceUrl": "https://realty.yandex.ru/offer/1544554545513061376/"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R05",
+      "observedOn": "2026-10-22",
+      "sourceUrl": "https://realty.yandex.ru/offer/8162702168070170624/"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R06",
+      "observedOn": "2026-10-22",
+      "sourceUrl": "https://realty.yandex.ru/offer/8560687234450187520/"
+    }
+  ],
+  "real_space_floor": [
+    {
+      "listing": "https://example.org/rental-kg#E128027065",
+      "area": "229.00",
+      "rooms": "5",
+      "floor": "8",
+      "floorsTotal": "9"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E129891108",
+      "area": "49.30",
+      "rooms": "2",
+      "floor": "1",
+      "floorsTotal": "5"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E132735378",
+      "area": "99.60",
+      "rooms": "3",
+      "floor": "2",
+      "floorsTotal": "3"
+    },
+    {
+      "listing": "https://example.org/rental-kg#E146482554",
+      "area": "114.00",
+      "rooms": "3",
+      "floor": "2",
+      "floorsTotal": "4"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R01",
+      "area": "44.5",
+      "rooms": "2",
+      "floor": "7",
+      "floorsTotal": "20"
+    },
+    {
+      "listing": "https://example.org/rental-kg#R04",
+      "area": "54.7",
+      "rooms": "2",
+      "floor": "1",
+      "floorsTotal": "5"
+    }
+  ]
+}
