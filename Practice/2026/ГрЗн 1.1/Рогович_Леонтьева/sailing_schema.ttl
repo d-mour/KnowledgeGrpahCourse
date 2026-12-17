@@ -1,0 +1,98 @@
+@prefix :     <http://example.org/sailing-ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/sailing-ontology> a owl:Ontology ;
+    rdfs:label "Онтология зависимости ходовых характеристик спортивных парусных яхт от условий ветра"@ru ;
+    rdfs:comment "Данные: ORC ALL2019 (jieter/orc-data), классы J/70 и SB20. Скорости - расчётные прогнозы VPP, а не измерения на воде."@ru .
+
+### Classes
+:SailingYacht a owl:Class ; rdfs:label "Парусная яхта"@ru ; rdfs:comment "Конкретная яхта (экземпляр), а не тип."@ru .
+:SportKeelboat a owl:Class ; rdfs:subClassOf :SailingYacht ; rdfs:label "Спортивная килевая яхта"@ru .
+:J70 a owl:Class ; rdfs:subClassOf :SportKeelboat ; rdfs:label "Яхта класса J/70"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasORCRecord ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :ORCRecord ] .
+:SB20 a owl:Class ; rdfs:subClassOf :SportKeelboat ; rdfs:label "Яхта класса SB20"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasORCRecord ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :ORCRecord ] .
+:J70 owl:disjointWith :SB20 .
+:ORCRecord a owl:Class ; rdfs:label "Запись ORC"@ru ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasDataSource ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :DataSource ]  .
+:PolarPoint a owl:Class ; rdfs:label "Полярная точка"@ru ; rdfs:comment "Прогнозная скорость яхты при одной паре TWS и TWA."@ru .
+:VMGResult a owl:Class ; rdfs:label "Результат VMG"@ru ; rdfs:comment "Оптимальные углы и VMG при одной TWS."@ru .
+:DataSource a owl:Class ; rdfs:label "Источник данных"@ru .
+:SpeedStatistic a owl:Class ; rdfs:label "Статистика скорости по классу яхт"@ru ;
+    rdfs:comment "Производный уровень: статистика boatSpeed по всем яхтам класса при одной паре TWS и TWA. Считается скриптом из PolarPoint, не заменяет индивидуальные данные яхт."@ru .
+[] a owl:AllDisjointClasses ; owl:members ( :SailingYacht :ORCRecord :PolarPoint :VMGResult :DataSource :SpeedStatistic ) .
+
+### Defined classes (классификация точек выводится reasoner'ом)
+:LightWindPoint a owl:Class ; rdfs:subClassOf :PolarPoint ; rdfs:label "Точка при слабом ветре"@ru ; rdfs:comment "TWS <= 8 уз (порог принят условно)"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :PolarPoint [ a owl:Restriction ; owl:onProperty :trueWindSpeed ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:maxInclusive "8.0"^^xsd:decimal ] ) ] ] ) ] .
+:StrongWindPoint a owl:Class ; rdfs:subClassOf :PolarPoint ; rdfs:label "Точка при сильном ветре"@ru ; rdfs:comment "TWS >= 14 уз (порог принят условно)"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :PolarPoint [ a owl:Restriction ; owl:onProperty :trueWindSpeed ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:minInclusive "14.0"^^xsd:decimal ] ) ] ] ) ] .
+:UpwindPoint a owl:Class ; rdfs:subClassOf :PolarPoint ; rdfs:label "Точка при движении против ветра"@ru ; rdfs:comment "TWA <= 60 градусов (порог принят условно)"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :PolarPoint [ a owl:Restriction ; owl:onProperty :trueWindAngle ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:maxInclusive "60.0"^^xsd:decimal ] ) ] ] ) ] .
+:ReachPoint a owl:Class ; rdfs:subClassOf :PolarPoint ; rdfs:label "Точка при галфвинде"@ru ; rdfs:comment "75 <= TWA <= 110 градусов (порог принят условно)"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :PolarPoint [ a owl:Restriction ; owl:onProperty :trueWindAngle ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:minInclusive "75.0"^^xsd:decimal ] [ xsd:maxInclusive "110.0"^^xsd:decimal ] ) ] ] ) ] .
+:DownwindPoint a owl:Class ; rdfs:subClassOf :PolarPoint ; rdfs:label "Точка при движении по ветру"@ru ; rdfs:comment "TWA >= 120 градусов (порог принят условно)"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :PolarPoint [ a owl:Restriction ; owl:onProperty :trueWindAngle ; owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ; owl:withRestrictions ( [ xsd:minInclusive "120.0"^^xsd:decimal ] ) ] ] ) ] .
+
+### Combined defined classes (reasoner сам строит иерархию)
+:UpwindLightWindPoint a owl:Class ; rdfs:subClassOf :PolarPoint ; rdfs:label "Точка: против ветра, слабый ветер"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :UpwindPoint :LightWindPoint ) ] .
+:UpwindStrongWindPoint a owl:Class ; rdfs:subClassOf :PolarPoint ; rdfs:label "Точка: против ветра, сильный ветер"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :UpwindPoint :StrongWindPoint ) ] .
+:DownwindLightWindPoint a owl:Class ; rdfs:subClassOf :PolarPoint ; rdfs:label "Точка: по ветру, слабый ветер"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :DownwindPoint :LightWindPoint ) ] .
+:DownwindStrongWindPoint a owl:Class ; rdfs:subClassOf :PolarPoint ; rdfs:label "Точка: по ветру, сильный ветер"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :DownwindPoint :StrongWindPoint ) ] .
+
+### Object properties
+:hasORCRecord a owl:ObjectProperty , owl:InverseFunctionalProperty ; rdfs:domain :SailingYacht ; rdfs:range :ORCRecord ; owl:inverseOf :describesBoat .
+:describesBoat a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range :SailingYacht .
+:hasPolarPoint a owl:ObjectProperty , owl:InverseFunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range :PolarPoint ; owl:inverseOf :isPolarPointOf .
+:isPolarPointOf a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain :PolarPoint ; rdfs:range :ORCRecord .
+:hasVMGResult a owl:ObjectProperty , owl:InverseFunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range :VMGResult ; owl:inverseOf :isVMGResultOf .
+:isVMGResultOf a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain :VMGResult ; rdfs:range :ORCRecord .
+:hasDataSource a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range :DataSource .
+
+:hasPolarPointOfYacht a owl:ObjectProperty ; rdfs:domain :SailingYacht ; rdfs:range :PolarPoint ;
+    owl:propertyChainAxiom ( :hasORCRecord :hasPolarPoint ) ;
+    rdfs:comment "Короткая связь яхта -> её полярные точки; выводится reasoner'ом по цепочке hasORCRecord o hasPolarPoint."@ru .
+
+### Data properties (все Functional)
+
+:sailNumber a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :SailingYacht ; rdfs:range xsd:string ; rdfs:comment "Поле: sailnumber"@ru .
+:boatName a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :SailingYacht ; rdfs:range xsd:string ; rdfs:comment "Поле: name"@ru .
+:countryCode a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :SailingYacht ; rdfs:range xsd:string ; rdfs:comment "Поле: country"@ru .
+:sourceBoatType a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:string ; rdfs:comment "Поле: boat.type. сырая строка типа"@ru .
+:builderName a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:string ; rdfs:comment "Поле: boat.builder"@ru .
+:designerName a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:string ; rdfs:comment "Поле: boat.designer"@ru .
+:buildYear a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:integer ; rdfs:comment "Поле: boat.year. год"@ru .
+:lengthOverall a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:decimal ; rdfs:comment "Поле: boat.sizes.loa. м"@ru .
+:beam a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:decimal ; rdfs:comment "Поле: boat.sizes.beam. м"@ru .
+:draft a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:decimal ; rdfs:comment "Поле: boat.sizes.draft. м"@ru .
+:displacement a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:decimal ; rdfs:comment "Поле: boat.sizes.displacement. единица (вероятно кг) требует подтверждения по документации ORC"@ru .
+:genoaArea a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:decimal ; rdfs:comment "Поле: boat.sizes.genoa. м2"@ru .
+:mainSailArea a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:decimal ; rdfs:comment "Поле: boat.sizes.main. м2"@ru .
+:symmetricSpinnakerArea a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:decimal ; rdfs:comment "Поле: boat.sizes.spinnaker. м2; 0.0 у всех 30 записей"@ru .
+:asymmetricSpinnakerArea a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:decimal ; rdfs:comment "Поле: boat.sizes.spinnaker_asym. м2"@ru .
+:crewWeight a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:decimal ; rdfs:comment "Поле: boat.sizes.crew. семантика и единица (вероятно кг) НЕ подтверждены"@ru .
+:wettedSurface a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:decimal ; rdfs:comment "Поле: boat.sizes.wetted_surface. м2"@ru .
+:gph a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:decimal ; rdfs:comment "Поле: rating.gph. единица требует подтверждения"@ru .
+:osn a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :ORCRecord ; rdfs:range xsd:decimal ; rdfs:comment "Поле: rating.osn. единица требует подтверждения"@ru .
+:trueWindSpeed a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain [ a owl:Class ; owl:unionOf ( :PolarPoint :VMGResult :SpeedStatistic ) ] ; rdfs:range xsd:decimal ; rdfs:comment "Поле: vpp.speeds. узлы"@ru .
+:trueWindAngle a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain [ a owl:Class ; owl:unionOf ( :PolarPoint :SpeedStatistic ) ] ; rdfs:range xsd:decimal ; rdfs:comment "Поле: vpp.angles. градусы"@ru .
+:boatSpeed a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :PolarPoint ; rdfs:range xsd:decimal ; rdfs:comment "Поле: vpp[TWA][i]. узлы; прогноз VPP"@ru .
+:beatAngle a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :VMGResult ; rdfs:range xsd:decimal ; rdfs:comment "Поле: vpp.beat_angle[i]. градусы"@ru .
+:beatVMG a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :VMGResult ; rdfs:range xsd:decimal ; rdfs:comment "Поле: vpp.beat_vmg[i]. узлы"@ru .
+:runAngle a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :VMGResult ; rdfs:range xsd:decimal ; rdfs:comment "Поле: vpp.run_angle[i]. градусы; может превышать 150 (вне сетки TWA)"@ru .
+:runVMG a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :VMGResult ; rdfs:range xsd:decimal ; rdfs:comment "Поле: vpp.run_vmg[i]. узлы"@ru .
+:statYachtClass a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :SpeedStatistic ; rdfs:range xsd:string ; rdfs:comment "Поле: (вычислено). название класса яхт: J70 или SB20"@ru .
+:medianSpeed a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :SpeedStatistic ; rdfs:range xsd:decimal ; rdfs:comment "Поле: (вычислено). узлы; медиана boatSpeed по записям класса"@ru .
+:meanSpeed a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :SpeedStatistic ; rdfs:range xsd:decimal ; rdfs:comment "Поле: (вычислено). узлы; среднее, 4 знака"@ru .
+:minSpeed a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :SpeedStatistic ; rdfs:range xsd:decimal ; rdfs:comment "Поле: (вычислено). узлы"@ru .
+:maxSpeed a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :SpeedStatistic ; rdfs:range xsd:decimal ; rdfs:comment "Поле: (вычислено). узлы"@ru .
+:stdDevSpeed a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :SpeedStatistic ; rdfs:range xsd:decimal ; rdfs:comment "Поле: (вычислено). узлы; выборочное стандартное отклонение (n-1), 4 знака"@ru .
+:recordCount a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :SpeedStatistic ; rdfs:range xsd:integer ; rdfs:comment "Поле: (вычислено). число записей ORC в классе"@ru .
+:distinctRecordCount a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :SpeedStatistic ; rdfs:range xsd:integer ; rdfs:comment "Поле: (вычислено). число различающихся наборов VPP среди записей класса (идентичные сертификаты считаются один раз)"@ru .
