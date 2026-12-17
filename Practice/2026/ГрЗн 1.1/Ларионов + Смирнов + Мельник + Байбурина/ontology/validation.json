@@ -1,0 +1,245 @@
+{
+  "conforms": true,
+  "ontology": "ontology/game.ttl",
+  "checks": [
+    "На каждом уровне иерархии однородные классы: игровые сущности, характеристики, факты и статистика",
+    "Все игровые значения, связи, параметры, порядок, модификаторы и основания признаков сверены с таблицами",
+    "SHACL: типы, обязательные связи, мощности, количества и границы долей корректны"
+  ],
+  "errors": [],
+  "triples": 596777,
+  "package_structure": {
+    "imports": [
+      "data-entities.ttl",
+      "data-features.ttl",
+      "data-statistics.ttl",
+      "game.ttl",
+      "schema.ttl"
+    ],
+    "named_classes": 21
+  },
+  "hierarchy": {
+    "Ability": [
+      "Entity"
+    ],
+    "CounterRule": [
+      "GameFact"
+    ],
+    "Effect": [
+      "GameFact"
+    ],
+    "Entity": [],
+    "Feature": [
+      "GameCharacteristic"
+    ],
+    "FeatureValue": [
+      "GameFact"
+    ],
+    "GameCharacteristic": [],
+    "GameFact": [],
+    "GameNote": [
+      "GameFact"
+    ],
+    "Hero": [
+      "Entity"
+    ],
+    "HeroStatisticsObservation": [
+      "Statistics"
+    ],
+    "InteractionCondition": [
+      "GameFact"
+    ],
+    "Item": [
+      "Entity"
+    ],
+    "ItemUsageObservation": [
+      "Statistics"
+    ],
+    "MatchupObservation": [
+      "Statistics"
+    ],
+    "Mechanic": [
+      "GameCharacteristic"
+    ],
+    "Parameter": [
+      "GameCharacteristic"
+    ],
+    "ParameterModifier": [
+      "GameFact"
+    ],
+    "ParameterValue": [
+      "GameFact"
+    ],
+    "Statistics": [],
+    "Talent": [
+      "Ability"
+    ]
+  },
+  "tables": {
+    "heroes": {
+      "rows": 127,
+      "columns": 26
+    },
+    "abilities": {
+      "rows": 734,
+      "columns": 29
+    },
+    "items": {
+      "rows": 507,
+      "columns": 20
+    },
+    "hero_features": {
+      "rows": 2104,
+      "columns": 5
+    },
+    "hero_feature_matrix": {
+      "rows": 127,
+      "columns": 77
+    },
+    "matchups": {
+      "rows": 16002,
+      "columns": 8
+    },
+    "hero_items": {
+      "rows": 11691,
+      "columns": 6
+    },
+    "hero_meta": {
+      "rows": 127,
+      "columns": 11
+    },
+    "hero_roles": {
+      "rows": 127,
+      "columns": 4
+    },
+    "mechanic_catalog": {
+      "rows": 183,
+      "columns": 3
+    },
+    "counter_rules": {
+      "rows": 106,
+      "columns": 7
+    },
+    "gameplay_mechanics": {
+      "rows": 2263,
+      "columns": 9
+    }
+  },
+  "source_tables": 12,
+  "cells_checked": 276752,
+  "game_model": {
+    "triples": 596777,
+    "classes": 21,
+    "object_properties": 44,
+    "data_properties": 119,
+    "records_verified": 79879,
+    "domain_only": true,
+    "short_identifiers": true,
+    "anonymous_data_nodes": 0,
+    "informative_values": {
+      "scalar_values_verified": 141360,
+      "ordered_values_verified": 8296,
+      "talent_parameters_verified": 110,
+      "talents_verified": 1016,
+      "notes_verified": 1173,
+      "channels_verified": 2744,
+      "talent_effect_links_verified": 1069,
+      "role_levels_verified": 1143,
+      "parameter_values_verified": 22152,
+      "source_parameters_verified": 8997,
+      "bonus_modifiers_verified": 1160,
+      "facet_modifiers_verified": 205,
+      "popular_positions_verified": 226,
+      "matrix_values_verified": 9652,
+      "observed_feature_values_verified": 2104
+    },
+    "class_counts": {
+      "Hero": 127,
+      "Ability": 734,
+      "Parameter": 11688,
+      "ParameterValue": 21956,
+      "GameNote": 1173,
+      "ParameterModifier": 1365,
+      "Item": 507,
+      "HeroStatisticsObservation": 127,
+      "MatchupObservation": 16002,
+      "ItemUsageObservation": 11691,
+      "FeatureValue": 9652,
+      "Feature": 76,
+      "Talent": 1016,
+      "Mechanic": 188,
+      "CounterRule": 119,
+      "InteractionCondition": 590,
+      "Effect": 2868,
+      "Entity": 0,
+      "GameCharacteristic": 0,
+      "GameFact": 0,
+      "Statistics": 0
+    }
+  },
+  "relation_types": {
+    "relation_endpoints_checked": 225020,
+    "disjoint_groups_checked": 2
+  },
+  "class_counts": {
+    "Hero": 127,
+    "Ability": 734,
+    "Parameter": 11688,
+    "ParameterValue": 21956,
+    "GameNote": 1173,
+    "ParameterModifier": 1365,
+    "Item": 507,
+    "HeroStatisticsObservation": 127,
+    "MatchupObservation": 16002,
+    "ItemUsageObservation": 11691,
+    "FeatureValue": 9652,
+    "Feature": 76,
+    "Talent": 1016,
+    "Mechanic": 188,
+    "CounterRule": 119,
+    "InteractionCondition": 590,
+    "Effect": 2868,
+    "Entity": 0,
+    "GameCharacteristic": 0,
+    "GameFact": 0,
+    "Statistics": 0
+  },
+  "shacl_conforms": true,
+  "shacl_report": "Validation Report\nConforms: True\n",
+  "data_limitations": {
+    "matchups_with_unknown_exact_wins": 34,
+    "matchups_with_unknown_advantage": 34,
+    "matrix_zero_does_not_prove_absence": true
+  },
+  "package_files": {
+    "catalog-v001.xml": {
+      "bytes": 762,
+      "sha256": "d88185d59de9d61da49a003574b1c39632a18969bd066eedb52b3987219e7219"
+    },
+    "data-entities.ttl": {
+      "bytes": 19364931,
+      "sha256": "273111c47b6a5e7f15050900049c3073259189a28a0ca62b1fcbd9c0db43a529"
+    },
+    "data-features.ttl": {
+      "bytes": 6662574,
+      "sha256": "27fb871df88582d8676fb32a4ccfc84768b5cfb7bbf6d5ef793e3adcdce89ad3"
+    },
+    "data-statistics.ttl": {
+      "bytes": 23500484,
+      "sha256": "febbb2ec49321a70ccd704c44b33831e36e47f972b039cc89e05bebafbb52a16"
+    },
+    "game.ttl": {
+      "bytes": 720,
+      "sha256": "4c853934cadc2934877628918de2d8f5b101c7d7a617fa71a10b8e5652b951f0"
+    },
+    "schema.ttl": {
+      "bytes": 33499,
+      "sha256": "292941cb5f3d07cb0a4130ae8dd7a172f81689db5aba802549cc96f632b05f04"
+    },
+    "shapes.ttl": {
+      "bytes": 13591,
+      "sha256": "c1255e9d71f0940ac40d72c160a70910eb161526419b06f7959f6c9501c11a90"
+    }
+  },
+  "package_sha256": "00c1d7e5a67852e56d0dd82687c3ff30649f6fc1d6baecac51148005fd8ca151"
+}
