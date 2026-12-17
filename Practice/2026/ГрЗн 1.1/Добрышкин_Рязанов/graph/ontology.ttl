@@ -1,0 +1,172 @@
+@prefix : <http://example.org/minecraft-mods#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/minecraft-mods> rdf:type owl:Ontology ;
+    rdfs:label "Minecraft Mods Knowledge Graph" .
+
+
+# Classes
+:Mod rdf:type owl:Class ; rdfs:label "Мод"@ru .
+:Release rdf:type owl:Class ; rdfs:label "Релиз мода"@ru .
+:Loader rdf:type owl:Class ; rdfs:label "Загрузчик модов"@ru .
+:GameVersion rdf:type owl:Class ; rdfs:label "Версия игры"@ru .
+:Repository rdf:type owl:Class ; rdfs:label "Репозиторий кода"@ru .
+
+:Developer rdf:type owl:Class ; rdfs:label "Разработчик"@ru .
+:Person rdf:type owl:Class ; rdfs:subClassOf :Developer ; rdfs:label "Человек"@ru .
+:Team rdf:type owl:Class ; rdfs:subClassOf :Developer ; rdfs:label "Команда"@ru .
+
+:Issue rdf:type owl:Class ; rdfs:label "Тикет"@ru .
+:BugIssue rdf:type owl:Class ; rdfs:subClassOf :Issue ; rdfs:label "Баг-репорт"@ru .
+:CompatibilityIssue rdf:type owl:Class ; rdfs:subClassOf :Issue ; rdfs:label "Проблема совместимости"@ru .
+
+
+# Axioms
+[] rdf:type owl:AllDisjointClasses ;
+    owl:members ( :Mod :Release :Loader :GameVersion :Developer :Repository :Issue ) .
+
+[] rdf:type owl:AllDisjointClasses ;
+    owl:members ( :Person :Team ) .
+
+[] rdf:type owl:AllDisjointClasses ;
+    owl:members ( :BugIssue :CompatibilityIssue ) .
+
+
+# Object properties / Predicates
+:hasRelease rdf:type owl:ObjectProperty ;
+    owl:inverseOf :isReleaseOf ;
+    rdfs:domain :Mod ;
+    rdfs:range :Release .
+
+:isReleaseOf rdf:type owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Release ;
+    rdfs:range :Mod .
+
+:developedBy rdf:type owl:ObjectProperty ;
+    owl:inverseOf :develops ;
+    rdfs:domain :Mod ;
+    rdfs:range :Developer .
+
+:develops rdf:type owl:ObjectProperty ;
+    rdfs:domain :Developer ;
+    rdfs:range :Mod .
+
+:hasMember rdf:type owl:ObjectProperty ;
+    rdfs:domain :Team ;
+    rdfs:range :Person .
+
+:hasRepository rdf:type owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Mod ;
+    rdfs:range :Repository .
+
+:supportsLoader rdf:type owl:ObjectProperty ;
+    rdfs:domain :Release ;
+    rdfs:range :Loader .
+
+:supportsGameVersion rdf:type owl:ObjectProperty ;
+    rdfs:domain :Release ;
+    rdfs:range :GameVersion .
+
+:dependsOn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Release ;
+    rdfs:range :Mod ;
+    owl:propertyDisjointWith :incompatibleWith .
+
+:incompatibleWith rdf:type owl:ObjectProperty ;
+    rdfs:domain :Release ;
+    rdfs:range :Mod .
+
+:hasIssue rdf:type owl:ObjectProperty ;
+    owl:inverseOf :isIssueOf ;
+    rdfs:domain :Repository ;
+    rdfs:range :Issue .
+
+:isIssueOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Issue ;
+    rdfs:range :Repository .
+
+:mentionsMod rdf:type owl:ObjectProperty ;
+    rdfs:domain :Issue ;
+    rdfs:range :Mod .
+
+
+# Data properties / Attributes
+:name rdf:type owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+:description rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Mod ;
+    rdfs:range xsd:string .
+
+:hostedOn rdf:type owl:DatatypeProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :Mod :Release )
+                ] ;
+    rdfs:range xsd:string .
+
+:latestModVersion rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Mod ;
+    rdfs:range xsd:string .
+
+:latestGameVersion rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Mod ;
+    rdfs:range xsd:string .
+
+:versionString rdf:type owl:DatatypeProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :Release :GameVersion )
+                ] ;
+    rdfs:range xsd:string .
+
+:majorVersion rdf:type owl:DatatypeProperty ;
+    rdfs:domain :GameVersion ;
+    rdfs:range xsd:integer .
+
+:minorVersion rdf:type owl:DatatypeProperty ;
+    rdfs:domain :GameVersion ;
+    rdfs:range xsd:integer .
+
+:patchVersion rdf:type owl:DatatypeProperty ;
+    rdfs:domain :GameVersion ;
+    rdfs:range xsd:integer .
+
+:issueTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Issue ;
+    rdfs:range xsd:string .
+
+:issueNumber rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Issue ;
+    rdfs:range xsd:integer .
+
+:issueStatus rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Issue ;
+    rdfs:range xsd:string .
+
+:projectUrl rdf:type owl:DatatypeProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :Mod :Repository )
+                ] ;
+    rdfs:range xsd:anyURI .
+
+:slug rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Mod ;
+    rdfs:range xsd:string .
+
+:curseforgeId rdf:type owl:DatatypeProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :Mod :Release )
+                ] ;
+    rdfs:range xsd:integer .
+
+:modrinthId rdf:type owl:DatatypeProperty ;
+    rdfs:domain [ rdf:type owl:Class ;
+                  owl:unionOf ( :Mod :Release )
+                ] ;
+    rdfs:range xsd:string .
+
+:releaseDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Release ;
+    rdfs:range xsd:dateTime .

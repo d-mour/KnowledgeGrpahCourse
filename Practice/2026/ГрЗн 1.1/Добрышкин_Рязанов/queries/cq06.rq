@@ -1,0 +1,18 @@
+# CQ6. Какие пары модов связаны открытым тикетом о совместимости,
+#      но не имеют явно записанной несовместимости?
+
+SELECT ?modName ?mentionedName (COUNT(DISTINCT ?issue) AS ?openIssues)
+WHERE {
+  ?issue a :CompatibilityIssue ;
+         :issueStatus "open"^^xsd:string ;
+         :isIssueOf ?repository ;
+         :mentionsMod ?other .
+  ?mod :hasRepository ?repository .
+  FILTER (?mod != ?other)
+  FILTER NOT EXISTS { ?release :isReleaseOf ?mod ; :incompatibleWith ?other }
+  FILTER NOT EXISTS { ?otherRelease :isReleaseOf ?other ; :incompatibleWith ?mod }
+  ?mod :name ?modName .
+  ?other :name ?mentionedName .
+}
+GROUP BY ?modName ?mentionedName
+ORDER BY DESC(?openIssues) ?modName ?mentionedName

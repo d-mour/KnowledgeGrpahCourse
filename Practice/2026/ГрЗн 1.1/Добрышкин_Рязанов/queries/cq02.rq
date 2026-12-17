@@ -1,0 +1,21 @@
+# CQ2. Какие релизы подходят под выбранную версию Minecraft и загрузчик,
+#      но требуют моды, для которых подходящих релизов в графе нет?
+
+SELECT ?modName ?dependency ?dependencyName (COUNT(DISTINCT ?release) AS ?releases)
+WHERE {
+  ?version :versionString "1.20.1"^^xsd:string .
+  ?loader :name "Fabric"^^xsd:string .
+  ?release :isReleaseOf ?mod ;
+           :supportsGameVersion ?version ;
+           :supportsLoader ?loader ;
+           :dependsOn ?dependency .
+  FILTER NOT EXISTS {
+    ?candidate :isReleaseOf ?dependency ;
+               :supportsGameVersion ?version ;
+               :supportsLoader ?loader .
+  }
+  ?mod :name ?modName .
+  OPTIONAL { ?dependency :name ?dependencyName }
+}
+GROUP BY ?modName ?dependency ?dependencyName
+ORDER BY ?modName ?dependency

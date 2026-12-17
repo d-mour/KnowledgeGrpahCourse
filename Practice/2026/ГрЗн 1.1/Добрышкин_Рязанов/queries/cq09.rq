@@ -1,0 +1,29 @@
+# CQ9. Какие моды не имеют релиза под нужный патч Minecraft, но имеют релизы
+#      под другие патчи той же ветки с тем же загрузчиком?
+
+SELECT ?modName ?loaderName (COUNT(DISTINCT ?version) AS ?otherPatches)
+WHERE {
+  {
+    ?target :versionString "1.20.1"^^xsd:string ;
+            :majorVersion ?major ;
+            :minorVersion ?minor .
+    ?version :majorVersion ?major ;
+             :minorVersion ?minor .
+    FILTER (?version != ?target)
+    ?release :supportsGameVersion ?version ;
+             :supportsLoader ?loader ;
+             :isReleaseOf ?mod .
+  }
+  UNION
+  {
+    ?target :versionString "1.20.1"^^xsd:string .
+    ?targetRelease :supportsGameVersion ?target ;
+                   :supportsLoader ?loader ;
+                   :isReleaseOf ?mod .
+  }
+  ?mod :name ?modName .
+  ?loader :name ?loaderName .
+}
+GROUP BY ?modName ?loaderName
+HAVING (COUNT(?release) > 0 && COUNT(?targetRelease) = 0)
+ORDER BY ?modName ?loaderName

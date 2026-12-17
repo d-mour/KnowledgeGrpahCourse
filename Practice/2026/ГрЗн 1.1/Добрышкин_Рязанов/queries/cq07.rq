@@ -1,0 +1,24 @@
+# CQ7. Для каких пар модов открытые сообщения о совместимости есть
+#      в репозиториях обоих проектов?
+
+SELECT ?firstName ?secondName
+       (COUNT(DISTINCT ?firstIssue) AS ?issuesInFirstRepo)
+       (COUNT(DISTINCT ?secondIssue) AS ?issuesInSecondRepo)
+WHERE {
+  ?firstIssue a :CompatibilityIssue ;
+              :issueStatus "open"^^xsd:string ;
+              :isIssueOf ?firstRepository ;
+              :mentionsMod ?second .
+  ?first :hasRepository ?firstRepository ;
+         :name ?firstName .
+  ?second :hasRepository ?secondRepository ;
+          :name ?secondName .
+  ?secondIssue :isIssueOf ?secondRepository ;
+               :mentionsMod ?first ;
+               a ?secondType ;
+               :issueStatus ?secondStatus .
+  FILTER (?secondType = :CompatibilityIssue && ?secondStatus = "open"^^xsd:string)
+  FILTER (?firstName < ?secondName)
+}
+GROUP BY ?firstName ?secondName
+ORDER BY DESC(COUNT(DISTINCT ?firstIssue) + COUNT(DISTINCT ?secondIssue))

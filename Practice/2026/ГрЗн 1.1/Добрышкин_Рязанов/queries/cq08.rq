@@ -1,0 +1,16 @@
+# CQ8. Какие разработчики одновременно разрабатывают мод
+#      и хотя бы одну его зависимость?
+
+SELECT DISTINCT ?developerName ?developerType ?modName ?dependencyName
+WHERE {
+  ?developer :develops ?mod , ?dependency ;
+             :name ?developerName ;
+             a ?developerType .
+  FILTER (?developerType = :Person || ?developerType = :Team)
+  ?release :isReleaseOf ?mod ;
+           :dependsOn ?dependency .
+  FILTER (?mod != ?dependency)
+  ?mod :name ?modName .
+  ?dependency :name ?dependencyName .
+}
+ORDER BY ?developerName ?modName ?dependencyName
