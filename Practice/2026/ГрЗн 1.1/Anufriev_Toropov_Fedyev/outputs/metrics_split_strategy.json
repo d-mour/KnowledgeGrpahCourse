@@ -1,0 +1,21 @@
+{
+  "strategy": "split: ComplEx для п.6-7, RotatE+inv для п.5-8",
+  "link_prediction_valid_rotatE": {
+    "MR": 71.66068860502496,
+    "MRR": 0.0793449247908319,
+    "Hits@1": 0.02550545639116826,
+    "Hits@3": 0.06458844429405296,
+    "Hits@10": 0.16445309195499536
+  },
+  "clustering_ARI_class_complEx": 0.29201694574585874,
+  "clustering_ARI_tier_complEx": 0.050578424154346484,
+  "classification_accuracy_complEx": 0.7945205479452054,
+  "classification_accuracy_major": 0.3287671232876712,
+  "classification_accuracy_onehot": 0.8972602739726028,
+  "nation_prediction_rotatE": {
+    "MR": 4.417808219178082,
+    "MRR": 0.32323874755381604,
+    "Hits@1": 0.0958904109589041,
+    "Hits@3": 0.3698630136986301
+  }
+}
