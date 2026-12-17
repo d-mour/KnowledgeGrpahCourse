@@ -1,0 +1,61 @@
+Граф mha.ttl: 19324 триплетов RDF
+Критерий разбиения: глава начала арки < 150 -> обучающая часть
+Сражений с известной главой: 149, без главы (отброшены): 101
+Обучающих сражений: 87, тестовых: 62
+Триплетов для эмбеддингов: 3904, узлов: 1151, отношений: 19
+  hasStatus                564
+  possessesQuirk           421
+  hasQuirkType             412
+  hasQuirkRange            341
+  debutArc                 330
+  memberOf                 322
+  hasRelative              251
+  wasMemberOf              226
+  participatesOnSide1      199
+  memberOfTeam             137
+  participatesOnSide2      131
+  defeated                 99
+  wonBattle                92
+  occursInArc              87
+  formerlyPossessedQuirk   81
+  concurrentWith           80
+  nextBattle               74
+  nextStoryUnit            34
+  partOfSaga               23
+
+train: 3514, valid: 390 (все узлы valid есть в train)
+Оценка на valid (фильтр — вся обучающая выборка):
+  модель         MR      MRR   Hits@1   Hits@3  Hits@10
+  ComplEx   382.704    0.063    0.033    0.067    0.115
+  TransE     97.351    0.200    0.072    0.262    0.455
+Дальше используется TransE (лучше на valid); модель сохранена в output/embedding/model
+
+Кластеризация: персонажей 329 (героев 194, злодеев 135), KMeans k=2
+cluster  cluster0  cluster1
+side                       
+hero          154        40
+villain        42        93
+Adjusted Rand score: 0.248
+Рисунок: output/embedding/clusters.png
+
+Классификация (герой / злодей), train — дебют до главы 150: train 176, test 64, классы теста {'герои': 38, 'злодеи': 26}
+  accuracy, векторы TransE + XGBoost     : 0.781
+  accuracy, самый частый класс           : 0.594
+  accuracy, one-hot соседей + XGBoost    : 0.875 (721 признаков)
+
+Из тестовых сражений исключено 5 пар «X defeated Y», уже бывших в обучении
+
+Предсказание связей «X defeated Y» для тестовых сражений: триплетов 121 из 121 (у остальных персонаж не встречается в обучении)
+         все пары (121)  без родственников (114)  случайно
+MR              184.884                  194.675   235.000
+MRR               0.056                    0.016     0.014
+Hits@1            0.041                    0.000     0.002
+Hits@3            0.050                    0.009     0.006
+Hits@10           0.074                    0.035     0.021
+
+Кто победит Tomura Shigaraki? (топ-5 по модели)
+  Hizashi Yamada                 0.031
+  Snipe                          0.027
+  Anan Kurose                    0.021
+  Ectoplasm                      0.021
+  Shota Aizawa                   0.013
