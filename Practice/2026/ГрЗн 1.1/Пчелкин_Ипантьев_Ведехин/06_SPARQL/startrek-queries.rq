@@ -1,0 +1,277 @@
+# SPARQL-запросы к онтологии startrek-v2.ttl
+# Каждый запрос самостоятельный (со своими PREFIX) — копируйте и запускайте по одному.
+# Запросы рассчитаны на работу без ризонера: подклассы обходятся через rdfs:subClassOf*,
+# симметричные и обратные свойства — через «|» и «^», транзитивные — через «+».
+
+
+# =====================================================================
+# 1. Какие конфликты, связанные с эпизодом, начались раньше года действия
+#    этого эпизода или закончились позже него, то есть в эпизоде лишь
+#    упоминаются или показаны частично?
+# Ожидается 12 строк: Earth-Romulan War (2156–2160 / Balance of Terror, 2266),
+# Eminiar-Vendikar war (1767–2267), Eugenics Wars, World War III, Battle of Donatu V,
+# Tarsus IV massacre, Neural conflict (2267–2268 / 2268), холодная война (до 2293) ×5.
+# =====================================================================
+PREFIX st:   <http://example.org/startrek#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?conflict ?from ?to ?episode ?episodeYear
+WHERE {
+  ?conflict rdf:type/rdfs:subClassOf* st:Conflict ;
+            st:appearsIn ?episode .
+  ?episode  st:inUniverseYear ?ey .
+  OPTIONAL { ?conflict st:yearFrom ?yf }
+  OPTIONAL { ?conflict st:yearTo   ?yt }
+  BIND (xsd:integer(STR(?ey)) AS ?episodeYear)
+  BIND (xsd:integer(STR(?yf)) AS ?from)
+  BIND (xsd:integer(STR(?yt)) AS ?to)
+  FILTER ( (BOUND(?from) && ?from < ?episodeYear)      # начался до эпизода
+        || (BOUND(?to)   && ?to  != ?episodeYear) )    # закончился до или после эпизода
+}
+ORDER BY ?episodeYear ?conflict
+
+
+# =====================================================================
+# 2. У каких кораблей (через классы) единиц вооружения больше, чем прочих
+#    (защитных) технологий?
+# «Защита» = любая технология класса, не являющаяся оружием (st:Weapon).
+# Ожидается: D7 class (3 > 2), Tholian ship (3 > 1). Отдельных кораблей
+# этих классов в данных нет, поэтому столбец ?ships пустой.
+# =====================================================================
+PREFIX st:   <http://example.org/startrek#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?class ?weapons ?defence (GROUP_CONCAT(DISTINCT COALESCE(?shipName, ""); separator=", ") AS ?ships)
+WHERE {
+  {
+    SELECT ?class (COUNT(DISTINCT ?w) AS ?weapons) (COUNT(DISTINCT ?d) AS ?defence)
+    WHERE {
+      ?class rdf:type st:StarshipClass .
+      OPTIONAL { ?class st:hasArmament|^st:armamentOf ?w }
+      OPTIONAL { ?class st:hasTechnology|^st:technologyOf ?d .
+                 FILTER NOT EXISTS { ?d rdf:type st:Weapon } }
+    }
+    GROUP BY ?class
+  }
+  FILTER (?weapons > ?defence)
+  OPTIONAL { ?ship st:hasClass ?class ; rdfs:label ?shipName }
+}
+GROUP BY ?class ?weapons ?defence
+
+
+# =====================================================================
+# 3. Какой персонаж, появляющийся ровно в одном эпизоде, имеет больше всего
+#    сведений: значений свойств, связей с другими объектами и участий в событиях?
+# Ожидается: Kor (9 = 5 фактов + 4 события), далее Marla McGivers и Cyrano Jones (8),
+# Ayelborne, Khan Noonien Singh, Sarek (7).
+# =====================================================================
+PREFIX st:   <http://example.org/startrek#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?character ?total ?facts ?events
+WHERE {
+  {
+    SELECT ?character WHERE {
+      ?character rdf:type/rdfs:subClassOf* st:Character ;
+                 st:appearsIn ?ep .
+    }
+    GROUP BY ?character
+    HAVING (COUNT(DISTINCT ?ep) = 1)
+  }
+  {
+    SELECT ?character (COUNT(*) AS ?facts) WHERE {
+      ?character ?p ?o .
+      FILTER (?p NOT IN (rdf:type, rdfs:label, st:appearsIn))
+    }
+    GROUP BY ?character
+  }
+  OPTIONAL {
+    SELECT ?character (COUNT(DISTINCT ?e) AS ?events) WHERE {
+      ?e st:hasParticipant ?character .
+    }
+    GROUP BY ?character
+  }
+  BIND (?facts + COALESCE(?events, 0) AS ?total)
+}
+ORDER BY DESC(?total)
+LIMIT 10
+
+
+# =====================================================================
+# 4. Какие фракции, враждебные UFP, вовлечены в наибольшее число конфликтов
+#    в любой роли, включая участие через входящие в них организации?
+# Ожидается: Klingon Empire 9, Romulan Star Empire 3, Tholian Assembly 1.
+# =====================================================================
+PREFIX st:   <http://example.org/startrek#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?faction (COUNT(DISTINCT ?conflict) AS ?conflicts)
+WHERE {
+  st:United_Federation_of_Planets st:enemyOf|^st:enemyOf ?faction .
+  OPTIONAL {
+    ?conflict rdf:type/rdfs:subClassOf* st:Conflict ;
+              st:involves|st:hasBelligerent|st:hasThirdParty ?party .
+    ?party st:partOf* ?faction .
+  }
+}
+GROUP BY ?faction
+ORDER BY DESC(?conflicts)
+
+
+# =====================================================================
+# 5. Какие фракции, враждебные UFP, появляются в наименьшем числе эпизодов —
+#    через своих членов, персонажей представляемой расы или связанные с ними события?
+# Ожидается: Tholian Assembly 1, Romulan Star Empire 2, Klingon Empire 6.
+# =====================================================================
+PREFIX st:   <http://example.org/startrek#>
+
+SELECT ?faction (COUNT(DISTINCT ?ep) AS ?episodes)
+WHERE {
+  st:United_Federation_of_Planets st:enemyOf|^st:enemyOf ?faction .
+  OPTIONAL {
+    { ?ch st:memberOf/st:partOf* ?faction .                 # члены фракции и её подразделений
+      ?ch st:appearsIn ?ep }
+    UNION
+    { ?faction st:representedSpecies ?sp .                  # персонажи представляемой расы
+      ?ch st:hasSpecies ?sp ;
+          st:appearsIn ?ep }
+    UNION
+    { ?event st:involves|st:hasBelligerent|st:hasThirdParty ?faction ;   # события с участием фракции
+             st:appearsIn ?ep }
+  }
+}
+GROUP BY ?faction
+ORDER BY ?episodes
+
+
+# =====================================================================
+# 6. Какие персонажи принадлежат к расе, которую представляет некоторая фракция,
+#    но не состоят ни в этой фракции, ни в её подразделениях?
+# Ожидается 103 строки (90 без зеркальных двойников). Нечеловеческие ответы:
+# Odona (Gideon), Keel, Deem, Duur (Capellan), T'Pau, T'Pring, Stonn (Vulcan).
+# Раскомментируйте строку с isMirror, чтобы исключить зеркальную вселенную.
+# =====================================================================
+PREFIX st:   <http://example.org/startrek#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?character ?species ?faction
+WHERE {
+  ?faction rdf:type st:Faction ;
+           st:representedSpecies ?species .
+  ?character st:hasSpecies ?species .
+  FILTER NOT EXISTS { ?character st:memberOf/st:partOf* ?faction }
+  # FILTER NOT EXISTS { ?character st:isMirror true }
+}
+ORDER BY ?faction ?character
+
+
+# =====================================================================
+# 7. В каких конфликтах UFP выступает третьей стороной, а не воюющей стороной,
+#    и кто в них воюет?
+# Ожидается 9: Capella IV (Ten Tribes), Disrupters vs Stratos city dwellers,
+# Ekosian vs Zeon, Elasian vs Troyian, Eminian Union vs Vendikar, Cheron native,
+# Northside vs Southside Territory, Kohms vs Yangs, Hill people vs Villagers of Neural.
+# =====================================================================
+PREFIX st:   <http://example.org/startrek#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?conflict (GROUP_CONCAT(DISTINCT ?sideName; separator=" vs ") AS ?belligerents)
+WHERE {
+  ?conflict rdf:type/rdfs:subClassOf* st:Conflict ;
+            st:hasThirdParty st:United_Federation_of_Planets ;
+            st:hasBelligerent ?side .
+  ?side rdfs:label ?sideName .
+  FILTER NOT EXISTS { ?conflict st:hasBelligerent st:United_Federation_of_Planets }
+}
+GROUP BY ?conflict
+ORDER BY ?conflict
+
+
+# =====================================================================
+# 8. Какие события прямо или через промежуточные события входят в холодную войну
+#    Федерации и клингонов?
+# Ожидается 7: Battle of Donatu V, Federation-Klingon War (2267),
+# Klingon invasion of Organia (через войну 2267), Coup on Capella IV,
+# Neural conflict, K-7 incident, Beta XII-A incident.
+# =====================================================================
+PREFIX st:   <http://example.org/startrek#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?event ?parent ?from ?to
+WHERE {
+  ?event st:occurredDuring+ st:Federation_Klingon_Cold_War ;
+         st:occurredDuring ?parent .
+  OPTIONAL { ?event st:yearFrom ?from }
+  OPTIONAL { ?event st:yearTo   ?to }
+}
+ORDER BY ?from ?event
+
+
+# =====================================================================
+# 9. Какие корабли класса Constitution, кроме «Энтерпрайза», появлялись в эпизодах
+#    с конфликтами, и кто ими командовал?
+# Ожидается 7 строк: Constellation — Matt Decker (Planet killer intrusion);
+# Exeter — Ronald Tracey (Kohm-Yang war); Lexington — Bob Wesley (M-5 war games);
+# Excalibur, Hood, Potemkin (M-5 war games, командир не указан);
+# Defiant (Tholian web incident, командир не указан).
+# =====================================================================
+PREFIX st:   <http://example.org/startrek#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?ship ?episode ?conflict ?captain
+WHERE {
+  ?ship st:hasClass st:Constitution_class ;
+        st:appearsIn ?episode .
+  FILTER (?ship != st:USS_Enterprise)
+  ?conflict rdf:type/rdfs:subClassOf* st:Conflict ;
+            st:appearsIn ?episode .
+  OPTIONAL { ?captain st:commands ?ship }
+}
+ORDER BY ?ship
+
+
+# =====================================================================
+# 10. В каких конфликтах Федерация была третьей стороной, хотя все воюющие
+#     стороны — доварповые цивилизации?
+# Раса стороны определяется так: сторона сама является расой, или это раса,
+# которую представляет фракция, или раса членов фракции.
+# Ожидается 6: Coup on Capella IV, Ekos-Zeon conflict, Elasian-Troyian war,
+# Iotian territorial conflict, Kohm-Yang war, Neural conflict.
+# (Eminiar-Vendikar отсеивается: раса Вендикара неизвестна.)
+# =====================================================================
+PREFIX st:   <http://example.org/startrek#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?conflict (GROUP_CONCAT(DISTINCT ?sideName; separator=" vs ") AS ?belligerents)
+WHERE {
+  ?conflict rdf:type/rdfs:subClassOf* st:Conflict ;
+            st:hasThirdParty st:United_Federation_of_Planets ;
+            st:hasBelligerent ?side .
+  ?side rdfs:label ?sideName .
+  # ни у одной стороны нет варп-двигателя
+  FILTER NOT EXISTS {
+    ?conflict st:hasBelligerent ?b .
+    { ?b st:warpCapable true }
+    UNION { ?b st:representedSpecies/st:warpCapable true }
+    UNION { ?b ^st:memberOf/st:hasSpecies/st:warpCapable true }
+  }
+  # и нет стороны, раса которой неизвестна
+  FILTER NOT EXISTS {
+    ?conflict st:hasBelligerent ?b .
+    FILTER NOT EXISTS {
+      { ?b st:warpCapable false }
+      UNION { ?b st:representedSpecies/st:warpCapable false }
+      UNION { ?b ^st:memberOf/st:hasSpecies/st:warpCapable false }
+    }
+  }
+}
+GROUP BY ?conflict
+ORDER BY ?conflict
