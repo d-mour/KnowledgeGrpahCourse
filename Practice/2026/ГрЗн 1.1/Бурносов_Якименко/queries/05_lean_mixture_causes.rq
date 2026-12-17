@@ -1,0 +1,7 @@
+# При P0171 может быть подсос воздуха?
+# Граф: ontology/obd-vehicle-codes.owl
+PREFIX obd: <https://example.org/obd-vehicle-codes#>
+
+SELECT ?intakeLeakPossible WHERE {
+  BIND(EXISTS { obd:P0171 obd:possibleCauseText "Негерметичность впуска"@ru } AS ?intakeLeakPossible)
+}
