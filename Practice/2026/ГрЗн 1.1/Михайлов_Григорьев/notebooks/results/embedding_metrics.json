@@ -1,0 +1,160 @@
+{
+ "seed": 20261127,
+ "versions": {
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scikit-learn": "1.9.1",
+  "matplotlib": "3.11.2",
+  "torch": "2.15.0+cpu",
+  "pykeen": "1.11.1"
+ },
+ "listing_check": {
+  "observations": 11,
+  "cards": 11,
+  "apartments": 11,
+  "cards_observed_more_than_once": 0,
+  "apartments_with_several_cards": 0,
+  "observation_dates": {
+   "2026-10-22": 6,
+   "2026-11-26": 5
+  },
+  "pets_known": 4,
+  "rooms": {
+   "0": 1,
+   "1": 4,
+   "2": 3,
+   "3": 2,
+   "5": 1
+  }
+ },
+ "split": {
+  "seed_offset": 1,
+  "test_cells": 28,
+  "train_cells": 67,
+  "counts": {
+   "MetroEntrance": {
+    "test": 23,
+    "train": 16
+   },
+   "MetroStation": {
+    "test": 4,
+    "train": 4
+   },
+   "Park": {
+    "test": 47,
+    "train": 107
+   },
+   "Supermarket": {
+    "test": 27,
+    "train": 66
+   }
+  }
+ },
+ "embedding_split": {
+  "train_part_triples": 822,
+  "ranking_dataset_triples": 708,
+  "fit_triples": 453,
+  "eval_triples": 255,
+  "entities_total": 465,
+  "entities_in_train_part": 465,
+  "core_entities": 350,
+  "core_entities_in_both_parts": 350,
+  "entities_outside_core": 115,
+  "outside_core_by_kind": {
+   "test": 51,
+   "train": 2,
+   "название": 57,
+   "ячейка": 5
+  },
+  "triples_outside_ranking_dataset": 114,
+  "relations_in_both_parts": [
+   "cell_east_of",
+   "cell_north_of",
+   "entrance_of",
+   "has_name",
+   "in_cell",
+   "nearest_station"
+  ],
+  "eval_entities_seen_in_fit": 1.0
+ },
+ "ranking_eval": {
+  "TransE": {
+   "MR": 43.29019607843137,
+   "MRR": 0.2164625752454709,
+   "Hits@1": 0.11764705882352941,
+   "Hits@3": 0.22156862745098038,
+   "Hits@10": 0.44901960784313727
+  },
+  "случайные векторы": {
+   "MR": 177.65490196078431,
+   "MRR": 0.015182677229878233,
+   "Hits@1": 0.0,
+   "Hits@3": 0.0058823529411764705,
+   "Hits@10": 0.03137254901960784
+  }
+ },
+ "clustering": {
+  "ARI_transe": 0.004703943873763177,
+  "ARI_random_vectors": 0.002861184154510786
+ },
+ "classification": {
+  "majority_from_train": {
+   "class": "Park",
+   "test_accuracy": 0.46534653465346537
+  },
+  "majority_from_test": {
+   "class": "Park",
+   "test_accuracy": 0.46534653465346537
+  },
+  "one_hot": {
+   "C": 10.0,
+   "cv_accuracy_train": 0.8607287449392713,
+   "test_accuracy": 0.7821782178217822,
+   "test_macro_f1": 0.5669125826081267
+  },
+  "transe": {
+   "C": 100.0,
+   "cv_accuracy_train": 0.7565452091767881,
+   "test_accuracy": 0.6732673267326733,
+   "test_macro_f1": 0.6242767295597484
+  },
+  "one_hot_columns": 410,
+  "setting": "transductive: test objects and their relations were in the embedding graph, labels were not",
+  "transe_without_has_name": {
+   "C": 0.1,
+   "cv_accuracy_train": 0.5543859649122808,
+   "test_accuracy": 0.46534653465346537,
+   "test_macro_f1": 0.15878378378378377
+  }
+ },
+ "link_prediction": {
+  "test_triples": 97,
+  "candidates": 8,
+  "transe": {
+   "MRR": 0.9312714776632302,
+   "Hits@1": 0.8762886597938144,
+   "Hits@3": 0.979381443298969,
+   "MR": 1.175257731958763
+  },
+  "most_frequent_station": {
+   "MRR": 0.28457290132547863,
+   "Hits@1": 0.08247422680412371,
+   "Hits@3": 0.25773195876288657,
+   "MR": 4.896907216494846
+  },
+  "neighbour_cells_vote": {
+   "MRR": 0.8275036818851251,
+   "Hits@1": 0.7216494845360825,
+   "Hits@3": 0.8762886597938144,
+   "MR": 1.597938144329897
+  },
+  "random_expected_MRR": 0.33973214285714287,
+  "transe_MRR_by_type": {
+   "MetroEntrance": 1.0,
+   "Park": 0.9361702127659575,
+   "Supermarket": 0.8641975308641975
+  }
+ }
+}
