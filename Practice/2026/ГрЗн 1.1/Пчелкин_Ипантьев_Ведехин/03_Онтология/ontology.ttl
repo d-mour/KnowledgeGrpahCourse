@@ -1,0 +1,555 @@
+@prefix : <http://example.org/startrek#> .
+@prefix st: <http://example.org/startrek#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <http://example.org/startrek#> .
+
+<http://example.org/startrek> rdf:type owl:Ontology ;
+                               dcterms:source <https://memory-alpha.fandom.com/wiki/Conflicts> ,
+                                              <https://memory-alpha.fandom.com/wiki/First_contacts> ,
+                                              <https://memory-alpha.fandom.com/wiki/Star_Trek:_The_Original_Series> ;
+                               owl:versionInfo "2.0" ;
+                               rdfs:comment "События (конфликты, первые контакты, политические события) эпохи TOS по Memory Alpha; у событий есть appearsIn, yearFrom/yearTo, участники и вовлечённые стороны. У эпизодов — звёздная дата, дата выхода и год действия (год миссии «Энтерпрайз»)."@ru ;
+                               rdfs:label "Онтология Star Trek: The Original Series"@ru .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/source
+dcterms:source rdf:type owl:AnnotationProperty .
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+###  http://www.w3.org/2001/XMLSchema#gYear
+xsd:gYear rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/startrek#affiliatedWith
+st:affiliatedWith rdf:type owl:ObjectProperty ;
+                  owl:inverseOf st:affiliationOf ;
+                  rdfs:domain st:StarshipClass ;
+                  rdfs:range st:Faction ;
+                  rdfs:label "аффилирован с"@ru .
+
+
+###  http://example.org/startrek#affiliationOf
+st:affiliationOf rdf:type owl:ObjectProperty ;
+                 rdfs:domain st:Faction ;
+                 rdfs:range st:StarshipClass ;
+                 rdfs:label "имеет аффилированный класс"@ru .
+
+
+###  http://example.org/startrek#alliedWith
+st:alliedWith rdf:type owl:ObjectProperty ,
+                       owl:SymmetricProperty ;
+              rdfs:domain st:Organization ;
+              rdfs:range st:Organization .
+
+
+###  http://example.org/startrek#appearsIn
+st:appearsIn rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf owl:topObjectProperty ;
+             owl:inverseOf st:hasAppearance ;
+             rdfs:domain [ rdf:type owl:Class ;
+                           owl:unionOf ( st:Character
+                                         st:Event
+                                         st:Starship
+                                       )
+                         ] ;
+             rdfs:range st:Episode .
+
+
+###  http://example.org/startrek#armamentOf
+st:armamentOf rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf st:technologyOf ;
+              owl:inverseOf st:hasArmament .
+
+
+###  http://example.org/startrek#commandedBy
+st:commandedBy rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf st:hasCrewMember ;
+               owl:inverseOf st:commands .
+
+
+###  http://example.org/startrek#commands
+st:commands rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf st:servesOn ;
+            rdfs:range st:Starship ;
+            rdfs:label "командует"@ru .
+
+
+###  http://example.org/startrek#enemyOf
+st:enemyOf rdf:type owl:ObjectProperty ,
+                    owl:SymmetricProperty ;
+           rdfs:domain st:Faction ;
+           rdfs:range st:Faction ;
+           rdfs:label "враждует с"@ru .
+
+
+###  http://example.org/startrek#hasAppearance
+st:hasAppearance rdf:type owl:ObjectProperty .
+
+
+###  http://example.org/startrek#hasArmament
+st:hasArmament rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf st:hasTechnology ;
+               rdfs:range st:Weapon .
+
+
+###  http://example.org/startrek#hasBelligerent
+st:hasBelligerent rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf st:involves ;
+                  rdfs:domain st:Conflict ;
+                  rdfs:range st:Group ;
+                  rdfs:label "сторона конфликта"@ru .
+
+
+###  http://example.org/startrek#hasClass
+st:hasClass rdf:type owl:ObjectProperty ;
+            owl:inverseOf st:isClassOf ;
+            rdfs:domain st:Starship ;
+            rdfs:range st:StarshipClass ;
+            rdfs:label "класс"@ru .
+
+
+###  http://example.org/startrek#hasCrewMember
+st:hasCrewMember rdf:type owl:ObjectProperty ;
+                 owl:inverseOf st:servesOn ;
+                 rdfs:label "член экипажа"@ru .
+
+
+###  http://example.org/startrek#hasMember
+st:hasMember rdf:type owl:ObjectProperty ;
+             owl:inverseOf st:memberOf .
+
+
+###  http://example.org/startrek#hasOccupation
+st:hasOccupation rdf:type owl:ObjectProperty ;
+                 owl:inverseOf st:occupationOf .
+
+
+###  http://example.org/startrek#hasPart
+st:hasPart rdf:type owl:ObjectProperty ;
+           owl:inverseOf st:partOf .
+
+
+###  http://example.org/startrek#hasParticipant
+st:hasParticipant rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf owl:topObjectProperty ;
+                  rdfs:domain st:Event ;
+                  rdfs:range st:Character .
+
+
+###  http://example.org/startrek#hasQuadrant
+st:hasQuadrant rdf:type owl:ObjectProperty ;
+               owl:inverseOf st:quadrantOf .
+
+
+###  http://example.org/startrek#hasSpecies
+st:hasSpecies rdf:type owl:ObjectProperty ;
+              owl:inverseOf st:speciesOf ;
+              rdfs:domain st:Character ;
+              rdfs:range st:Species ;
+              rdfs:label "раса"@ru .
+
+
+###  http://example.org/startrek#hasTechnology
+st:hasTechnology rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf owl:topObjectProperty ;
+                 owl:inverseOf st:technologyOf ;
+                 rdfs:domain st:StarshipClass ;
+                 rdfs:range st:Technology .
+
+
+###  http://example.org/startrek#hasThirdParty
+st:hasThirdParty rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf st:involves ;
+                 rdfs:domain st:Event ;
+                 rdfs:range st:Group ;
+                 rdfs:comment "Сторона, не воюющая сама: посредник, наблюдатель, поставщик оружия или арбитр."@ru ;
+                 rdfs:label "третья сторона"@ru .
+
+
+###  http://example.org/startrek#homeworld
+st:homeworld rdf:type owl:ObjectProperty ;
+             owl:inverseOf st:isHomeworldOf ;
+             rdfs:domain st:Species ;
+             rdfs:range st:Planet ;
+             rdfs:label "родная планета"@ru .
+
+
+###  http://example.org/startrek#involves
+st:involves rdf:type owl:ObjectProperty ;
+            rdfs:domain st:Event ;
+            rdfs:range st:Group ;
+            rdfs:label "вовлечённая сторона"@ru .
+
+
+###  http://example.org/startrek#isClassOf
+st:isClassOf rdf:type owl:ObjectProperty .
+
+
+###  http://example.org/startrek#isHomeworldOf
+st:isHomeworldOf rdf:type owl:ObjectProperty .
+
+
+###  http://example.org/startrek#locatedAt
+st:locatedAt rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf owl:topObjectProperty ;
+             rdfs:domain st:Location ;
+             rdfs:range st:Location .
+
+
+###  http://example.org/startrek#memberOf
+st:memberOf rdf:type owl:ObjectProperty ;
+            rdfs:domain st:Character ;
+            rdfs:range st:Organization ;
+            rdfs:label "состоит в"@ru .
+
+
+###  http://example.org/startrek#occupationOf
+st:occupationOf rdf:type owl:ObjectProperty .
+
+
+###  http://example.org/startrek#occurredAt
+st:occurredAt rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf owl:topObjectProperty ;
+              rdfs:domain st:Event ;
+              rdfs:range st:Location .
+
+
+###  http://example.org/startrek#occurredDuring
+st:occurredDuring rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf owl:topObjectProperty ;
+                  rdf:type owl:TransitiveProperty ;
+                  rdfs:domain st:Event ;
+                  rdfs:range st:Event .
+
+
+###  http://example.org/startrek#operatedBy
+st:operatedBy rdf:type owl:ObjectProperty ;
+              owl:inverseOf st:operates ;
+              rdfs:domain st:StarshipClass ;
+              rdfs:range st:Organization ;
+              rdfs:label "принадлежит"@ru .
+
+
+###  http://example.org/startrek#operates
+st:operates rdf:type owl:ObjectProperty .
+
+
+###  http://example.org/startrek#ownedBy
+st:ownedBy rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf owl:topObjectProperty ;
+           owl:inverseOf st:owns ;
+           rdfs:domain st:StarshipClass ;
+           rdfs:range st:Organization .
+
+
+###  http://example.org/startrek#owns
+st:owns rdf:type owl:ObjectProperty .
+
+
+###  http://example.org/startrek#partOf
+st:partOf rdf:type owl:ObjectProperty ,
+                   owl:TransitiveProperty ;
+          rdfs:domain st:Organization ;
+          rdfs:range st:Organization ;
+          rdfs:label "входит в"@ru .
+
+
+###  http://example.org/startrek#quadrantOf
+st:quadrantOf rdf:type owl:ObjectProperty .
+
+
+###  http://example.org/startrek#representedSpecies
+st:representedSpecies rdf:type owl:ObjectProperty ;
+                      rdfs:subPropertyOf owl:topObjectProperty ;
+                      rdfs:domain st:Faction ;
+                      rdfs:range st:Species .
+
+
+###  http://example.org/startrek#servesOn
+st:servesOn rdf:type owl:ObjectProperty ;
+            rdfs:domain st:Character ;
+            rdfs:range st:Starship ;
+            rdfs:label "служит на"@ru .
+
+
+###  http://example.org/startrek#speciesOf
+st:speciesOf rdf:type owl:ObjectProperty .
+
+
+###  http://example.org/startrek#technologyOf
+st:technologyOf rdf:type owl:ObjectProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/startrek#airDate
+st:airDate rdf:type owl:DatatypeProperty ;
+           rdfs:domain st:Episode ;
+           rdfs:range xsd:date .
+
+
+###  http://example.org/startrek#crewSize
+st:crewSize rdf:type owl:DatatypeProperty ;
+            rdfs:range xsd:integer ;
+            rdfs:label "численность экипажа"@ru .
+
+
+###  http://example.org/startrek#episodeNumber
+st:episodeNumber rdf:type owl:DatatypeProperty ;
+                 rdfs:domain st:Episode ;
+                 rdfs:range xsd:integer .
+
+
+###  http://example.org/startrek#gender
+st:gender rdf:type owl:DatatypeProperty ;
+          rdfs:range xsd:string ;
+          rdfs:label "пол"@ru .
+
+
+###  http://example.org/startrek#inUniverseYear
+st:inUniverseYear rdf:type owl:DatatypeProperty ;
+                  rdfs:domain st:Episode ;
+                  rdfs:range xsd:gYear ;
+                  rdfs:comment "Год действия эпизода по хронологии Memory Alpha (для эпизодов с путешествиями во времени — год миссии «Энтерпрайз»)."@ru ;
+                  rdfs:label "год действия"@ru .
+
+
+###  http://example.org/startrek#isAlternateReality
+st:isAlternateReality rdf:type owl:DatatypeProperty ;
+                      rdfs:range xsd:boolean .
+
+
+###  http://example.org/startrek#isMirror
+st:isMirror rdf:type owl:DatatypeProperty ;
+            rdfs:range xsd:boolean .
+
+
+###  http://example.org/startrek#registry
+st:registry rdf:type owl:DatatypeProperty ;
+            rdfs:range xsd:string ;
+            rdfs:label "регистрационный номер"@ru .
+
+
+###  http://example.org/startrek#seasonNumber
+st:seasonNumber rdf:type owl:DatatypeProperty ;
+                rdfs:domain st:Episode ;
+                rdfs:range xsd:integer .
+
+
+###  http://example.org/startrek#stardate
+st:stardate rdf:type owl:DatatypeProperty ;
+            rdfs:domain st:Episode ;
+            rdfs:range xsd:string .
+
+
+###  http://example.org/startrek#telepathic
+st:telepathic rdf:type owl:DatatypeProperty ;
+              rdfs:range xsd:boolean ;
+              rdfs:label "телепатия"@ru .
+
+
+###  http://example.org/startrek#warpCapable
+st:warpCapable rdf:type owl:DatatypeProperty ;
+               rdfs:range xsd:boolean ;
+               rdfs:label "владеет варп-двигателем"@ru .
+
+
+###  http://example.org/startrek#yearFrom
+st:yearFrom rdf:type owl:DatatypeProperty ;
+            rdfs:domain st:Event ;
+            rdfs:range xsd:gYear ;
+            rdfs:label "год начала"@ru .
+
+
+###  http://example.org/startrek#yearOfBirth
+st:yearOfBirth rdf:type owl:DatatypeProperty ;
+               rdfs:range xsd:gYear ;
+               rdfs:label "год рождения"@ru .
+
+
+###  http://example.org/startrek#yearTo
+st:yearTo rdf:type owl:DatatypeProperty ;
+          rdfs:domain st:Event ;
+          rdfs:range xsd:gYear ;
+          rdfs:label "год окончания"@ru .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/startrek#AstronomicalObject
+st:AstronomicalObject rdf:type owl:Class ;
+                      rdfs:subClassOf st:Location .
+
+
+###  http://example.org/startrek#Battle
+st:Battle rdf:type owl:Class ;
+          rdfs:subClassOf st:Conflict .
+
+
+###  http://example.org/startrek#Character
+st:Character rdf:type owl:Class ;
+             rdfs:label "Персонаж"@ru .
+
+
+###  http://example.org/startrek#Conflict
+st:Conflict rdf:type owl:Class ;
+            rdfs:subClassOf st:Event .
+
+
+###  http://example.org/startrek#Discovery
+st:Discovery rdf:type owl:Class ;
+             rdfs:subClassOf st:Event .
+
+
+###  http://example.org/startrek#Episode
+st:Episode rdf:type owl:Class .
+
+
+###  http://example.org/startrek#Event
+st:Event rdf:type owl:Class .
+
+
+###  http://example.org/startrek#Faction
+st:Faction rdf:type owl:Class ;
+           rdfs:subClassOf st:Organization ;
+           rdfs:label "Фракция"@ru .
+
+
+###  http://example.org/startrek#FirstContact
+st:FirstContact rdf:type owl:Class ;
+                rdfs:subClassOf st:Discovery .
+
+
+###  http://example.org/startrek#Galaxy
+st:Galaxy rdf:type owl:Class ;
+          rdfs:subClassOf st:AstronomicalObject .
+
+
+###  http://example.org/startrek#Group
+st:Group rdf:type owl:Class .
+
+
+###  http://example.org/startrek#GuestCharacter
+st:GuestCharacter rdf:type owl:Class ;
+                  rdfs:subClassOf st:Character .
+
+
+###  http://example.org/startrek#Incident
+st:Incident rdf:type owl:Class ;
+            rdfs:subClassOf st:Conflict .
+
+
+###  http://example.org/startrek#Location
+st:Location rdf:type owl:Class .
+
+
+###  http://example.org/startrek#MainCharacter
+st:MainCharacter rdf:type owl:Class ;
+                 rdfs:subClassOf st:Character ;
+                 rdfs:label "Главный герой"@ru .
+
+
+###  http://example.org/startrek#MilitaryRank
+st:MilitaryRank rdf:type owl:Class ;
+                rdfs:subClassOf st:Occupation .
+
+
+###  http://example.org/startrek#Nebula
+st:Nebula rdf:type owl:Class ;
+          rdfs:subClassOf st:AstronomicalObject .
+
+
+###  http://example.org/startrek#Occupation
+st:Occupation rdf:type owl:Class .
+
+
+###  http://example.org/startrek#Organization
+st:Organization rdf:type owl:Class ;
+                rdfs:subClassOf st:Group ;
+                rdfs:label "Организация"@ru .
+
+
+###  http://example.org/startrek#Planet
+st:Planet rdf:type owl:Class ;
+          rdfs:subClassOf st:AstronomicalObject ;
+          rdfs:label "Планета"@ru .
+
+
+###  http://example.org/startrek#PoliticalEvent
+st:PoliticalEvent rdf:type owl:Class ;
+                  rdfs:subClassOf st:Event .
+
+
+###  http://example.org/startrek#Quadrant
+st:Quadrant rdf:type owl:Class ;
+            rdfs:subClassOf st:AstronomicalObject .
+
+
+###  http://example.org/startrek#RecurringCharacter
+st:RecurringCharacter rdf:type owl:Class ;
+                      rdfs:subClassOf st:Character .
+
+
+###  http://example.org/startrek#Species
+st:Species rdf:type owl:Class ;
+           rdfs:subClassOf st:Group ;
+           rdfs:label "Раса"@ru .
+
+
+###  http://example.org/startrek#Star
+st:Star rdf:type owl:Class ;
+        rdfs:subClassOf st:AstronomicalObject .
+
+
+###  http://example.org/startrek#StarSystem
+st:StarSystem rdf:type owl:Class ;
+              rdfs:subClassOf st:AstronomicalObject .
+
+
+###  http://example.org/startrek#Starship
+st:Starship rdf:type owl:Class ;
+            rdfs:subClassOf st:Technology ;
+            rdfs:label "Корабль"@ru .
+
+
+###  http://example.org/startrek#StarshipClass
+st:StarshipClass rdf:type owl:Class ;
+                 rdfs:subClassOf st:Technology ;
+                 rdfs:label "Класс корабля"@ru .
+
+
+###  http://example.org/startrek#Technology
+st:Technology rdf:type owl:Class .
+
+
+###  http://example.org/startrek#War
+st:War rdf:type owl:Class ;
+       rdfs:subClassOf st:Conflict .
+
+
+###  http://example.org/startrek#Weapon
+st:Weapon rdf:type owl:Class ;
+          rdfs:subClassOf st:Technology .
