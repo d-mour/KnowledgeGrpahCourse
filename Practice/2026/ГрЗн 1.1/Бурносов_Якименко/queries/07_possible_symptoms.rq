@@ -1,0 +1,8 @@
+# Мотор трясёт на холостых. Это может быть связано с P0301?
+# Граф: ontology/obd-vehicle-codes.owl
+PREFIX obd: <https://example.org/obd-vehicle-codes#>
+
+SELECT DISTINCT ?symptom WHERE {
+  obd:P0301 obd:symptomText ?symptom .
+}
+ORDER BY ?symptom

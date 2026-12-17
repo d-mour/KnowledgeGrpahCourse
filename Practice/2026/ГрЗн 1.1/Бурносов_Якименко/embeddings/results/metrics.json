@@ -1,0 +1,53 @@
+{
+  "dataset": {
+    "codes": 1600,
+    "labeled_codes": 1600,
+    "entities": 8992,
+    "relations": 9,
+    "train": 12058,
+    "validation": 1507,
+    "test": 1507
+  },
+  "best_epoch": 40,
+  "validation": {
+    "MR": 328.02322495023225,
+    "MRR": 0.24927861125080344,
+    "Hits@1": 0.17086927670869276,
+    "Hits@3": 0.27670869276708693,
+    "Hits@10": 0.40842733908427337
+  },
+  "test": {
+    "MR": 302.2959522229595,
+    "MRR": 0.26477612034906284,
+    "Hits@1": 0.18546781685467817,
+    "Hits@3": 0.2923025879230259,
+    "Hits@10": 0.4283344392833444
+  },
+  "clustering_ARI": -0.014096223285730068,
+  "classification": {
+    "TransE": {
+      "accuracy": 0.81875,
+      "balanced_accuracy": 0.2550433037600338
+    },
+    "one-hot ID": {
+      "accuracy": 0.821875,
+      "balanced_accuracy": 0.25
+    },
+    "частый класс train": {
+      "accuracy": 0.821875,
+      "balanced_accuracy": 0.25
+    },
+    "частый класс test": {
+      "accuracy": 0.821875,
+      "balanced_accuracy": 0.25
+    }
+  },
+  "missing_code_head": {
+    "triples": 1507,
+    "MR": 247.33510285335103,
+    "MRR": 0.2241647002412391,
+    "Hits@1": 0.16854678168546783,
+    "Hits@3": 0.24087591240875914,
+    "Hits@10": 0.33311214333112144
+  }
+}

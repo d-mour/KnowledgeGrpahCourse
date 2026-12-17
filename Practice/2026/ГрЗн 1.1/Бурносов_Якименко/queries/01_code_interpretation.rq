@@ -1,0 +1,7 @@
+# Подключил сканер, а там P0301. Что это за ошибка?
+# Граф: ontology/obd-vehicle-codes.owl
+PREFIX obd: <https://example.org/obd-vehicle-codes#>
+
+SELECT ?description WHERE {
+  obd:P0301 obd:definitionText ?description .
+}

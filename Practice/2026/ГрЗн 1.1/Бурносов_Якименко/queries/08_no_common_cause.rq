@@ -1,0 +1,8 @@
+# Высветились P0351 и P0171. Это одна проблема или искать причины отдельно?
+# Граф: ontology/obd-vehicle-codes.owl
+PREFIX obd: <https://example.org/obd-vehicle-codes#>
+
+SELECT (COUNT(DISTINCT ?cause) AS ?commonCauseCount) WHERE {
+  obd:P0351 obd:possibleCauseText ?cause .
+  obd:P0171 obd:possibleCauseText ?cause .
+}
