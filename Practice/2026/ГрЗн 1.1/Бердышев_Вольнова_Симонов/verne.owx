@@ -1,0 +1,255 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.semanticweb.org/grigory/ontologies/2026/10/untitled-ontology-4"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://www.semanticweb.org/grigory/ontologies/2026/10/untitled-ontology-4">
+    <Prefix name="" IRI="http://www.semanticweb.org/grigory/ontologies/2026/10/untitled-ontology-4/"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <Literal>Jule Verne ontology</Literal>
+    </Annotation>
+    <Declaration>
+        <Class IRI="#Абстрактная_идея"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Вымышленные_изобретения"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Вымышленный_герой"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Источник"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Научный_источник"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Патент"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Персона"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Реальные_изобретения"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Реальный_человек"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Роман"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Устройство"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#вдохновлен"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#вдохновлен_романом"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#воплощает_концепт_в_реальности"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#изобретено_в_реальности"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#описывает_устройство"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#основано_на_науке"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#придумано_в_книге"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#реализует_концепт_в_книге"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#URL_источника"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#Год_публикации"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#Год_создания_реального_изобретения"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#Название_технологии"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#Номер_патента"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#Страна_патента"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="#Вымышленные_изобретения"/>
+        <Class IRI="#Устройство"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Вымышленный_герой"/>
+        <Class IRI="#Персона"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Научный_источник"/>
+        <Class IRI="#Источник"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Патент"/>
+        <Class IRI="#Источник"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Реальные_изобретения"/>
+        <Class IRI="#Устройство"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Реальный_человек"/>
+        <Class IRI="#Персона"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Роман"/>
+        <Class IRI="#Источник"/>
+    </SubClassOf>
+    <DisjointClasses>
+        <Class IRI="#Вымышленный_герой"/>
+        <Class IRI="#Реальный_человек"/>
+    </DisjointClasses>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#воплощает_концепт_в_реальности"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#вдохновлен"/>
+        <Class IRI="#Реальный_человек"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#воплощает_концепт_в_реальности"/>
+        <Class IRI="#Вымышленные_изобретения"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#изобретено_в_реальности"/>
+        <Class IRI="#Реальные_изобретения"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#описывает_устройство"/>
+        <Class IRI="#Роман"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#основано_на_науке"/>
+        <Class IRI="#Вымышленные_изобретения"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#придумано_в_книге"/>
+        <Class IRI="#Вымышленные_изобретения"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#реализует_концепт_в_книге"/>
+        <Class IRI="#Вымышленные_изобретения"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#вдохновлен"/>
+        <ObjectUnionOf>
+            <Class IRI="#Вымышленные_изобретения"/>
+            <Class IRI="#Роман"/>
+        </ObjectUnionOf>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#воплощает_концепт_в_реальности"/>
+        <Class IRI="#Абстрактная_идея"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#изобретено_в_реальности"/>
+        <Class IRI="#Реальный_человек"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#описывает_устройство"/>
+        <Class IRI="#Устройство"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#основано_на_науке"/>
+        <ObjectUnionOf>
+            <Class IRI="#Научный_источник"/>
+            <Class IRI="#Патент"/>
+        </ObjectUnionOf>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#придумано_в_книге"/>
+        <Class IRI="#Роман"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#реализует_концепт_в_книге"/>
+        <Class IRI="#Абстрактная_идея"/>
+    </ObjectPropertyRange>
+    <DataPropertyDomain>
+        <DataProperty IRI="#URL_источника"/>
+        <Class IRI="#Источник"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#Год_публикации"/>
+        <Class IRI="#Источник"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#Год_создания_реального_изобретения"/>
+        <Class IRI="#Реальные_изобретения"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#Название_технологии"/>
+        <Class IRI="#Устройство"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#Номер_патента"/>
+        <Class IRI="#Патент"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#Страна_патента"/>
+        <Class IRI="#Патент"/>
+    </DataPropertyDomain>
+    <DataPropertyRange>
+        <DataProperty IRI="#URL_источника"/>
+        <Datatype abbreviatedIRI="xsd:anyURI"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#Год_публикации"/>
+        <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#Год_создания_реального_изобретения"/>
+        <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#Название_технологии"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#Номер_патента"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#Страна_патента"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Научный_источник</IRI>
+        <Literal>любой материал, теория и т.п. (т.е может быть без патента)</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="owl:deprecated"/>
+        <IRI>#вдохновлен_романом</IRI>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#boolean">true</Literal>
+    </AnnotationAssertion>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
