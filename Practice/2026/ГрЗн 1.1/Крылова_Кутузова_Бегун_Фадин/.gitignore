@@ -1,0 +1,20 @@
+# Локальные входы и результаты повторного расчёта
+data/
+*.zip
+*.ttl
+!/03_Онтология/ontology.ttl
+*.rdf
+*.owl
+*.nt
+*.nq
+*.trig
+*video_metadata*.csv
+*predictions.csv
+*cluster_points*.csv
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.env
+.env.*
