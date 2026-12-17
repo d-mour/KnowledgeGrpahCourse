@@ -1,0 +1,500 @@
+@prefix kg: <https://example.org/tiktok-kg/hierarchy#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/tiktok-kg/hierarchy> a owl:Ontology ;
+    rdfs:label "От мема к фандому — учебная онтология TikTok"@ru ;
+    rdfs:comment "Семь предметных классов и класс измерений. Виды челленджей выделяются по воспроизводимому действию; виды видео — по роли публикации относительно тренда. Популярность хранится в числовых свойствах и измерениях, а не в подклассах."@ru ;
+    owl:versionInfo "0.6.0 — логически однородная иерархия без пороговых типов видео, 2026-11-03" .
+
+kg:ActingChallengeTrend a owl:Class ;
+    rdfs:label "Актёрский челлендж"@ru ;
+    rdfs:comment "Главное повторяемое действие — разыграть или повторить небольшую сцену/реплику."@ru ;
+    rdfs:subClassOf kg:ChallengeTrend .
+
+kg:DanceChallengeTrend a owl:Class ;
+    rdfs:label "Танцевальный челлендж"@ru ;
+    rdfs:comment "Челлендж, главным воспроизводимым действием которого является танец."@ru ;
+    rdfs:subClassOf kg:ChallengeTrend .
+
+kg:Fandom a owl:Class ;
+    rdfs:label "Фандом"@ru ;
+    rdfs:comment "Сообщество, объединённое интересом к конкретному культурному объекту."@ru ;
+    rdfs:subClassOf kg:Community .
+
+kg:FitnessChallengeTrend a owl:Class ;
+    rdfs:label "Спортивный челлендж"@ru ;
+    rdfs:comment "Главное повторяемое действие — выполнить физическое упражнение или спортивное задание."@ru ;
+    rdfs:subClassOf kg:ChallengeTrend .
+
+kg:GestureChallengeTrend a owl:Class ;
+    rdfs:label "Жестовый челлендж"@ru ;
+    rdfs:comment "Главное повторяемое действие — воспроизвести последовательность жестов или движений рук."@ru ;
+    rdfs:subClassOf kg:ChallengeTrend .
+
+kg:LipSyncChallengeTrend a owl:Class ;
+    rdfs:label "Липсинк-челлендж"@ru ;
+    rdfs:comment "Челлендж, главным воспроизводимым действием которого является синхронизация губ со звуком."@ru ;
+    rdfs:subClassOf kg:ChallengeTrend .
+
+kg:Meme a owl:Class ;
+    rdfs:label "Мем"@ru ;
+    rdfs:comment "Мем — разновидность интернет-тренда; может распространяться в том числе в формате челленджа."@ru ;
+    rdfs:subClassOf kg:Trend .
+
+kg:TransformationChallengeTrend a owl:Class ;
+    rdfs:label "Челлендж-преображение"@ru ;
+    rdfs:comment "Главное повторяемое действие — показать преображение/смену образа, например до и после."@ru ;
+    rdfs:subClassOf kg:ChallengeTrend .
+
+kg:TrendCommentaryVideo a owl:Class ;
+    rdfs:label "Видео — обсуждение тренда"@ru ;
+    rdfs:comment "Видео, которое комментирует, объясняет или анализирует тренд; не обязательно является участием."@ru ;
+    rdfs:subClassOf kg:Video ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kg:Video [ a owl:Restriction ;
+                        owl:onProperty kg:videoDiscussesTrend ;
+                        owl:someValuesFrom kg:Trend ] ) ],
+        [ a owl:Class ;
+            owl:intersectionOf ( kg:Video [ a owl:Restriction ;
+                        owl:onProperty kg:videoDiscussesTrend ;
+                        owl:someValuesFrom kg:Trend ] ) ] .
+
+kg:TrendParticipationVideo a owl:Class ;
+    rdfs:label "Видео — участие в тренде"@ru ;
+    rdfs:comment "Видео, где автор воспроизводит сам тренд; выводится по videoHasTrend."@ru ;
+    rdfs:subClassOf kg:Video ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kg:Video [ a owl:Restriction ;
+                        owl:onProperty kg:videoHasTrend ;
+                        owl:someValuesFrom kg:Trend ] ) ],
+        [ a owl:Class ;
+            owl:intersectionOf ( kg:Video [ a owl:Restriction ;
+                        owl:onProperty kg:videoHasTrend ;
+                        owl:someValuesFrom kg:Trend ] ) ] .
+
+kg:articleKeyword a owl:DatatypeProperty ;
+    rdfs:label "ключевое слово статьи KYM"@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range xsd:string .
+
+kg:authorBelongsToCommunity a owl:ObjectProperty ;
+    rdfs:label "автор связан с сообществом"@ru ;
+    rdfs:comment "Факт связи требуется подтверждать: одного общего хэштега недостаточно."@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range kg:Community .
+
+kg:authorCollaboratedWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "автор сотрудничал с автором"@ru ;
+    rdfs:comment "Только подтверждённые сотрудничества: совпадение тренда не означает коллаборацию."@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range kg:Author .
+
+kg:authorCreatedVideo a owl:ObjectProperty ;
+    rdfs:label "автор создал видео"@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range kg:Video ;
+    owl:inverseOf kg:videoCreatedBy .
+
+kg:authorDescription a owl:DatatypeProperty ;
+    rdfs:label "описание автора из Wikidata"@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range xsd:string .
+
+kg:authorMemberOfHouse a owl:ObjectProperty ;
+    rdfs:label "автор состоит в хаусе"@ru ;
+    rdfs:comment "Упрощённая текущая связь. Историческое членство с началом и концом отдельно не моделируется."@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range kg:TikTokHouse .
+
+kg:authorPreviouslyMemberOfHouse a owl:ObjectProperty ;
+    rdfs:label "автор ранее состоял в хаусе"@ru ;
+    rdfs:comment "Историческая связь без автоматического вывода, что автор был участником во время публикации конкретного видео."@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range kg:TikTokHouse .
+
+kg:birthDateRaw a owl:DatatypeProperty ;
+    rdfs:label "дата рождения в формате источника"@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range xsd:string .
+
+kg:checkedAt a owl:DatatypeProperty ;
+    rdfs:label "дата проверки данных"@ru ;
+    rdfs:range xsd:date .
+
+kg:commentsCount a owl:DatatypeProperty ;
+    rdfs:label "комментарии"@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range xsd:nonNegativeInteger .
+
+kg:communityAssociatedWithTrend a owl:ObjectProperty ;
+    rdfs:label "сообщество связано с трендом"@ru ;
+    rdfs:domain kg:Community ;
+    rdfs:range kg:Trend .
+
+kg:contentUrl a owl:DatatypeProperty ;
+    rdfs:label "ссылка на публикацию"@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range xsd:string .
+
+kg:countryQId a owl:DatatypeProperty ;
+    rdfs:label "страна гражданства, Wikidata Q-ID"@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range xsd:string .
+
+kg:creatorUsername a owl:DatatypeProperty ;
+    rdfs:label "имя пользователя (username)"@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range xsd:string .
+
+kg:engagementRate a owl:DatatypeProperty ;
+    rdfs:label "доля вовлечённости"@ru ;
+    rdfs:comment "Опциональный вычисленный атрибут: (лайки + комментарии + репосты) / просмотры при просмотрах > 0, например 0.10 = 10%. OWL сам арифметику не выполняет."@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range xsd:decimal .
+
+kg:externalId a owl:DatatypeProperty ;
+    rdfs:label "ID на платформе"@ru ;
+    rdfs:range xsd:string .
+
+kg:hashtagAssociatedWithTrend a owl:ObjectProperty ;
+    rdfs:label "хэштег связан с трендом"@ru ;
+    rdfs:domain kg:Hashtag ;
+    rdfs:range kg:Trend ;
+    owl:inverseOf kg:trendAssociatedWithHashtag .
+
+kg:hashtagCategory a owl:DatatypeProperty ;
+    rdfs:label "категория хэштега в Creative Center"@ru ;
+    rdfs:domain kg:Hashtag ;
+    rdfs:range xsd:string .
+
+kg:hashtagRelatedToHashtag a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "связанный хэштег (из аналитики)"@ru ;
+    rdfs:comment "Только если отношение явно опубликовано; совместная встречаемость в тексте не равна такой связи."@ru ;
+    rdfs:domain kg:Hashtag ;
+    rdfs:range kg:Hashtag .
+
+kg:hashtagText a owl:DatatypeProperty ;
+    rdfs:label "текст хэштега"@ru ;
+    rdfs:domain kg:Hashtag ;
+    rdfs:range xsd:string .
+
+kg:historicalMembershipNote a owl:DatatypeProperty ;
+    rdfs:label "период исторического членства"@ru ;
+    rdfs:comment "Текстовая помета. При нескольких домах с точными датами потребуется отдельная сущность членства."@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range xsd:string .
+
+kg:isApproximate a owl:DatatypeProperty ;
+    rdfs:label "приблизительная оценка"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:boolean .
+
+kg:isLowerBound a owl:DatatypeProperty ;
+    rdfs:label "значение является нижней границей"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:boolean .
+
+kg:kymEntryUrl a owl:DatatypeProperty ;
+    rdfs:label "страница Know Your Meme"@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range xsd:string .
+
+kg:likes a owl:DatatypeProperty ;
+    rdfs:label "лайки"@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range xsd:nonNegativeInteger .
+
+kg:memeTemplate a owl:DatatypeProperty ;
+    rdfs:label "мемный шаблон (если есть)"@ru ;
+    rdfs:comment "Необязательное название или описание мема, связанного с трендом: без отдельного класса на данном этапе."@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range xsd:string .
+
+kg:metricCaveat a owl:DatatypeProperty ;
+    rdfs:label "ограничение достоверности метрики"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:string .
+
+kg:metricMeasuredOn a owl:DatatypeProperty ;
+    rdfs:label "известная дата измерения"@ru ;
+    rdfs:comment "НЕ указывается, если известна только дата статьи или возраст видео на тот момент."@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:date .
+
+kg:metricName a owl:DatatypeProperty ;
+    rdfs:label "название метрики"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:string .
+
+kg:metricRawValue a owl:DatatypeProperty ;
+    rdfs:label "округлённое число как на сайте"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:string .
+
+kg:metricRegion a owl:DatatypeProperty ;
+    rdfs:label "регион выгрузки"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:string .
+
+kg:metricReportedPeriod a owl:DatatypeProperty ;
+    rdfs:label "период, описанный источником"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:string .
+
+kg:metricRetrievedOn a owl:DatatypeProperty ;
+    rdfs:label "дата выгрузки/проверки источника"@ru ;
+    rdfs:comment "Не тождественна времени фактического измерения показателя."@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:date .
+
+kg:metricScope a owl:DatatypeProperty ;
+    rdfs:label "область охвата измерения"@ru ;
+    rdfs:comment "Например single_video, sample_videos или platform_report. Показатели этих групп нельзя складывать."@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:string .
+
+kg:metricUnit a owl:DatatypeProperty ;
+    rdfs:label "единица измерения"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:string .
+
+kg:metricValue a owl:DatatypeProperty ;
+    rdfs:label "числовое значение метрики"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:nonNegativeInteger .
+
+kg:metricWindow a owl:DatatypeProperty ;
+    rdfs:label "временной фильтр Creative Center"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range xsd:string .
+
+kg:metricsMeasuredAt a owl:DatatypeProperty ;
+    rdfs:label "время измерения показателей"@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range xsd:dateTime .
+
+kg:observationForHashtag a owl:ObjectProperty ;
+    rdfs:label "измерение относится к хэштегу"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range kg:Hashtag .
+
+kg:observationForTrend a owl:ObjectProperty ;
+    rdfs:label "измерение относится к тренду"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range kg:Trend .
+
+kg:observationForVideo a owl:ObjectProperty ;
+    rdfs:label "измерение относится к видео"@ru ;
+    rdfs:domain kg:MetricObservation ;
+    rdfs:range kg:Video .
+
+kg:occupationLabel a owl:DatatypeProperty ;
+    rdfs:label "род деятельности (Wikidata)"@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range xsd:string .
+
+kg:occupationQId a owl:DatatypeProperty ;
+    rdfs:label "род деятельности, Wikidata Q-ID"@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range xsd:string .
+
+kg:originDate a owl:DatatypeProperty ;
+    rdfs:label "дата первоначальной публикации формата"@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range xsd:date .
+
+kg:originPlatform a owl:DatatypeProperty ;
+    rdfs:label "платформа первоначальной публикации"@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range xsd:string .
+
+kg:provenanceMethod a owl:DatatypeProperty ;
+    rdfs:label "способ получения данных"@ru ;
+    rdfs:range xsd:string .
+
+kg:shares a owl:DatatypeProperty ;
+    rdfs:label "репосты"@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range xsd:nonNegativeInteger .
+
+kg:soundArtistName a owl:DatatypeProperty ;
+    rdfs:label "имя исполнителя звука"@ru ;
+    rdfs:domain kg:Sound ;
+    rdfs:range xsd:string .
+
+kg:sourceUrl a owl:DatatypeProperty ;
+    rdfs:label "URL подтверждающего источника"@ru ;
+    rdfs:comment "Адрес конкретной публикации или карточки. Для нескольких фактов могут потребоваться разные источники; здесь хранится на объекте."@ru ;
+    rdfs:range xsd:string .
+
+kg:tiktokNumericUserId a owl:DatatypeProperty ;
+    rdfs:label "числовой ID аккаунта TikTok из Wikidata"@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range xsd:string .
+
+kg:trendAppearsInVideo a owl:ObjectProperty ;
+    rdfs:label "тренд встречается в видео"@ru ;
+    rdfs:comment "Только наблюдаемое наличие, не причинное влияние и не доказательство происхождения тренда."@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range kg:Video ;
+    owl:inverseOf kg:videoHasTrend .
+
+kg:trendCreatedBy a owl:ObjectProperty ;
+    rdfs:label "автор исходного формата тренда"@ru ;
+    rdfs:comment "Только с подтверждением авторства; отличается от популяризатора."@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range kg:Author .
+
+kg:trendDescription a owl:DatatypeProperty ;
+    rdfs:label "краткое описание тренда"@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range xsd:string .
+
+kg:trendMentionsHashtag a owl:ObjectProperty ;
+    rdfs:label "в статье о тренде упоминается хэштег"@ru ;
+    rdfs:comment "Слабая связь: текст Know Your Meme содержит хэштег; это НЕ подтверждает официальное отношение хэштега к тренду."@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range kg:Hashtag .
+
+kg:trendOriginLabel a owl:DatatypeProperty ;
+    rdfs:label "платформа происхождения по KYM"@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range xsd:string .
+
+kg:trendOriginRegion a owl:DatatypeProperty ;
+    rdfs:label "регион происхождения в Know Your Meme"@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range xsd:string .
+
+kg:trendPopularizedBy a owl:ObjectProperty ;
+    rdfs:label "тренд популяризован автором"@ru ;
+    rdfs:comment "Внешний источник должен явно подтверждать роль популяризатора."@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range kg:Author .
+
+kg:trendReferencesVideo a owl:ObjectProperty ;
+    rdfs:label "статья о тренде упоминает видео"@ru ;
+    rdfs:comment "Автоматически извлечённая ссылка на TikTok-видео в статье Know Your Meme. Не свидетельствует сама по себе об участии в челлендже."@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range kg:Video .
+
+kg:trendTypeLabel a owl:DatatypeProperty ;
+    rdfs:label "тип материала по Know Your Meme"@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range xsd:string .
+
+kg:trendUsesSound a owl:ObjectProperty ;
+    rdfs:label "характерный звук тренда"@ru ;
+    rdfs:comment "Не доказывает автоматически, что звук присутствует в каждом связанном видео."@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range kg:Sound .
+
+kg:trendYear a owl:DatatypeProperty ;
+    rdfs:label "год возникновения по KYM"@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range xsd:gYear .
+
+kg:videoContainsHashtag a owl:ObjectProperty ;
+    rdfs:label "видео содержит хэштег"@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range kg:Hashtag .
+
+kg:videoPublishedAt a owl:DatatypeProperty ;
+    rdfs:label "дата и время публикации"@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range xsd:dateTime .
+
+kg:videoPublishedOn a owl:DatatypeProperty ;
+    rdfs:label "дата публикации без времени"@ru ;
+    rdfs:comment "Используется, если час/минуты публикации неизвестны. Не подставляйте фиктивное время 00:00."@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range xsd:date .
+
+kg:videoUsesSound a owl:ObjectProperty ;
+    rdfs:label "видео использует звук"@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range kg:Sound .
+
+kg:views a owl:DatatypeProperty ;
+    rdfs:label "просмотры"@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range xsd:nonNegativeInteger .
+
+kg:wikidataId a owl:DatatypeProperty ;
+    rdfs:label "Wikidata Q-ID автора"@ru ;
+    rdfs:domain kg:Author ;
+    rdfs:range xsd:string .
+
+kg:trendAssociatedWithHashtag a owl:ObjectProperty ;
+    rdfs:label "хэштег, связанный с трендом"@ru ;
+    rdfs:comment "Не доказывает, что этот хэштег указан в описании конкретного видео."@ru ;
+    rdfs:domain kg:Trend ;
+    rdfs:range kg:Hashtag .
+
+kg:videoDiscussesTrend a owl:ObjectProperty ;
+    rdfs:label "видео обсуждает тренд"@ru ;
+    rdfs:comment "Для реакций, обзоров и объяснений; не равнозначно участию в танцевальном челлендже."@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range kg:Trend .
+
+kg:videoCreatedBy a owl:ObjectProperty ;
+    rdfs:label "видео создано автором"@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range kg:Author .
+
+kg:videoHasTrend a owl:ObjectProperty ;
+    rdfs:label "в видео наблюдается тренд"@ru ;
+    rdfs:comment "Обратное отношение к trendAppearsInVideo, может выводиться reasoner автоматически."@ru ;
+    rdfs:domain kg:Video ;
+    rdfs:range kg:Trend .
+
+kg:TikTokHouse a owl:Class ;
+    rdfs:label "TikTok-хаус"@ru ;
+    rdfs:comment "Объединение авторов; отличается от онлайн-сообщества как социальной среды."@ru .
+
+kg:Community a owl:Class ;
+    rdfs:label "Интернет-сообщество"@ru .
+
+kg:Sound a owl:Class ;
+    rdfs:label "Звук / песня"@ru .
+
+kg:ChallengeTrend a owl:Class ;
+    rdfs:label "Челлендж"@ru ;
+    rdfs:comment "Тренд, в котором пользователи повторяют определённое задание или действие."@ru ;
+    rdfs:subClassOf kg:Trend .
+
+kg:Hashtag a owl:Class ;
+    rdfs:label "Хэштег"@ru .
+
+kg:MetricObservation a owl:Class ;
+    rdfs:label "Зафиксированное измерение метрики"@ru ;
+    rdfs:comment "Число, единица, источник и период; может относиться к видео или к тренду. Не смешивать охват тренда и просмотры одного видео."@ru .
+
+kg:Author a owl:Class ;
+    rdfs:label "Автор контента"@ru .
+
+kg:Video a owl:Class ;
+    rdfs:label "Видео TikTok"@ru ;
+    rdfs:comment "Конкретная публикация TikTok с идентификатором и датой публикации."@ru ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty kg:videoCreatedBy ;
+            owl:someValuesFrom kg:Author ],
+        [ a owl:Restriction ;
+            owl:onProperty kg:videoCreatedBy ;
+            owl:someValuesFrom kg:Author ] .
+
+kg:Trend a owl:Class ;
+    rdfs:label "Тренд"@ru ;
+    rdfs:comment "Повторяемый распознаваемый формат контента; не обязательно отдельный культурный мем."@ru .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( kg:Trend kg:Video kg:Author kg:TikTokHouse kg:Community kg:Sound kg:Hashtag ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( kg:Trend kg:Video kg:Author kg:TikTokHouse kg:Community kg:Sound kg:Hashtag ) .
+

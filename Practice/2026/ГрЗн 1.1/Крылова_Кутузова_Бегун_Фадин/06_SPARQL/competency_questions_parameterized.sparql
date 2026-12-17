@@ -1,0 +1,173 @@
+# Компетентностные вопросы о мемах и TikTok-трендах.
+#
+# Как задавать параметры:
+#   VALUES ?minViews { 100000 }
+# меняет порог просмотров; для текста используется, например,
+#   VALUES ?origin { "TikTok" }
+# Для выбора конкретного тренда укажи его метку в VALUES ?targetLabel.
+# Значения в фигурных скобках можно заменить. Они не являются частью модели.
+# Запросы ниже работают с теми свойствами, которые уже есть в графе.
+
+PREFIX kg:   <https://example.org/tiktok-kg/hierarchy#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# 1. Какие типы трендов представлены видео, набравшими больше заданного
+#    количества просмотров?
+# Параметр: ?minViews
+SELECT ?trendType (COUNT(DISTINCT ?trend) AS ?trendCount)
+       (COUNT(DISTINCT ?video) AS ?videoCount)
+WHERE {
+  VALUES ?minViews { 100000 }
+  ?trend a kg:Trend ;
+         kg:trendTypeLabel ?trendType ;
+         kg:trendReferencesVideo ?video .
+  ?observation a kg:MetricObservation ;
+               kg:observationForVideo ?video ;
+               kg:metricName "views" ;
+               kg:metricValue ?views .
+  FILTER(xsd:decimal(?views) > ?minViews)
+}
+GROUP BY ?trendType
+ORDER BY DESC(?videoCount)
+
+
+# 2. Какие авторы публиковали видео, связанные с трендами, возникшими на
+#    выбранной площадке?
+# Параметр: ?origin. Чтобы посмотреть все площадки, замени строку VALUES
+# на VALUES ?origin { ?origin } нельзя; вместо этого удали VALUES и FILTER.
+SELECT DISTINCT ?origin ?trend ?trendLabel ?author ?authorLabel ?video
+WHERE {
+  VALUES ?origin { "TikTok" }
+  ?trend a kg:Trend ;
+         kg:trendOriginLabel ?origin ;
+         rdfs:label ?trendLabel ;
+         kg:trendReferencesVideo ?video .
+  ?video kg:videoCreatedBy ?author .
+  OPTIONAL { ?author rdfs:label ?authorLabel . }
+}
+ORDER BY ?origin ?trendLabel ?authorLabel
+
+
+# 3. Какие видео выбранного тренда набрали больше заданного количества
+#    просмотров?
+# Параметры: ?targetLabel и ?minViews. Заменяй только значения в VALUES.
+SELECT DISTINCT ?trend ?trendLabel ?video ?publishedAt ?author ?authorLabel ?views
+WHERE {
+  VALUES ?targetLabel { "Впишите метку тренда" }
+  VALUES ?minViews { 100000 }
+  ?trend a kg:Trend ;
+         rdfs:label ?trendLabel ;
+         kg:trendReferencesVideo ?video .
+  FILTER(STR(?trendLabel) = ?targetLabel)
+  ?observation a kg:MetricObservation ;
+               kg:observationForVideo ?video ;
+               kg:metricName "views" ;
+               kg:metricValue ?views .
+  FILTER(xsd:decimal(?views) > ?minViews)
+  OPTIONAL { ?video kg:videoPublishedAt ?publishedAt . }
+  OPTIONAL {
+    ?video kg:videoCreatedBy ?author .
+    OPTIONAL { ?author rdfs:label ?authorLabel . }
+  }
+}
+ORDER BY DESC(?views)
+
+
+# 4. Какие тренды распространяли авторы, связанные с выбранным сообществом?
+# Параметр ?communityLabel. Запрос вернёт строки, только если в графе есть
+# связи kg:authorBelongsToCommunity и метка сообщества.
+SELECT DISTINCT ?communityLabel ?author ?authorLabel ?trend ?trendLabel ?video
+WHERE {
+  VALUES ?communityLabel { "Впишите метку сообщества" }
+  ?community rdfs:label ?communityLabel .
+  ?author kg:authorBelongsToCommunity ?community .
+  ?video kg:videoCreatedBy ?author .
+  ?trend a kg:Trend ;
+         rdfs:label ?trendLabel ;
+         kg:trendReferencesVideo ?video .
+  OPTIONAL { ?author rdfs:label ?authorLabel . }
+}
+ORDER BY ?communityLabel ?authorLabel ?trendLabel
+
+
+# 5. Какие хэштеги связывают несколько разных трендов?
+# Числовой порог не задаётся: в результат попадают хэштеги, связанные
+# как минимум с двумя разными трендами.
+SELECT ?hashtag ?hashtagText
+       (COUNT(DISTINCT ?trend) AS ?linkedTrendCount)
+       (GROUP_CONCAT(DISTINCT STR(?trendLabel); separator=" | ") AS ?trends)
+       (GROUP_CONCAT(DISTINCT STR(?trendType); separator=" | ") AS ?trendTypes)
+WHERE {
+  ?trend a kg:Trend ;
+         kg:trendTypeLabel ?trendType ;
+         kg:trendMentionsHashtag ?hashtag ;
+         rdfs:label ?trendLabel .
+  ?hashtag kg:hashtagText ?hashtagText .
+}
+GROUP BY ?hashtag ?hashtagText
+HAVING(COUNT(DISTINCT ?trend) >= 2)
+ORDER BY DESC(?linkedTrendCount) ?hashtagText
+
+
+# 6. Какие авторы появились в распространении тренда после даты его первого
+#    датированного видео?
+# Результаты строятся для всех трендов; даты извлекаются из графа.
+SELECT DISTINCT ?trend ?trendLabel ?firstDate ?laterDate ?author ?authorLabel ?laterVideo
+WHERE {
+  {
+    SELECT ?trend (MIN(?date) AS ?firstDate)
+    WHERE {
+      ?trend a kg:Trend ; kg:trendReferencesVideo ?firstVideo .
+      ?firstVideo kg:videoPublishedAt ?date .
+    }
+    GROUP BY ?trend
+  }
+  ?trend rdfs:label ?trendLabel ; kg:trendReferencesVideo ?laterVideo .
+  ?laterVideo kg:videoPublishedAt ?laterDate ; kg:videoCreatedBy ?author .
+  FILTER(?laterDate > ?firstDate)
+  OPTIONAL { ?author rdfs:label ?authorLabel . }
+}
+ORDER BY ?trendLabel ?laterDate
+
+
+# 7. Какие звуки используются трендами, у которых есть видео с просмотрами
+#    выше заданного порога?
+# Параметр: ?minViews
+SELECT DISTINCT ?trend ?trendLabel ?sound ?soundLabel ?video ?views
+WHERE {
+  VALUES ?minViews { 100000 }
+  ?trend a kg:Trend ;
+         rdfs:label ?trendLabel ;
+         kg:trendReferencesVideo ?video ;
+         kg:trendUsesSound ?sound .
+  ?observation a kg:MetricObservation ;
+               kg:observationForVideo ?video ;
+               kg:metricName "views" ;
+               kg:metricValue ?views .
+  FILTER(xsd:decimal(?views) > ?minViews)
+  OPTIONAL { ?sound rdfs:label ?soundLabel . }
+}
+ORDER BY ?trendLabel DESC(?views)
+
+
+# 8. Для каких трендов количество видео с известными просмотрами превышает
+#    заданное значение?
+# Параметр: ?minVideoCount. Меняй число в VALUES.
+SELECT ?trend ?trendLabel
+       (COUNT(DISTINCT ?video) AS ?videosAboveThreshold)
+WHERE {
+  VALUES ?minViews { 100000 }
+  VALUES ?minVideoCount { 2 }
+  ?trend a kg:Trend ;
+         rdfs:label ?trendLabel ;
+         kg:trendReferencesVideo ?video .
+  ?observation a kg:MetricObservation ;
+               kg:observationForVideo ?video ;
+               kg:metricName "views" ;
+               kg:metricValue ?views .
+  FILTER(xsd:decimal(?views) > ?minViews)
+}
+GROUP BY ?trend ?trendLabel ?minVideoCount
+HAVING(COUNT(DISTINCT ?video) > ?minVideoCount)
+ORDER BY DESC(?videosAboveThreshold)
