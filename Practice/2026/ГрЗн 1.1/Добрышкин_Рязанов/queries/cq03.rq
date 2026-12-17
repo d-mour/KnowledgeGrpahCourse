@@ -1,0 +1,35 @@
+# CQ3. У каких модов различаются зависимости релизов для Forge и Fabric
+#      одной версии Minecraft?
+
+SELECT ?modName ?gameVersion ?loaderName ?dependency ?dependencyName
+WHERE {
+  {
+    SELECT DISTINCT ?mod ?modName ?version ?gameVersion ?loader ?loaderName
+                    ?otherLoader ?dependency ?dependencyName
+    WHERE {
+      ?release :isReleaseOf ?mod ;
+               :supportsGameVersion ?version ;
+               :supportsLoader ?loader ;
+               :dependsOn ?dependency .
+      ?otherLoader a :Loader .
+      FILTER ((?loader = :Forge && ?otherLoader = :Fabric) ||
+              (?loader = :Fabric && ?otherLoader = :Forge))
+      ?mod :name ?modName .
+      ?version :versionString ?gameVersion .
+      ?loader :name ?loaderName .
+      OPTIONAL { ?dependency :name ?dependencyName }
+    }
+  }
+  FILTER EXISTS {
+    ?otherRelease :isReleaseOf ?mod ;
+                  :supportsGameVersion ?version ;
+                  :supportsLoader ?otherLoader .
+  }
+  FILTER NOT EXISTS {
+    ?sameDependency :isReleaseOf ?mod ;
+                    :supportsGameVersion ?version ;
+                    :supportsLoader ?otherLoader ;
+                    :dependsOn ?dependency .
+  }
+}
+ORDER BY ?modName ?gameVersion ?loaderName ?dependencyName

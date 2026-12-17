@@ -1,0 +1,29 @@
+# CQ10. Какие релизы под выбранную версию Minecraft зависят от модов,
+#       в репозиториях которых открытых баг-репортов больше, чем закрытых?
+
+SELECT ?modName ?release ?dependencyName ?openBugs ?closedBugs
+WHERE {
+  {
+    SELECT ?repository (COUNT(DISTINCT ?openBug) AS ?openBugs)
+                       (COUNT(DISTINCT ?closedBug) AS ?closedBugs)
+    WHERE {
+      { ?openBug a :BugIssue ;
+                 :issueStatus "open"^^xsd:string ;
+                 :isIssueOf ?repository . }
+      UNION
+      { ?closedBug a :BugIssue ;
+                   :issueStatus "closed"^^xsd:string ;
+                   :isIssueOf ?repository . }
+    }
+    GROUP BY ?repository
+    HAVING (COUNT(DISTINCT ?openBug) > COUNT(DISTINCT ?closedBug))
+  }
+  ?version :versionString "1.20.1"^^xsd:string .
+  ?dependency :hasRepository ?repository ;
+              :name ?dependencyName .
+  ?release :dependsOn ?dependency ;
+           :supportsGameVersion ?version ;
+           :isReleaseOf ?mod .
+  ?mod :name ?modName .
+}
+ORDER BY ?modName ?release

@@ -1,0 +1,18 @@
+# CQ1. Какие пары модов имеют релизы под одну версию Minecraft и один загрузчик,
+#      но явно несовместимы друг с другом?
+
+SELECT DISTINCT ?modName ?incompatibleName ?loaderName ?gameVersion
+WHERE {
+  ?release :isReleaseOf ?mod ;
+           :incompatibleWith ?other ;
+           :supportsGameVersion ?version ;
+           :supportsLoader ?loader .
+  ?otherRelease :isReleaseOf ?other ;
+                :supportsGameVersion ?version ;
+                :supportsLoader ?loader .
+  ?mod :name ?modName .
+  ?other :name ?incompatibleName .
+  ?version :versionString ?gameVersion .
+  ?loader :name ?loaderName .
+}
+ORDER BY ?modName ?incompatibleName ?loaderName ?gameVersion

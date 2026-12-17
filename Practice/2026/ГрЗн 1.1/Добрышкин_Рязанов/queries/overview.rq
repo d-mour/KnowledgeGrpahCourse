@@ -1,0 +1,8 @@
+# Обзор графа: сколько экземпляров каждого класса онтологии
+SELECT ?class (COUNT(?x) AS ?count)
+WHERE {
+  ?class a owl:Class .
+  ?x a ?class .
+}
+GROUP BY ?class
+ORDER BY DESC(?count)
