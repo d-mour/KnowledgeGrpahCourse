@@ -1,0 +1,20 @@
+PREFIX : <https://w3id.org/ml-atlas/simple#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Выберите датасет в VALUES, например :dataset_mmmu или :dataset_ade20k.
+SELECT ?model ?dataset ?metric ?value ?unit ?source
+WHERE {
+  VALUES ?selectedDataset { :dataset_mmmu }
+  ?measurement a :PublishedResult ;
+               :onDataset ?selectedDataset ;
+               :aboutModel ?checkpoint ;
+               :metric ?metric ;
+               :value ?value ;
+               :unit ?unit .
+  ?checkpoint :repository ?model .
+  ?selectedDataset rdfs:label ?dataset .
+  OPTIONAL { ?measurement :sourceURL ?url }
+  OPTIONAL { ?measurement :evidenceFile ?file }
+  BIND(COALESCE(?url, ?file) AS ?source)
+}
+ORDER BY ?model ?metric ?measurement

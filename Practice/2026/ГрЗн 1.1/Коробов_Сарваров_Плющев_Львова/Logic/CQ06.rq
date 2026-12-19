@@ -1,0 +1,3 @@
+PREFIX : <https://w3id.org/ml-atlas/simple#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?answer WHERE { ?answer :hasPublishedResult/:targetsTask ?i . ?i a/rdfs:subClassOf* :ImageTask . ?answer :hasPublishedResult/:targetsTask ?v . ?v a/rdfs:subClassOf* :VideoTask . } ORDER BY ?answer

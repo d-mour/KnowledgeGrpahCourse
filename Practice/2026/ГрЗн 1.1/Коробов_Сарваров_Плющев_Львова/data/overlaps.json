@@ -1,0 +1,1754 @@
+[
+  {
+    "model": "qwen25",
+    "dataset": "mmmu",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_qwen25/README.md",
+    "note": "Evaluation table / Qwen2.5-VL-3B column; protocol incomplete"
+  },
+  {
+    "model": "qwen25",
+    "dataset": "mvbench",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_qwen25/README.md",
+    "note": "Evaluation table / Qwen2.5-VL-3B column; protocol incomplete"
+  },
+  {
+    "model": "qwen25",
+    "dataset": "docvqa",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_qwen25/README.md",
+    "note": "Evaluation table / Qwen2.5-VL-3B column; protocol incomplete"
+  },
+  {
+    "model": "qwen25",
+    "dataset": "videomme",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_qwen25/README.md",
+    "note": "VideoMME row: raw 67.6/61.5; protocol incomplete"
+  },
+  {
+    "model": "smolvlm2",
+    "dataset": "mmmu",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_smolvlm2/README.md",
+    "note": "Vision/Video Evaluation / 2.2B column; protocol incomplete"
+  },
+  {
+    "model": "smolvlm2",
+    "dataset": "mvbench",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_smolvlm2/README.md",
+    "note": "Vision/Video Evaluation / 2.2B column; protocol incomplete"
+  },
+  {
+    "model": "smolvlm2",
+    "dataset": "videomme",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_smolvlm2/README.md",
+    "note": "Vision/Video Evaluation / 2.2B column; protocol incomplete"
+  },
+  {
+    "model": "smolvlm2",
+    "dataset": "docvqa",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_smolvlm2/README.md",
+    "note": "Vision/Video Evaluation / 2.2B column; protocol incomplete"
+  },
+  {
+    "model": "smolvlm2",
+    "dataset": "chartqa",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_smolvlm2/README.md",
+    "note": "Vision/Video Evaluation / 2.2B column; protocol incomplete"
+  },
+  {
+    "model": "qwen3",
+    "dataset": "mmmu",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/supplement/qwen3_performance.jpg",
+    "note": "Visually checked: Qwen3-VL 4B Instruct column; protocol incomplete"
+  },
+  {
+    "model": "qwen3",
+    "dataset": "mvbench",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/supplement/qwen3_performance.jpg",
+    "note": "Visually checked: Qwen3-VL 4B Instruct column; protocol incomplete"
+  },
+  {
+    "model": "qwen3",
+    "dataset": "videomme",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/supplement/qwen3_performance.jpg",
+    "note": "Visually checked: Qwen3-VL 4B Instruct column; protocol incomplete"
+  },
+  {
+    "model": "qwen3",
+    "dataset": "docvqa",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/supplement/qwen3_performance.jpg",
+    "note": "Visually checked: Qwen3-VL 4B Instruct column; protocol incomplete"
+  },
+  {
+    "model": "qwen35",
+    "dataset": "mmmu",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_qwen35/README.md",
+    "note": "HTML visual benchmark table / final Qwen3.5-4B column; protocol incomplete"
+  },
+  {
+    "model": "qwen35",
+    "dataset": "mvbench",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_qwen35/README.md",
+    "note": "HTML visual benchmark table / final Qwen3.5-4B column; protocol incomplete"
+  },
+  {
+    "model": "qwen35",
+    "dataset": "videomme",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_qwen35/README.md",
+    "note": "VideoMME(w sub.) / final column; protocol incomplete"
+  },
+  {
+    "model": "qwen35",
+    "dataset": "videomme",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_qwen35/README.md",
+    "note": "VideoMME(w/o sub.) / final column; protocol incomplete"
+  },
+  {
+    "model": "dinov3",
+    "dataset": "ade20k",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/supplement/dinov3_model_card.txt",
+    "note": "First table, web pretrained ViT backbone row; protocol incomplete"
+  },
+  {
+    "model": "dinov3",
+    "dataset": "nyuv2",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/supplement/dinov3_model_card.txt",
+    "note": "First table, web pretrained ViT backbone row; protocol incomplete"
+  },
+  {
+    "model": "dinov3",
+    "dataset": "davis",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/supplement/dinov3_model_card.txt",
+    "note": "First table, web pretrained ViT backbone row; protocol incomplete"
+  },
+  {
+    "model": "dinov3_7b",
+    "dataset": "ade20k",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/supplement/dinov3_model_card.txt",
+    "note": "First table, web pretrained ViT backbone row; protocol incomplete"
+  },
+  {
+    "model": "dinov3_7b",
+    "dataset": "nyuv2",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/supplement/dinov3_model_card.txt",
+    "note": "First table, web pretrained ViT backbone row; protocol incomplete"
+  },
+  {
+    "model": "dinov3_7b",
+    "dataset": "davis",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/supplement/dinov3_model_card.txt",
+    "note": "First table, web pretrained ViT backbone row; protocol incomplete"
+  },
+  {
+    "model": "pe_giant",
+    "dataset": "imagenet1k",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_pe_giant/README.md",
+    "note": "Model Performance / G/14 448px row; protocol incomplete"
+  },
+  {
+    "model": "pe_giant",
+    "dataset": "coco_captions",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_pe_giant/README.md",
+    "note": "Model Performance / G/14 448px row; protocol incomplete"
+  },
+  {
+    "model": "pe_giant",
+    "dataset": "kinetics400",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_pe_giant/README.md",
+    "note": "Model Performance / G/14 448px row; protocol incomplete"
+  },
+  {
+    "model": "pe_giant",
+    "dataset": "msrvtt",
+    "relation": "reported_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "evidence/models_pe_giant/README.md",
+    "note": "Model Performance / G/14 448px row; protocol incomplete"
+  },
+  {
+    "model": "dinov2",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_giant",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_giant",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_7b",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_7b",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_giant",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_giant",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "clip",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "clip",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "pe_giant",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "pe_giant",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "aimv2_3b",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "aimv2_3b",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_giant",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_giant",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_7b",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_7b",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "aimv2_3b",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "aimv2_3b",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "clip",
+    "dataset": "flickr30k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "clip",
+    "dataset": "coco_captions",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2",
+    "dataset": "flickr30k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2",
+    "dataset": "coco_captions",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_giant",
+    "dataset": "flickr30k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_giant",
+    "dataset": "coco_captions",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "pe_giant",
+    "dataset": "flickr30k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "pe_giant",
+    "dataset": "coco_captions",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "qwen_embedding",
+    "dataset": "flickr30k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "qwen_embedding",
+    "dataset": "coco_captions",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "grounding_dino",
+    "dataset": "coco_detection",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "fixed detection protocol; external flagship runs where needed"
+  },
+  {
+    "model": "grounding_dino",
+    "dataset": "lvis",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "fixed detection protocol; external flagship runs where needed"
+  },
+  {
+    "model": "owlv2",
+    "dataset": "coco_detection",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "fixed detection protocol; external flagship runs where needed"
+  },
+  {
+    "model": "owlv2",
+    "dataset": "lvis",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "fixed detection protocol; external flagship runs where needed"
+  },
+  {
+    "model": "sam2_tiny",
+    "dataset": "sav",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "identical spatial prompts; not concept prompting; external flagship runs where needed"
+  },
+  {
+    "model": "sam2_tiny",
+    "dataset": "davis",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "identical spatial prompts; not concept prompting; external flagship runs where needed"
+  },
+  {
+    "model": "sam2_tiny",
+    "dataset": "mose",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "identical spatial prompts; not concept prompting; external flagship runs where needed"
+  },
+  {
+    "model": "sam2_small",
+    "dataset": "sav",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "identical spatial prompts; not concept prompting; external flagship runs where needed"
+  },
+  {
+    "model": "sam2_small",
+    "dataset": "davis",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "identical spatial prompts; not concept prompting; external flagship runs where needed"
+  },
+  {
+    "model": "sam2_small",
+    "dataset": "mose",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "identical spatial prompts; not concept prompting; external flagship runs where needed"
+  },
+  {
+    "model": "sam3",
+    "dataset": "saco",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "concept segmentation, separate evaluator; external flagship runs where needed"
+  },
+  {
+    "model": "sam31",
+    "dataset": "saco",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "concept segmentation, separate evaluator; external flagship runs where needed"
+  },
+  {
+    "model": "videomae",
+    "dataset": "ssv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same frozen probe recipe; no native text task; external flagship runs where needed"
+  },
+  {
+    "model": "videomae",
+    "dataset": "diving48",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same frozen probe recipe; no native text task; external flagship runs where needed"
+  },
+  {
+    "model": "vjepa2",
+    "dataset": "ssv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same frozen probe recipe; no native text task; external flagship runs where needed"
+  },
+  {
+    "model": "vjepa2",
+    "dataset": "diving48",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same frozen probe recipe; no native text task; external flagship runs where needed"
+  },
+  {
+    "model": "vjepa21_b",
+    "dataset": "ssv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same frozen probe recipe; no native text task; external flagship runs where needed"
+  },
+  {
+    "model": "vjepa21_b",
+    "dataset": "diving48",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same frozen probe recipe; no native text task; external flagship runs where needed"
+  },
+  {
+    "model": "vjepa21_g",
+    "dataset": "ssv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same frozen probe recipe; no native text task; external flagship runs where needed"
+  },
+  {
+    "model": "vjepa21_g",
+    "dataset": "diving48",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "same frozen probe recipe; no native text task; external flagship runs where needed"
+  },
+  {
+    "model": "clip",
+    "dataset": "msrvtt",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frame baseline vs native video-text retrieval; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_giant",
+    "dataset": "msrvtt",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frame baseline vs native video-text retrieval; external flagship runs where needed"
+  },
+  {
+    "model": "pe_giant",
+    "dataset": "msrvtt",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frame baseline vs native video-text retrieval; external flagship runs where needed"
+  },
+  {
+    "model": "internvideo2",
+    "dataset": "msrvtt",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "frame baseline vs native video-text retrieval; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3",
+    "dataset": "mmmu",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3",
+    "dataset": "videomme",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3",
+    "dataset": "mvbench",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen35",
+    "dataset": "mmmu",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen35",
+    "dataset": "videomme",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen35",
+    "dataset": "mvbench",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "internvl35",
+    "dataset": "mmmu",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "internvl35",
+    "dataset": "videomme",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "internvl35",
+    "dataset": "mvbench",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "smolvlm2",
+    "dataset": "mmmu",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "smolvlm2",
+    "dataset": "videomme",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "smolvlm2",
+    "dataset": "mvbench",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3_flagship",
+    "dataset": "mmmu",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3_flagship",
+    "dataset": "videomme",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3_flagship",
+    "dataset": "mvbench",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen35_flagship",
+    "dataset": "mmmu",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen35_flagship",
+    "dataset": "videomme",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen35_flagship",
+    "dataset": "mvbench",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "internvl35_flagship",
+    "dataset": "mmmu",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "internvl35_flagship",
+    "dataset": "videomme",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "internvl35_flagship",
+    "dataset": "mvbench",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "internvideo3",
+    "dataset": "mmmu",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "internvideo3",
+    "dataset": "videomme",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "internvideo3",
+    "dataset": "mvbench",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_small",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_small",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_large",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_large",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_reg_small",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_reg_small",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_reg_base",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_reg_base",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_reg_large",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_reg_large",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_reg_giant",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_reg_giant",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_reg_giant",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2_reg_giant",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_small",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_small",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_small",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_small",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_smallplus",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_smallplus",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_smallplus",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_smallplus",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_large",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_large",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_large",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_large",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_hugeplus",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_hugeplus",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_hugeplus",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_hugeplus",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_tiny",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_tiny",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_tiny",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_tiny",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_small",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_small",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_small",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_small",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_base",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_base",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_base",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_base",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_large",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_large",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_large",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "dinov3_convnext_large",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_large",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_large",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_large",
+    "dataset": "flickr30k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_large",
+    "dataset": "coco_captions",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_so400m",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_so400m",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_so400m",
+    "dataset": "flickr30k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "siglip2_so400m",
+    "dataset": "coco_captions",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "pe_base",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "pe_base",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "pe_base",
+    "dataset": "flickr30k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "pe_base",
+    "dataset": "coco_captions",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "pe_base",
+    "dataset": "msrvtt",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frame baseline vs native video-text retrieval; external flagship runs where needed"
+  },
+  {
+    "model": "pe_large",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "pe_large",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "pe_large",
+    "dataset": "flickr30k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "pe_large",
+    "dataset": "coco_captions",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "pe_large",
+    "dataset": "msrvtt",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frame baseline vs native video-text retrieval; external flagship runs where needed"
+  },
+  {
+    "model": "aimv2_large",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "aimv2_large",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "aimv2_large",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "aimv2_large",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "aimv2_huge",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "aimv2_huge",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "aimv2_huge",
+    "dataset": "ade20k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "aimv2_huge",
+    "dataset": "nyuv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed"
+  },
+  {
+    "model": "vjepa2_huge",
+    "dataset": "ssv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same frozen probe recipe; no native text task; external flagship runs where needed"
+  },
+  {
+    "model": "vjepa2_huge",
+    "dataset": "diving48",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same frozen probe recipe; no native text task; external flagship runs where needed"
+  },
+  {
+    "model": "vjepa2_giant",
+    "dataset": "ssv2",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same frozen probe recipe; no native text task; external flagship runs where needed"
+  },
+  {
+    "model": "vjepa2_giant",
+    "dataset": "diving48",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; same frozen probe recipe; no native text task; external flagship runs where needed"
+  },
+  {
+    "model": "sam2_baseplus",
+    "dataset": "sav",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; identical spatial prompts; not concept prompting; external flagship runs where needed"
+  },
+  {
+    "model": "sam2_baseplus",
+    "dataset": "davis",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; identical spatial prompts; not concept prompting; external flagship runs where needed"
+  },
+  {
+    "model": "sam2_baseplus",
+    "dataset": "mose",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; identical spatial prompts; not concept prompting; external flagship runs where needed"
+  },
+  {
+    "model": "sam2_large",
+    "dataset": "sav",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; identical spatial prompts; not concept prompting; external flagship runs where needed"
+  },
+  {
+    "model": "sam2_large",
+    "dataset": "davis",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; identical spatial prompts; not concept prompting; external flagship runs where needed"
+  },
+  {
+    "model": "sam2_large",
+    "dataset": "mose",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; identical spatial prompts; not concept prompting; external flagship runs where needed"
+  },
+  {
+    "model": "clip_base16",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "clip_base16",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "clip_base16",
+    "dataset": "flickr30k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "clip_base16",
+    "dataset": "coco_captions",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "clip_base16",
+    "dataset": "msrvtt",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frame baseline vs native video-text retrieval; external flagship runs where needed"
+  },
+  {
+    "model": "clip_large14",
+    "dataset": "imagenet1k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "clip_large14",
+    "dataset": "cifar100",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed"
+  },
+  {
+    "model": "clip_large14",
+    "dataset": "flickr30k",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "clip_large14",
+    "dataset": "coco_captions",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed"
+  },
+  {
+    "model": "clip_large14",
+    "dataset": "msrvtt",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; frame baseline vs native video-text retrieval; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3_2b",
+    "dataset": "mmmu",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3_2b",
+    "dataset": "videomme",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3_2b",
+    "dataset": "mvbench",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3_8b",
+    "dataset": "mmmu",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3_8b",
+    "dataset": "videomme",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3_8b",
+    "dataset": "mvbench",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3_32b",
+    "dataset": "mmmu",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3_32b",
+    "dataset": "videomme",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "qwen3_32b",
+    "dataset": "mvbench",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "smolvlm2_500m",
+    "dataset": "mmmu",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "smolvlm2_500m",
+    "dataset": "videomme",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "smolvlm2_500m",
+    "dataset": "mvbench",
+    "relation": "proposed_evaluation",
+    "scope": "exact_checkpoint",
+    "source": "BENCHMARK_PLAN.md",
+    "note": "Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed"
+  },
+  {
+    "model": "dinov2",
+    "dataset": "lvd142m",
+    "relation": "reported_pretraining",
+    "scope": "family_or_checkpoint_as_in_source",
+    "source": "https://arxiv.org/abs/2304.07193",
+    "note": "Training relation, not evaluation; media overlap unknown"
+  },
+  {
+    "model": "dinov3",
+    "dataset": "lvd1689m",
+    "relation": "reported_pretraining",
+    "scope": "family_or_checkpoint_as_in_source",
+    "source": "evidence/supplement/dinov3_model_card.txt",
+    "note": "Training relation, not evaluation; media overlap unknown"
+  },
+  {
+    "model": "siglip2",
+    "dataset": "webli",
+    "relation": "reported_pretraining",
+    "scope": "family_or_checkpoint_as_in_source",
+    "source": "evidence/models_siglip2/README.md",
+    "note": "Training relation, not evaluation; media overlap unknown"
+  },
+  {
+    "model": "videomae",
+    "dataset": "kinetics400",
+    "relation": "reported_pretraining",
+    "scope": "family_or_checkpoint_as_in_source",
+    "source": "evidence/models_videomae/README.md",
+    "note": "Training relation, not evaluation; media overlap unknown"
+  }
+]
