@@ -1,0 +1,195 @@
+@prefix wg: <https://example.org/wardrobe/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <https://schema.org/> .
+
+wg:ItemDescriptionNodeShape a sh:NodeShape ;
+    sh:or ( [ sh:class wg:ItemDescription ] [ sh:class wg:PersonalItem ] [ sh:class wg:ReferenceItem ] ) .
+wg:CategoryConceptShape a sh:NodeShape ;
+    sh:targetObjectsOf wg:hasCategory ; sh:targetSubjectsOf wg:mayFillRole ;
+    sh:class skos:Concept ;
+    sh:property [ sh:path skos:inScheme ; sh:hasValue wg:CategoryScheme ] ;
+    sh:property [ sh:path wg:mayFillRole ; sh:node wg:RoleConceptShape ] .
+wg:AttributeConceptShape a sh:NodeShape ;
+    sh:class skos:Concept ;
+    sh:property [ sh:path skos:inScheme ; sh:hasValue wg:AttributeScheme ] .
+wg:RoleConceptShape a sh:NodeShape ;
+    sh:class skos:Concept ;
+    sh:property [ sh:path skos:inScheme ; sh:hasValue wg:RoleScheme ] .
+
+wg:ItemDescriptionShape a sh:NodeShape ;
+    sh:targetClass wg:ItemDescription, wg:PersonalItem, wg:ReferenceItem ;
+    sh:property [ sh:path wg:hasCategory ; sh:minCount 1 ; sh:maxCount 1 ; sh:node wg:CategoryConceptShape ] ;
+    sh:property [ sh:path wg:hasAttribute ; sh:node wg:AttributeConceptShape ] ;
+    sh:property [ sh:path wg:sourceDataset ; sh:maxCount 1 ; sh:class schema:Dataset ] .
+
+wg:ReferenceItemShape a sh:NodeShape ; sh:targetClass wg:ReferenceItem ;
+    sh:property [ sh:path wg:sourceDataset ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:Dataset ] .
+
+wg:WardrobeShape a sh:NodeShape ; sh:targetClass wg:Wardrobe ;
+    sh:property [ sh:path wg:hasItem ; sh:class wg:PersonalItem ; sh:nodeKind sh:IRI ] .
+wg:CompletenessProfileShape a sh:NodeShape ; sh:targetClass wg:CompletenessProfile ;
+    sh:property [ sh:path wg:requiresRole ; sh:minCount 1 ; sh:node wg:RoleConceptShape ] .
+wg:SelectionRequestShape a sh:NodeShape ; sh:targetClass wg:SelectionRequest ;
+    sh:property [ sh:path wg:wardrobe ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wg:Wardrobe ] ;
+    sh:property [ sh:path wg:selectedItem ; sh:minCount 1 ; sh:class wg:PersonalItem ] ;
+    sh:property [ sh:path wg:profile ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wg:CompletenessProfile ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Выбранная вещь отсутствует в гардеробе запроса."@ru ;
+        sh:select """
+            PREFIX wg: <https://example.org/wardrobe/ontology#>
+            SELECT $this ?value WHERE {
+                $this wg:wardrobe ?wardrobe ; wg:selectedItem ?value .
+                FILTER NOT EXISTS { ?wardrobe wg:hasItem ?value . }
+            }
+        """ ] .
+
+wg:OutfitShape a sh:NodeShape ; sh:targetClass wg:Outfit, wg:ReferenceOutfit, wg:CandidateOutfit ;
+    sh:property [ sh:path wg:hasEntry ; sh:minCount 1 ; sh:class wg:OutfitEntry ] .
+wg:OutfitEntryShape a sh:NodeShape ; sh:targetClass wg:OutfitEntry ;
+    sh:property [ sh:path wg:item ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:node wg:ItemDescriptionNodeShape ] ;
+    sh:property [ sh:path wg:fillsRole ; sh:minCount 1 ; sh:node wg:RoleConceptShape ] ;
+    sh:property [ sh:path [ sh:inversePath wg:hasEntry ] ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Эта роль не разрешена для категории вещи."@ru ;
+        sh:select """
+            PREFIX wg: <https://example.org/wardrobe/ontology#>
+            SELECT $this ?value WHERE {
+                $this wg:item ?item ; wg:fillsRole ?value .
+                FILTER NOT EXISTS { ?item wg:hasCategory/wg:mayFillRole ?value . }
+            }
+        """ ] .
+
+wg:ReferenceEntryShape a sh:NodeShape ;
+    sh:property [ sh:path wg:item ; sh:class wg:ReferenceItem ] ;
+    sh:property [ sh:path wg:replacesEntry ; sh:maxCount 0 ] .
+wg:ReferenceOutfitShape a sh:NodeShape ; sh:targetClass wg:ReferenceOutfit ;
+    sh:property [ sh:path wg:hasEntry ; sh:node wg:ReferenceEntryShape ] ;
+    sh:property [ sh:path wg:sourceDataset ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:Dataset ] .
+wg:CandidateEntryShape a sh:NodeShape ;
+    sh:property [ sh:path wg:item ; sh:class wg:PersonalItem ] ;
+    sh:property [ sh:path wg:replacesEntry ; sh:minCount 1 ; sh:class wg:OutfitEntry ] .
+
+wg:CandidateOutfitShape a sh:NodeShape ; sh:targetClass wg:CandidateOutfit ;
+    sh:property [ sh:path wg:answersRequest ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wg:SelectionRequest ] ;
+    sh:property [ sh:path wg:basedOnOutfit ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wg:ReferenceOutfit ] ;
+    sh:property [ sh:path wg:hasEntry ; sh:node wg:CandidateEntryShape ] ;
+
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Комплект использует вещь вне гардероба запроса."@ru ;
+        sh:select """
+            PREFIX wg: <https://example.org/wardrobe/ontology#>
+            SELECT $this ?value WHERE {
+                $this wg:answersRequest/wg:wardrobe ?wardrobe ; wg:hasEntry/wg:item ?value .
+                FILTER NOT EXISTS { ?wardrobe wg:hasItem ?value . }
+            }
+        """ ] ;
+
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "В комплекте нет выбранной пользователем вещи."@ru ;
+        sh:select """
+            PREFIX wg: <https://example.org/wardrobe/ontology#>
+            SELECT $this ?value WHERE {
+                $this wg:answersRequest/wg:selectedItem ?value .
+                FILTER NOT EXISTS { $this wg:hasEntry/wg:item ?value . }
+            }
+        """ ] ;
+
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "В комплекте нет обязательной роли."@ru ;
+        sh:select """
+            PREFIX wg: <https://example.org/wardrobe/ontology#>
+            SELECT $this ?value WHERE {
+                $this wg:answersRequest/wg:profile/wg:requiresRole ?value .
+                FILTER NOT EXISTS { $this wg:hasEntry/wg:fillsRole ?value . }
+            }
+        """ ] ;
+
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Одна личная вещь использована в комплекте дважды."@ru ;
+        sh:select """
+            PREFIX wg: <https://example.org/wardrobe/ontology#>
+            SELECT DISTINCT $this ?value WHERE {
+                $this wg:hasEntry ?a, ?b .
+                ?a wg:item ?value . ?b wg:item ?value .
+                FILTER (?a != ?b)
+            }
+        """ ] ;
+
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Замена относится к другому исходному комплекту."@ru ;
+        sh:select """
+            PREFIX wg: <https://example.org/wardrobe/ontology#>
+            SELECT $this ?value WHERE {
+                $this wg:basedOnOutfit ?reference ; wg:hasEntry/wg:replacesEntry ?value .
+                FILTER NOT EXISTS { ?reference wg:hasEntry ?value . }
+            }
+        """ ] ;
+
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Для этой роли нет соответствия в исходном комплекте."@ru ;
+        sh:select """
+            PREFIX wg: <https://example.org/wardrobe/ontology#>
+            SELECT DISTINCT $this ?value WHERE {
+                $this wg:hasEntry ?entry .
+                ?entry wg:fillsRole ?value .
+                FILTER NOT EXISTS {
+                    ?entry wg:replacesEntry ?ref .
+                    ?ref wg:fillsRole ?value .
+                }
+            }
+        """ ] ;
+
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "При замене потеряна роль вещи из исходного комплекта."@ru ;
+        sh:select """
+            PREFIX wg: <https://example.org/wardrobe/ontology#>
+            SELECT DISTINCT $this ?value WHERE {
+                $this wg:hasEntry/wg:replacesEntry ?ref .
+                ?ref wg:fillsRole ?value .
+                FILTER NOT EXISTS {
+                    $this wg:hasEntry ?entry .
+                    ?entry wg:replacesEntry ?ref ; wg:fillsRole ?value .
+                }
+            }
+        """ ] ;
+
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Одна роль заменяет несколько одинаковых ролей из исходного комплекта."@ru ;
+        sh:select """
+            PREFIX wg: <https://example.org/wardrobe/ontology#>
+            SELECT DISTINCT $this ?value WHERE {
+                $this wg:hasEntry ?entry .
+                ?entry wg:fillsRole ?value ; wg:replacesEntry ?a, ?b .
+                ?a wg:fillsRole ?value . ?b wg:fillsRole ?value .
+                FILTER (?a != ?b)
+            }
+        """ ] ;
+
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Одна роль из исходного комплекта назначена дважды."@ru ;
+        sh:select """
+            PREFIX wg: <https://example.org/wardrobe/ontology#>
+            SELECT DISTINCT $this ?value WHERE {
+                $this wg:hasEntry ?a, ?b .
+                ?a wg:replacesEntry ?ref ; wg:fillsRole ?value .
+                ?b wg:replacesEntry ?ref ; wg:fillsRole ?value .
+                ?ref wg:fillsRole ?value .
+                FILTER (?a != ?b)
+            }
+        """ ] ;
+
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "У выбранной замены нет общей роли с исходной вещью."@ru ;
+        sh:select """
+            PREFIX wg: <https://example.org/wardrobe/ontology#>
+            SELECT DISTINCT $this ?value WHERE {
+                $this wg:hasEntry ?entry .
+                ?entry wg:replacesEntry ?value .
+                FILTER NOT EXISTS {
+                    ?entry wg:fillsRole ?role .
+                    ?value wg:fillsRole ?role .
+                }
+            }
+        """ ] .
