@@ -1,0 +1,30 @@
+# 3. Сколько образов в Polyvore и сколько в FashionStylist содержат платье как цельную основу, отдельную верхнюю одежду и обувь?
+
+PREFIX wg: <https://example.org/wardrobe/ontology#>
+PREFIX fp: <https://example.org/wardrobe/vocab/fashionpedia/category/>
+PREFIX source: <https://example.org/wardrobe/data/dataset/>
+
+SELECT ?source (COUNT(DISTINCT ?outfit) AS ?count)
+WHERE {
+    VALUES ?source { source:polyvore source:fashionstylist }
+
+    OPTIONAL {
+        ?outfit a wg:ReferenceOutfit ;
+                wg:sourceDataset ?source ;
+                wg:hasEntry ?base, ?outer, ?foot .
+
+        ?base wg:item ?dress ;
+              wg:fillsRole wg:BaseUpper, wg:BaseLower .
+        ?dress wg:hasCategory fp:10 .
+
+        ?outer wg:item ?outerItem ;
+               wg:fillsRole wg:OuterLayer .
+
+        ?foot wg:item ?shoes ;
+              wg:fillsRole wg:Footwear .
+
+        FILTER (?dress != ?outerItem && ?dress != ?shoes && ?outerItem != ?shoes)
+    }
+}
+GROUP BY ?source
+ORDER BY ?source

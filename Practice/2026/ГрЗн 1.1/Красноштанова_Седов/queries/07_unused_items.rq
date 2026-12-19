@@ -1,0 +1,16 @@
+# 7. Какие вещи гардероба не вошли ни в один из сохранённых предложенных комплектов?
+
+PREFIX wg: <https://example.org/wardrobe/ontology#>
+
+SELECT DISTINCT ?wardrobe ?item
+WHERE {
+    ?wardrobe a wg:Wardrobe ;
+              wg:hasItem ?item .
+
+    FILTER NOT EXISTS {
+        ?outfit a wg:CandidateOutfit ;
+                wg:answersRequest/wg:wardrobe ?wardrobe ;
+                wg:hasEntry/wg:item ?item .
+    }
+}
+ORDER BY ?wardrobe ?item

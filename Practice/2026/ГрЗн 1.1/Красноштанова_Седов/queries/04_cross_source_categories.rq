@@ -1,0 +1,16 @@
+# 4. Какие категории вещей встречаются одновременно в примерах Polyvore и FashionStylist?
+
+PREFIX wg: <https://example.org/wardrobe/ontology#>
+PREFIX source: <https://example.org/wardrobe/data/dataset/>
+
+SELECT ?category
+WHERE {
+    VALUES ?source { source:polyvore source:fashionstylist }
+
+    ?item a wg:ReferenceItem ;
+          wg:sourceDataset ?source ;
+          wg:hasCategory ?category .
+}
+GROUP BY ?category
+HAVING (COUNT(DISTINCT ?source) = 2)
+ORDER BY ?category

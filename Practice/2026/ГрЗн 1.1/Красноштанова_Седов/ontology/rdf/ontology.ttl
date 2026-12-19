@@ -1,0 +1,416 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix fp: <https://example.org/wardrobe/vocab/fashionpedia/category/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wg: <https://example.org/wardrobe/ontology#> .
+
+dct:identifier a owl:AnnotationProperty ;
+    rdfs:label "исходный номер"@ru .
+
+dct:source a owl:AnnotationProperty ;
+    rdfs:label "ссылка на источник"@ru .
+
+skos:broader a owl:ObjectProperty ;
+    rdfs:label "имеет более общее понятие"@ru ;
+    rdfs:subPropertyOf skos:broaderTransitive .
+
+skos:notation a owl:DatatypeProperty .
+
+skos:note a owl:AnnotationProperty .
+
+skos:prefLabel a owl:AnnotationProperty .
+
+<https://example.org/wardrobe/ontology> a owl:Ontology ;
+    rdfs:label "Умный гардероб"@ru ;
+    rdfs:comment "Описывает вещи гардероба, состав комплектов, роли и замены."@ru .
+
+wg:AccessoryEntry a owl:Class ;
+    rdfs:label "Аксессуар в комплекте"@ru ;
+    rdfs:comment "Вещь используется как аксессуар или предмет, который берут с собой."@ru ;
+    rdfs:subClassOf wg:OutfitEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:onProperty wg:fillsRole ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( wg:Accessory wg:Carried ) ] ] ) ] .
+
+wg:FootwearEntry a owl:Class ;
+    rdfs:label "Обувь в комплекте"@ru ;
+    rdfs:comment "Вещь выполняет роль обуви в этом комплекте."@ru ;
+    rdfs:subClassOf wg:OutfitEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:hasValue wg:Footwear ;
+                        owl:onProperty wg:fillsRole ] ) ] .
+
+wg:LayeredOutfit a owl:Class ;
+    rdfs:label "Комплект со слоем поверх основы"@ru ;
+    rdfs:comment "В комплекте есть средний или внешний слой. Этот класс может сочетаться с любым типом основы."@ru ;
+    rdfs:subClassOf wg:Outfit ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:Outfit [ a owl:Restriction ;
+                        owl:onProperty wg:hasEntry ;
+                        owl:someValuesFrom wg:LayerEntry ] ) ] .
+
+wg:OnePieceBaseOutfit a owl:Class ;
+    rdfs:label "Комплект с цельной основой"@ru ;
+    rdfs:comment "В комплекте есть одна вещь, которая закрывает базовый верх и низ. Например, платье."@ru ;
+    rdfs:subClassOf wg:Outfit ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:Outfit [ a owl:Restriction ;
+                        owl:onProperty wg:hasEntry ;
+                        owl:someValuesFrom wg:CombinedBaseEntry ] ) ] .
+
+wg:ReferenceItem a owl:Class ;
+    rdfs:label "Вещь из примера"@ru ;
+    rdfs:comment "Вещь из комплекта, взятого из источника."@ru ;
+    rdfs:subClassOf wg:ItemDescription .
+
+wg:SeparateBaseOutfit a owl:Class ;
+    rdfs:label "Комплект с раздельной основой"@ru ;
+    rdfs:comment "В комплекте есть отдельный базовый верх и отдельный базовый низ. Например, блузка и юбка."@ru ;
+    rdfs:subClassOf wg:Outfit ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:Outfit [ a owl:Restriction ;
+                        owl:onProperty wg:hasEntry ;
+                        owl:someValuesFrom wg:SeparateUpperEntry ] [ a owl:Restriction ;
+                        owl:onProperty wg:hasEntry ;
+                        owl:someValuesFrom wg:SeparateLowerEntry ] ) ] .
+
+wg:answersRequest a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "отвечает на запрос"@ru ;
+    rdfs:domain wg:CandidateOutfit ;
+    rdfs:range wg:SelectionRequest .
+
+wg:basedOnOutfit a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "собран по примеру"@ru ;
+    rdfs:domain wg:CandidateOutfit ;
+    rdfs:range wg:ReferenceOutfit .
+
+wg:containsItem a owl:ObjectProperty ;
+    rdfs:label "содержит вещь"@ru ;
+    rdfs:comment "Выводится через связь комплекта с вещью в роли. Сама роль хранится у вещи в этом комплекте."@ru ;
+    rdfs:domain wg:Outfit ;
+    rdfs:range wg:ItemDescription ;
+    owl:propertyChainAxiom ( wg:hasEntry wg:item ) .
+
+wg:hasAttribute a owl:ObjectProperty ;
+    rdfs:label "имеет признак"@ru ;
+    rdfs:domain wg:ItemDescription ;
+    rdfs:range wg:AttributeConcept .
+
+wg:hasItem a owl:ObjectProperty ;
+    rdfs:label "содержит личную вещь"@ru ;
+    rdfs:domain wg:Wardrobe ;
+    rdfs:range wg:PersonalItem ;
+    owl:inverseOf wg:inWardrobe .
+
+wg:mayFillRole a owl:ObjectProperty ;
+    rdfs:label "допускает роль"@ru ;
+    rdfs:comment "Задаёт допустимые роли для категории вещи."@ru ;
+    rdfs:domain wg:CategoryConcept ;
+    rdfs:range wg:OutfitRole .
+
+wg:profile a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "задает требования к составу"@ru ;
+    rdfs:domain wg:SelectionRequest ;
+    rdfs:range wg:CompletenessProfile .
+
+wg:replacesEntry a owl:ObjectProperty ;
+    rdfs:label "заменяет вещь в примере"@ru ;
+    rdfs:comment "Связывает вещь в предложенном комплекте с заменяемой вещью исходного комплекта."@ru ;
+    rdfs:domain wg:OutfitEntry ;
+    rdfs:range wg:OutfitEntry ;
+    owl:inverseOf wg:replacedByEntry .
+
+wg:requiresRole a owl:ObjectProperty ;
+    rdfs:label "требует роль"@ru ;
+    rdfs:domain wg:CompletenessProfile ;
+    rdfs:range wg:OutfitRole .
+
+wg:selectedItem a owl:ObjectProperty ;
+    rdfs:label "включает выбранную вещь"@ru ;
+    rdfs:domain wg:SelectionRequest ;
+    rdfs:range wg:PersonalItem .
+
+wg:sourceDataset a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "взят из набора данных"@ru ;
+    rdfs:comment "Источник вещи или исходного комплекта. Номер записи и ссылка хранятся в аннотациях."@ru ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( wg:ItemDescription wg:ReferenceOutfit ) ] ;
+    rdfs:range schema:Dataset .
+
+wg:wardrobe a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "использует гардероб"@ru ;
+    rdfs:domain wg:SelectionRequest ;
+    rdfs:range wg:Wardrobe .
+
+skos:broaderTransitive a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "имеет общее понятие выше по словарю"@ru .
+
+wg:AccessoryDescription a owl:Class ;
+    rdfs:label "Аксессуар"@ru ;
+    rdfs:comment "Дополнительные предметы из словаря Fashionpedia. Их наличие зависит от требований к комплекту."@ru ;
+    rdfs:subClassOf wg:ItemDescription ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:ItemDescription [ a owl:Restriction ;
+                        owl:onProperty wg:hasCategory ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( fp:13 fp:14 fp:15 fp:16 fp:17 fp:18 fp:19 fp:20 fp:21 fp:22 fp:24 fp:25 fp:26 ) ] ] ) ] .
+
+wg:AttributeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Значения признаков"@ru .
+
+wg:CategoryScheme a skos:ConceptScheme ;
+    skos:prefLabel "Категории предметов"@ru .
+
+wg:FootwearDescription a owl:Class ;
+    rdfs:label "Обувь"@ru ;
+    rdfs:subClassOf wg:ItemDescription ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:ItemDescription [ a owl:Restriction ;
+                        owl:hasValue fp:23 ;
+                        owl:onProperty wg:hasCategory ] ) ] .
+
+wg:LayerEntry a owl:Class ;
+    rdfs:label "Слой поверх основы"@ru ;
+    rdfs:comment "Вещь используется как средний или внешний слой. Например, плащ поверх свитера."@ru ;
+    rdfs:subClassOf wg:OutfitEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:onProperty wg:fillsRole ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( wg:MidLayer wg:OuterLayer ) ] ] ) ] .
+
+wg:RoleScheme a skos:ConceptScheme ;
+    skos:prefLabel "Роли в комплекте"@ru .
+
+wg:entryOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "входит в комплект"@ru ;
+    rdfs:domain wg:OutfitEntry ;
+    rdfs:range wg:Outfit .
+
+wg:inWardrobe a owl:ObjectProperty ;
+    rdfs:label "принадлежит гардеробу"@ru ;
+    rdfs:domain wg:PersonalItem ;
+    rdfs:range wg:Wardrobe .
+
+wg:replacedByEntry a owl:ObjectProperty ;
+    rdfs:label "заменяется вещью из гардероба"@ru ;
+    rdfs:comment "Обратная связь для replacesEntry."@ru ;
+    rdfs:domain wg:OutfitEntry ;
+    rdfs:range wg:OutfitEntry .
+
+wg:usedInEntry a owl:ObjectProperty ;
+    rdfs:label "используется в комплекте через роль"@ru ;
+    rdfs:domain wg:ItemDescription ;
+    rdfs:range wg:OutfitEntry .
+
+schema:Dataset a owl:Class ;
+    rdfs:label "Набор данных"@ru .
+
+wg:AttributeConcept a owl:Class ;
+    rdfs:label "Признак вещи"@ru ;
+    rdfs:subClassOf skos:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue wg:AttributeScheme ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+wg:CandidateOutfit a owl:Class ;
+    rdfs:label "Предложенный комплект"@ru ;
+    rdfs:subClassOf wg:Outfit .
+
+wg:CombinedBaseEntry a owl:Class ;
+    rdfs:label "Верх и низ одной вещью"@ru ;
+    rdfs:comment "Одна вещь выполняет роли базового верха и низа. Например, платье."@ru ;
+    rdfs:subClassOf wg:BaseClothingEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:onProperty wg:item ;
+                        owl:someValuesFrom wg:WholeBodyGarmentDescription ] [ a owl:Restriction ;
+                        owl:hasValue wg:BaseUpper ;
+                        owl:onProperty wg:fillsRole ] [ a owl:Restriction ;
+                        owl:hasValue wg:BaseLower ;
+                        owl:onProperty wg:fillsRole ] ) ] .
+
+wg:LowerBodyGarmentDescription a owl:Class ;
+    rdfs:label "Одежда для низа"@ru ;
+    rdfs:subClassOf wg:GarmentDescription ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:ItemDescription [ a owl:Restriction ;
+                        owl:onProperty wg:hasCategory ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( fp:6 fp:7 fp:8 ) ] ] ) ] .
+
+wg:ReferenceOutfit a owl:Class ;
+    rdfs:label "Комплект из источника"@ru ;
+    rdfs:subClassOf wg:Outfit .
+
+wg:SeparateLowerEntry a owl:Class ;
+    rdfs:label "Отдельный низ"@ru ;
+    rdfs:comment "Одежда для низа выполняет роль базового низа. Например, юбка или брюки."@ru ;
+    rdfs:subClassOf wg:BaseClothingEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:onProperty wg:item ;
+                        owl:someValuesFrom wg:LowerBodyGarmentDescription ] [ a owl:Restriction ;
+                        owl:hasValue wg:BaseLower ;
+                        owl:onProperty wg:fillsRole ] ) ] .
+
+wg:SeparateUpperEntry a owl:Class ;
+    rdfs:label "Отдельный верх"@ru ;
+    rdfs:comment "Одежда для верха выполняет роль базового верха. Например, блузка."@ru ;
+    rdfs:subClassOf wg:BaseClothingEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:onProperty wg:item ;
+                        owl:someValuesFrom wg:UpperBodyGarmentDescription ] [ a owl:Restriction ;
+                        owl:hasValue wg:BaseUpper ;
+                        owl:onProperty wg:fillsRole ] ) ] .
+
+wg:UpperBodyGarmentDescription a owl:Class ;
+    rdfs:label "Одежда для верха"@ru ;
+    rdfs:subClassOf wg:GarmentDescription ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:ItemDescription [ a owl:Restriction ;
+                        owl:onProperty wg:hasCategory ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( fp:0 fp:1 fp:2 fp:3 fp:4 fp:5 ) ] ] ) ] .
+
+wg:WholeBodyGarmentDescription a owl:Class ;
+    rdfs:label "Одежда для всего тела"@ru ;
+    rdfs:comment "Пальто, платье, комбинезон и накидка по словарю Fashionpedia."@ru ;
+    rdfs:subClassOf wg:GarmentDescription ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:ItemDescription [ a owl:Restriction ;
+                        owl:onProperty wg:hasCategory ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( fp:9 fp:10 fp:11 fp:12 ) ] ] ) ] .
+
+skos:inScheme a owl:ObjectProperty ;
+    rdfs:label "входит в словарь"@ru .
+
+wg:BaseClothingEntry a owl:Class ;
+    rdfs:label "Основа комплекта"@ru ;
+    rdfs:comment "Вещь выполняет роль базового верха или низа в этом комплекте."@ru ;
+    rdfs:subClassOf wg:OutfitEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:onProperty wg:fillsRole ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( wg:BaseUpper wg:BaseLower ) ] ] ) ] .
+
+wg:CategoryConcept a owl:Class ;
+    rdfs:label "Категория вещи"@ru ;
+    rdfs:subClassOf skos:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue wg:CategoryScheme ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+wg:CompletenessProfile a owl:Class ;
+    rdfs:label "Требования к составу"@ru ;
+    rdfs:comment "Обязательные роли в комплекте. В повседневном примере это верх, низ и обувь."@ru .
+
+wg:PersonalItem a owl:Class ;
+    rdfs:label "Личная вещь"@ru ;
+    rdfs:comment "Вещь из личного гардероба."@ru ;
+    rdfs:subClassOf wg:ItemDescription .
+
+skos:ConceptScheme a owl:Class ;
+    rdfs:label "Словарь"@ru .
+
+wg:GarmentDescription a owl:Class ;
+    rdfs:label "Одежда"@ru ;
+    rdfs:subClassOf wg:ItemDescription ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:ItemDescription [ a owl:Restriction ;
+                        owl:onProperty wg:hasCategory ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( fp:0 fp:1 fp:2 fp:3 fp:4 fp:5 fp:6 fp:7 fp:8 fp:9 fp:10 fp:11 fp:12 ) ] ] ) ] .
+
+wg:OutfitRole a owl:Class ;
+    rdfs:label "Роль в комплекте"@ru ;
+    rdfs:subClassOf skos:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue wg:RoleScheme ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+wg:Wardrobe a owl:Class ;
+    rdfs:label "Гардероб"@ru .
+
+wg:item a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "использует вещь"@ru ;
+    rdfs:domain wg:OutfitEntry ;
+    rdfs:range wg:ItemDescription ;
+    owl:inverseOf wg:usedInEntry .
+
+wg:SelectionRequest a owl:Class ;
+    rdfs:label "Запрос пользователя"@ru ;
+    rdfs:comment "Пользователь выбирает одну или несколько вещей. В ответе должны быть все выбранные вещи."@ru .
+
+wg:hasEntry a owl:ObjectProperty ;
+    rdfs:label "содержит вещь в роли"@ru ;
+    rdfs:domain wg:Outfit ;
+    rdfs:range wg:OutfitEntry ;
+    owl:inverseOf wg:entryOf .
+
+wg:hasCategory a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "имеет категорию"@ru ;
+    rdfs:domain wg:ItemDescription ;
+    rdfs:range wg:CategoryConcept .
+
+skos:Concept a owl:Class ;
+    rdfs:label "Понятие словаря"@ru .
+
+wg:fillsRole a owl:ObjectProperty ;
+    rdfs:label "выполняет роль"@ru ;
+    rdfs:domain wg:OutfitEntry ;
+    rdfs:range wg:OutfitRole .
+
+wg:Outfit a owl:Class ;
+    rdfs:label "Комплект"@ru .
+
+wg:ItemDescription a owl:Class ;
+    rdfs:label "Вещь"@ru ;
+    rdfs:comment "Одежда, обувь или аксессуар. Каждый отдельный экземпляр представлен своей записью."@ru .
+
+wg:OutfitEntry a owl:Class ;
+    rdfs:label "Вещь в комплекте"@ru ;
+    rdfs:comment "Связывает одну вещь с одним комплектом и ее ролью. В другом комплекте у той же вещи может быть другая роль."@ru .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( fp:0 fp:1 fp:2 fp:3 fp:4 fp:5 fp:6 fp:7 fp:8 fp:9 fp:10 fp:11 fp:12 fp:13 fp:14 fp:15 fp:16 fp:17 fp:18 fp:19 fp:20 fp:21 fp:22 fp:23 fp:24 fp:25 fp:26 ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wg:GarmentDescription wg:FootwearDescription wg:AccessoryDescription ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wg:UpperBodyGarmentDescription wg:LowerBodyGarmentDescription wg:WholeBodyGarmentDescription ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wg:CategoryConcept wg:AttributeConcept wg:OutfitRole ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wg:ItemDescription wg:Wardrobe wg:Outfit wg:OutfitEntry wg:SelectionRequest wg:CompletenessProfile skos:Concept skos:ConceptScheme ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wg:SeparateUpperEntry wg:SeparateLowerEntry wg:CombinedBaseEntry ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( wg:BaseUpper wg:BaseLower wg:MidLayer wg:OuterLayer wg:Footwear wg:Accessory wg:Carried ) .
+

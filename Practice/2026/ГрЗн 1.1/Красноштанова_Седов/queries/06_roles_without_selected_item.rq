@@ -1,0 +1,24 @@
+# 6. Какие обязательные роли теряет комплект при удалении выбранной вещи, если каждую выбранную вещь убирать по отдельности?
+
+PREFIX wg: <https://example.org/wardrobe/ontology#>
+
+SELECT DISTINCT ?outfit ?selected ?role
+WHERE {
+    ?outfit a wg:CandidateOutfit ;
+            wg:answersRequest ?request ;
+            wg:hasEntry ?entry .
+
+    ?request wg:selectedItem ?selected ;
+             wg:profile/wg:requiresRole ?role .
+
+    ?entry wg:item ?selected ;
+           wg:fillsRole ?role .
+
+    FILTER NOT EXISTS {
+        ?outfit wg:hasEntry ?otherEntry .
+        ?otherEntry wg:item ?otherItem ;
+                    wg:fillsRole ?role .
+        FILTER (?otherItem != ?selected)
+    }
+}
+ORDER BY ?outfit ?selected ?role

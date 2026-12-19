@@ -1,0 +1,398 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix fp: <https://example.org/wardrobe/vocab/fashionpedia/category/> .
+@prefix local: <https://example.org/wardrobe/vocab/local/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix wg: <https://example.org/wardrobe/ontology#> .
+
+<https://example.org/wardrobe/data/demo/candidate/dress> a wg:CandidateOutfit,
+        wg:Outfit ;
+    rdfs:label "Платье и ботильоны"@ru ;
+    wg:answersRequest <https://example.org/wardrobe/data/demo/request/dress> ;
+    wg:basedOnOutfit <https://example.org/wardrobe/data/polyvore/outfit/207512310> ;
+    wg:hasEntry <https://example.org/wardrobe/data/demo/entry/dress/1>,
+        <https://example.org/wardrobe/data/demo/entry/dress/2> .
+
+<https://example.org/wardrobe/data/demo/candidate/merge-dress> a wg:CandidateOutfit,
+        wg:Outfit ;
+    rdfs:label "Платье вместо свитера и брюк"@ru ;
+    wg:answersRequest <https://example.org/wardrobe/data/demo/request/dress> ;
+    wg:basedOnOutfit <https://example.org/wardrobe/data/fashionstylist/Female/outfit/b157> ;
+    wg:hasEntry <https://example.org/wardrobe/data/demo/entry/merge-dress/1>,
+        <https://example.org/wardrobe/data/demo/entry/merge-dress/2>,
+        <https://example.org/wardrobe/data/demo/entry/merge-dress/3> .
+
+<https://example.org/wardrobe/data/demo/candidate/split-dress> a wg:CandidateOutfit,
+        wg:Outfit ;
+    rdfs:label "Блузка и юбка вместо платья"@ru ;
+    wg:answersRequest <https://example.org/wardrobe/data/demo/request/skirt> ;
+    wg:basedOnOutfit <https://example.org/wardrobe/data/polyvore/outfit/207512310> ;
+    wg:hasEntry <https://example.org/wardrobe/data/demo/entry/split-dress/1>,
+        <https://example.org/wardrobe/data/demo/entry/split-dress/2>,
+        <https://example.org/wardrobe/data/demo/entry/split-dress/3> .
+
+<https://example.org/wardrobe/data/demo/candidate/sweater> a wg:CandidateOutfit,
+        wg:Outfit ;
+    rdfs:label "Плащ, свитер, брюки и кроссовки"@ru ;
+    wg:answersRequest <https://example.org/wardrobe/data/demo/request/sweater> ;
+    wg:basedOnOutfit <https://example.org/wardrobe/data/fashionstylist/Female/outfit/b157> ;
+    wg:hasEntry <https://example.org/wardrobe/data/demo/entry/sweater/1>,
+        <https://example.org/wardrobe/data/demo/entry/sweater/2>,
+        <https://example.org/wardrobe/data/demo/entry/sweater/3>,
+        <https://example.org/wardrobe/data/demo/entry/sweater/4> .
+
+<https://example.org/wardrobe/data/demo/entry/dress/1> a wg:OutfitEntry ;
+    rdfs:label "Платье в простом комплекте"@ru ;
+    wg:fillsRole wg:BaseLower,
+        wg:BaseUpper ;
+    wg:item <https://example.org/wardrobe/data/demo/item/dress> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/polyvore/entry/207512310/1> .
+
+<https://example.org/wardrobe/data/demo/entry/dress/2> a wg:OutfitEntry ;
+    rdfs:label "Ботильоны в простом комплекте"@ru ;
+    wg:fillsRole wg:Footwear ;
+    wg:item <https://example.org/wardrobe/data/demo/item/boots> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/polyvore/entry/207512310/2> .
+
+<https://example.org/wardrobe/data/demo/entry/merge-dress/1> a wg:OutfitEntry ;
+    rdfs:label "Платье под плащом"@ru ;
+    wg:fillsRole wg:BaseLower,
+        wg:BaseUpper ;
+    wg:item <https://example.org/wardrobe/data/demo/item/dress> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p856>,
+        <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p857> .
+
+<https://example.org/wardrobe/data/demo/entry/merge-dress/2> a wg:OutfitEntry ;
+    rdfs:label "Ботильоны рядом с платьем и плащом"@ru ;
+    wg:fillsRole wg:Footwear ;
+    wg:item <https://example.org/wardrobe/data/demo/item/boots> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p858> .
+
+<https://example.org/wardrobe/data/demo/entry/merge-dress/3> a wg:OutfitEntry ;
+    rdfs:label "Плащ поверх платья"@ru ;
+    wg:fillsRole wg:OuterLayer ;
+    wg:item <https://example.org/wardrobe/data/demo/item/coat> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p855> .
+
+<https://example.org/wardrobe/data/demo/entry/split-dress/1> a wg:OutfitEntry ;
+    rdfs:label "Блузка вместо верха платья"@ru ;
+    wg:fillsRole wg:BaseUpper ;
+    wg:item <https://example.org/wardrobe/data/demo/item/blouse> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/polyvore/entry/207512310/1> .
+
+<https://example.org/wardrobe/data/demo/entry/split-dress/2> a wg:OutfitEntry ;
+    rdfs:label "Юбка вместо низа платья"@ru ;
+    wg:fillsRole wg:BaseLower ;
+    wg:item <https://example.org/wardrobe/data/demo/item/skirt> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/polyvore/entry/207512310/1> .
+
+<https://example.org/wardrobe/data/demo/entry/split-dress/3> a wg:OutfitEntry ;
+    rdfs:label "Ботильоны рядом с блузкой и юбкой"@ru ;
+    wg:fillsRole wg:Footwear ;
+    wg:item <https://example.org/wardrobe/data/demo/item/boots> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/polyvore/entry/207512310/2> .
+
+<https://example.org/wardrobe/data/demo/entry/sweater/1> a wg:OutfitEntry ;
+    rdfs:label "Плащ поверх свитера"@ru ;
+    wg:fillsRole wg:OuterLayer ;
+    wg:item <https://example.org/wardrobe/data/demo/item/coat> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p855> .
+
+<https://example.org/wardrobe/data/demo/entry/sweater/2> a wg:OutfitEntry ;
+    rdfs:label "Свитер как базовый верх"@ru ;
+    wg:fillsRole wg:BaseUpper ;
+    wg:item <https://example.org/wardrobe/data/demo/item/sweater> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p856> .
+
+<https://example.org/wardrobe/data/demo/entry/sweater/3> a wg:OutfitEntry ;
+    rdfs:label "Брюки как базовый низ"@ru ;
+    wg:fillsRole wg:BaseLower ;
+    wg:item <https://example.org/wardrobe/data/demo/item/trousers> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p857> .
+
+<https://example.org/wardrobe/data/demo/entry/sweater/4> a wg:OutfitEntry ;
+    rdfs:label "Кроссовки рядом со свитером и брюками"@ru ;
+    wg:fillsRole wg:Footwear ;
+    wg:item <https://example.org/wardrobe/data/demo/item/sneakers> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p858> .
+
+<https://example.org/wardrobe/data/demo/item/bag> a wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Красная сумка"@ru ;
+    dct:identifier "demo/bag" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:red ;
+    wg:hasCategory fp:24 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/item/hat> a wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Чёрный берет"@ru ;
+    dct:identifier "demo/hat" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:black ;
+    wg:hasCategory fp:14 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/request/skirt> a wg:SelectionRequest ;
+    rdfs:label "Подобрать комплект с юбкой"@ru ;
+    wg:profile <https://example.org/wardrobe/data/profile/everyday-v1> ;
+    wg:selectedItem <https://example.org/wardrobe/data/demo/item/skirt> ;
+    wg:wardrobe <https://example.org/wardrobe/data/demo/wardrobe> .
+
+<https://example.org/wardrobe/data/demo/request/sweater> a wg:SelectionRequest ;
+    rdfs:label "Подобрать комплект со свитером и брюками"@ru ;
+    wg:profile <https://example.org/wardrobe/data/profile/everyday-v1> ;
+    wg:selectedItem <https://example.org/wardrobe/data/demo/item/sweater>,
+        <https://example.org/wardrobe/data/demo/item/trousers> ;
+    wg:wardrobe <https://example.org/wardrobe/data/demo/wardrobe> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/item/p855> a wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "khaki trench coat with faux shearling collar"@en,
+        "Плащ из FashionStylist"@ru ;
+    dct:identifier "fashionstylist/Female/item/p855" ;
+    dct:source <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label%28p1-2406%29.csv>,
+        <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label_en.csv> ;
+    wg:hasAttribute local:khaki ;
+    wg:hasCategory fp:9 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/fashionstylist> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/item/p856> a wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "off-white half-zip knit sweater"@en,
+        "Свитер из FashionStylist"@ru ;
+    dct:identifier "fashionstylist/Female/item/p856" ;
+    dct:source <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label%28p1-2406%29.csv>,
+        <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label_en.csv> ;
+    wg:hasAttribute local:off-white ;
+    wg:hasCategory fp:2 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/fashionstylist> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/item/p857> a wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "tan wool wide-leg trousers"@en,
+        "Брюки из FashionStylist"@ru ;
+    dct:identifier "fashionstylist/Female/item/p857" ;
+    dct:source <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label%28p1-2406%29.csv>,
+        <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label_en.csv> ;
+    wg:hasAttribute local:tan ;
+    wg:hasCategory fp:6 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/fashionstylist> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/item/p858> a wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "all-white platform casual sneakers"@en,
+        "Кроссовки из FashionStylist"@ru ;
+    dct:identifier "fashionstylist/Female/item/p858" ;
+    dct:source <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label%28p1-2406%29.csv>,
+        <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label_en.csv> ;
+    wg:hasAttribute local:white ;
+    wg:hasCategory fp:23 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/fashionstylist> .
+
+<https://example.org/wardrobe/data/polyvore/entry/207512310/3> a wg:OutfitEntry ;
+    rdfs:label "Сумка в примере Polyvore"@ru ;
+    wg:fillsRole wg:Carried ;
+    wg:item <https://example.org/wardrobe/data/polyvore/item/207512310_3> .
+
+<https://example.org/wardrobe/data/polyvore/entry/207512310/4> a wg:OutfitEntry ;
+    rdfs:label "Берет в примере Polyvore"@ru ;
+    wg:fillsRole wg:Accessory ;
+    wg:item <https://example.org/wardrobe/data/polyvore/item/207512310_4> .
+
+<https://example.org/wardrobe/data/polyvore/item/207512310_1> a wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "plus size v-neck floral print dress tie waist"@en,
+        "Платье из Polyvore"@ru ;
+    dct:identifier "polyvore/train/207512310/items/1" ;
+    dct:source <https://raw.githubusercontent.com/xthan/polyvore-dataset/ba8aa71b6589e8920d172a8b5df84746be724d00/polyvore.tar.gz> ;
+    wg:hasCategory fp:10 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/polyvore> .
+
+<https://example.org/wardrobe/data/polyvore/item/207512310_2> a wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "yoins heeled suede ankle boots black"@en,
+        "Ботильоны из Polyvore"@ru ;
+    dct:identifier "polyvore/train/207512310/items/2" ;
+    dct:source <https://raw.githubusercontent.com/xthan/polyvore-dataset/ba8aa71b6589e8920d172a8b5df84746be724d00/polyvore.tar.gz> ;
+    wg:hasAttribute local:black ;
+    wg:hasCategory fp:23 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/polyvore> .
+
+<https://example.org/wardrobe/data/polyvore/item/207512310_3> a wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "yoins drawstring bucket bag red"@en,
+        "Сумка из Polyvore"@ru ;
+    dct:identifier "polyvore/train/207512310/items/3" ;
+    dct:source <https://raw.githubusercontent.com/xthan/polyvore-dataset/ba8aa71b6589e8920d172a8b5df84746be724d00/polyvore.tar.gz> ;
+    wg:hasAttribute local:red ;
+    wg:hasCategory fp:24 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/polyvore> .
+
+<https://example.org/wardrobe/data/polyvore/item/207512310_4> a wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "yoins short beret black"@en,
+        "Берет из Polyvore"@ru ;
+    dct:identifier "polyvore/train/207512310/items/4" ;
+    dct:source <https://raw.githubusercontent.com/xthan/polyvore-dataset/ba8aa71b6589e8920d172a8b5df84746be724d00/polyvore.tar.gz> ;
+    wg:hasAttribute local:black ;
+    wg:hasCategory fp:14 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/polyvore> .
+
+<https://example.org/wardrobe/data/demo/item/blouse> a wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Белая блузка"@ru ;
+    dct:identifier "demo/blouse" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:white ;
+    wg:hasCategory fp:0 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/item/sneakers> a wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Белые кроссовки"@ru ;
+    dct:identifier "demo/sneakers" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:white ;
+    wg:hasCategory fp:23 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/request/dress> a wg:SelectionRequest ;
+    rdfs:label "Подобрать комплект с платьем"@ru ;
+    wg:profile <https://example.org/wardrobe/data/profile/everyday-v1> ;
+    wg:selectedItem <https://example.org/wardrobe/data/demo/item/dress> ;
+    wg:wardrobe <https://example.org/wardrobe/data/demo/wardrobe> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/outfit/b157> a wg:Outfit,
+        wg:ReferenceOutfit ;
+    rdfs:label "Пример со свитером и брюками"@ru ;
+    dct:identifier "fashionstylist/Female/outfit/b157" ;
+    dct:source <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/look%28b1-500%29.csv>,
+        <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/look_en.csv> ;
+    wg:hasEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p855>,
+        <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p856>,
+        <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p857>,
+        <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p858> ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/fashionstylist> .
+
+<https://example.org/wardrobe/data/polyvore/outfit/207512310> a wg:Outfit,
+        wg:ReferenceOutfit ;
+    rdfs:label "Fall Look: Plus Size Dresses(yoins2)"@en,
+        "Пример с платьем"@ru ;
+    dct:identifier "polyvore/train/207512310" ;
+    dct:source <https://raw.githubusercontent.com/xthan/polyvore-dataset/ba8aa71b6589e8920d172a8b5df84746be724d00/polyvore.tar.gz> ;
+    wg:hasEntry <https://example.org/wardrobe/data/polyvore/entry/207512310/1>,
+        <https://example.org/wardrobe/data/polyvore/entry/207512310/2>,
+        <https://example.org/wardrobe/data/polyvore/entry/207512310/3>,
+        <https://example.org/wardrobe/data/polyvore/entry/207512310/4> ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/polyvore> .
+
+<https://example.org/wardrobe/data/demo/item/coat> a wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Плащ цвета хаки"@ru ;
+    dct:identifier "demo/coat" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:khaki ;
+    wg:hasCategory fp:9 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/item/skirt> a wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Чёрная юбка"@ru ;
+    dct:identifier "demo/skirt" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:black ;
+    wg:hasCategory fp:8 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/item/sweater> a wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Светлый свитер"@ru ;
+    dct:identifier "demo/sweater" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:off-white ;
+    wg:hasCategory fp:2 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/item/trousers> a wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Светло-коричневые брюки"@ru ;
+    dct:identifier "demo/trousers" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:tan ;
+    wg:hasCategory fp:6 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/wardrobe> a wg:Wardrobe ;
+    rdfs:label "Учебный гардероб"@ru ;
+    wg:hasItem <https://example.org/wardrobe/data/demo/item/bag>,
+        <https://example.org/wardrobe/data/demo/item/blouse>,
+        <https://example.org/wardrobe/data/demo/item/boots>,
+        <https://example.org/wardrobe/data/demo/item/coat>,
+        <https://example.org/wardrobe/data/demo/item/dress>,
+        <https://example.org/wardrobe/data/demo/item/hat>,
+        <https://example.org/wardrobe/data/demo/item/skirt>,
+        <https://example.org/wardrobe/data/demo/item/sneakers>,
+        <https://example.org/wardrobe/data/demo/item/sweater>,
+        <https://example.org/wardrobe/data/demo/item/trousers> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p855> a wg:OutfitEntry ;
+    rdfs:label "Плащ в примере FashionStylist"@ru ;
+    wg:fillsRole wg:OuterLayer ;
+    wg:item <https://example.org/wardrobe/data/fashionstylist/Female/item/p855> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p856> a wg:OutfitEntry ;
+    rdfs:label "Свитер в примере FashionStylist"@ru ;
+    wg:fillsRole wg:BaseUpper ;
+    wg:item <https://example.org/wardrobe/data/fashionstylist/Female/item/p856> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p857> a wg:OutfitEntry ;
+    rdfs:label "Брюки в примере FashionStylist"@ru ;
+    wg:fillsRole wg:BaseLower ;
+    wg:item <https://example.org/wardrobe/data/fashionstylist/Female/item/p857> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p858> a wg:OutfitEntry ;
+    rdfs:label "Кроссовки в примере FashionStylist"@ru ;
+    wg:fillsRole wg:Footwear ;
+    wg:item <https://example.org/wardrobe/data/fashionstylist/Female/item/p858> .
+
+<https://example.org/wardrobe/data/polyvore/entry/207512310/2> a wg:OutfitEntry ;
+    rdfs:label "Ботильоны в примере Polyvore"@ru ;
+    wg:fillsRole wg:Footwear ;
+    wg:item <https://example.org/wardrobe/data/polyvore/item/207512310_2> .
+
+<https://example.org/wardrobe/data/demo/item/boots> a wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Чёрные ботильоны"@ru ;
+    dct:identifier "demo/boots" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:black ;
+    wg:hasCategory fp:23 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/item/dress> a wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Чёрное платье"@ru ;
+    dct:identifier "demo/dress" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:black ;
+    wg:hasCategory fp:10 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/polyvore/entry/207512310/1> a wg:OutfitEntry ;
+    rdfs:label "Платье в примере Polyvore"@ru ;
+    wg:fillsRole wg:BaseLower,
+        wg:BaseUpper ;
+    wg:item <https://example.org/wardrobe/data/polyvore/item/207512310_1> .
+
+<https://example.org/wardrobe/data/dataset/fashionstylist> a schema:Dataset ;
+    rdfs:label "FashionStylist"@ru .
+
+<https://example.org/wardrobe/data/dataset/polyvore> a schema:Dataset ;
+    rdfs:label "Polyvore"@ru .
+
+<https://example.org/wardrobe/data/dataset/demo> a schema:Dataset ;
+    rdfs:label "Пример гардероба"@ru ;
+    rdfs:comment "Десять вещей для примеров комплектов."@ru .
+

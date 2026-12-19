@@ -1,0 +1,21 @@
+# 1. Какие сохранённые комплекты целиком состоят из вещей личного гардероба, включают выбранные свитер и брюки и покрывают обязательные роли верха, низа и обуви?
+
+PREFIX wg: <https://example.org/wardrobe/ontology#>
+PREFIX item: <https://example.org/wardrobe/data/demo/item/>
+
+SELECT DISTINCT ?outfit
+WHERE {
+    ?outfit a wg:CandidateOutfit ;
+            wg:answersRequest ?request ;
+            wg:hasEntry/wg:item item:sweater, item:trousers ;
+            wg:hasEntry/wg:fillsRole wg:BaseUpper, wg:BaseLower, wg:Footwear .
+
+    ?request wg:wardrobe ?wardrobe ;
+             wg:selectedItem item:sweater, item:trousers .
+
+    FILTER NOT EXISTS {
+        ?outfit wg:hasEntry/wg:item ?other .
+        FILTER NOT EXISTS { ?wardrobe wg:hasItem ?other }
+    }
+}
+ORDER BY ?outfit

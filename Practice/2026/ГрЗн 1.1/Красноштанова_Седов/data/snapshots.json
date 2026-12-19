@@ -1,0 +1,49 @@
+{
+  "fashionpedia": {
+    "url": "https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json",
+    "sha256": "7622a1a3f12e97acbea2df82785b959815f024343565aa67598f35f15f95d04f",
+    "bytes": 51596
+  },
+  "datasets": {
+    "polyvore.tar.gz": {
+      "url": "https://raw.githubusercontent.com/xthan/polyvore-dataset/ba8aa71b6589e8920d172a8b5df84746be724d00/polyvore.tar.gz",
+      "sha256": "37c36efc67cabdaa58f2d73cbc1c5143d87f9918ff3d4da20e271e40c89e902b",
+      "bytes": 8412072
+    },
+    "category_id.txt": {
+      "url": "https://raw.githubusercontent.com/xthan/polyvore-dataset/ba8aa71b6589e8920d172a8b5df84746be724d00/category_id.txt",
+      "sha256": "0fa149516d9003d8829ba6cac2abf833ce3584aa75769709476746a80fc99979",
+      "bytes": 6418
+    },
+    "Female-look_en.csv": {
+      "url": "https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/look_en.csv",
+      "sha256": "6ec0c54b435179de918c95dcf02cbfc2379c5fee4847b757d851c0844d8abe5b",
+      "bytes": 94140
+    },
+    "Female-label_en.csv": {
+      "url": "https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label_en.csv",
+      "sha256": "73b33c3ae7bfd60e69177f8d404007b768c09419f6343de9698c4e9695a3f29a",
+      "bytes": 449985
+    },
+    "Male-look_en.csv": {
+      "url": "https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Male/look_en.csv",
+      "sha256": "a0e05c304c3e9fd21b37a9e0445f1499178359f47f6345126838359aec4fe923",
+      "bytes": 69944
+    },
+    "Male-label_en.csv": {
+      "url": "https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Male/label_en.csv",
+      "sha256": "6bdd207332f9c6bf075bbfadc804c103cb4c601fea703bdac30be93d87b6176b",
+      "bytes": 361200
+    },
+    "Child-look_en.csv": {
+      "url": "https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Child/look_en.csv",
+      "sha256": "83d85a52726c8f126ed7d0bea9f3f4737b2c9f075353d750f19e63b032bca0d1",
+      "bytes": 39283
+    },
+    "Child-label_en.csv": {
+      "url": "https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Child/label_en.csv",
+      "sha256": "6750dc97d2a5a3712ba460cd36fd833493cdf3e983014b69cc2952869748ba39",
+      "bytes": 144482
+    }
+  }
+}
