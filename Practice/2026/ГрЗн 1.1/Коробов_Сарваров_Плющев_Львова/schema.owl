@@ -1,0 +1,640 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#LongTailDetectionTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#ImageTask"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#SpatialTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndec5a265f43b47498c9b6550f37e214b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#plansTask"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/ml-atlas/simple#SpatialTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N14ae751f76164a55913eddc6e81d827d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#distilledFrom"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#hasTrainingClaim">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">имеет сведения об обучении</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdfs:range rdf:resource="https://w3id.org/ml-atlas/simple#TrainingClaim"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd6448be40fc348cba370c385cae1e12e">
+    <rdf:first rdf:nodeID="N9fa8d75dbfc5462eb2fc2bf3c2aa3ea2"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N772280fb64ec40c3b9c66e9ded8f4d69">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#targetsTask"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#SpatialStudentModel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <owl:equivalentClass rdf:nodeID="N9237d897481248ae935a4ac53755fc73"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#hasPublishedResult">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">имеет опубликованный результат</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdfs:range rdf:resource="https://w3id.org/ml-atlas/simple#PublishedResult"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N97160e079bfd46f2b017a7e337d18d88">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#publishedTask"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/ml-atlas/simple#SpatialTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nde0e58bd843d4934a7462eb3f17b3511">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdf:rest rdf:nodeID="Nf766a9c53fd049a19ed814eaaaf9d7e2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N20174ec0340040e79b479ce8384972f1">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdf:rest rdf:nodeID="N571a5ee6894b4747a73daabffa326a35"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2432cc837264497d9b04a4719f6c695b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N130b7996d1084b9a80361f6f24712e98"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#VideoObjectSegmentationTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VideoTask"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#SpatialTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9fa8d75dbfc5462eb2fc2bf3c2aa3ea2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#plansTask"/>
+    <owl:someValuesFrom rdf:nodeID="Nec20126168684292b0d2545eff88cc89"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#TrainingClaim">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Сведения об обучении</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N76486de2092947e591547a1c33d202c2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#aboutModel"/>
+    <owl:someValuesFrom rdf:nodeID="N10ea3034644742d6806eb69ad787c739"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#TemporalVideoQaTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VideoTask"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VisionLanguageTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1ae4903a51e641938e001b5653c47719">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#TrainingClaim"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#VisionLanguageTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#Task"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9237d897481248ae935a4ac53755fc73">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N11b5ce9df69b4185bc53bfebdd709ac3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#revision">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Версия источника</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N64573bd6369847688ed637141ab46518">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N980b9ce2ced04a3cba3b6bd489997d43"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N11b5ce9df69b4185bc53bfebdd709ac3">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdf:rest rdf:nodeID="Na3e077d047a543a5913fd44562d0396c"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#plansTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:propertyChainAxiom rdf:nodeID="Neec25c130fba4339bce8b93cf0485ef7"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#value">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Значение</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#targetsTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="https://w3id.org/ml-atlas/simple#Task"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#DepthEstimationTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#ImageTask"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#SpatialTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Neec25c130fba4339bce8b93cf0485ef7">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#hasPlannedExperiment"/>
+    <rdf:rest rdf:nodeID="N772280fb64ec40c3b9c66e9ded8f4d69"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4ab754677d894e0c93b2f28451864c6a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#hasPublishedResult"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/ml-atlas/simple#PublishedResult"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#updated">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Дата версии статьи</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1badc4a29f554d4c9797f2da2b1314e4">
+    <rdf:first rdf:nodeID="N97160e079bfd46f2b017a7e337d18d88"/>
+    <rdf:rest rdf:nodeID="Nb1d7007b08c144d1b99c530c674e92c3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#parameters">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Число параметров из Hub</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#TemporalActionClassificationTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VideoTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#sourceURL">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Ссылка на источник</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#distilledFrom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">дистиллирована из</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdfs:range rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#protocolStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Полнота протокола</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N38afaafba3004cbfb42b97589be7726c">
+    <rdf:first rdf:nodeID="N3c8be8bc98e6451cb95fc5f19947eab6"/>
+    <rdf:rest rdf:nodeID="N1daf987b70e3444ebdb6f3a123ad3b3d"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#ImageTextRetrievalTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#ImageTask"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VisionLanguageTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#note">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Пояснение</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N58d2cd22634444848d903459c3c49de1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N0291eafe17ff4fdcaae7f7b3503deffa"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N51cc2bc6d6374d1a86da8ce20f60ee10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#teaches"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/ml-atlas/simple#SpatialPlanModel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#ObjectDetectionTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#ImageTask"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#SpatialTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#inFamily">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">входит в семейство</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdfs:range rdf:resource="https://w3id.org/ml-atlas/simple#Family"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#status">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Статус</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfdcae726475a41868c58794673863b42">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#plansTask"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/ml-atlas/simple#SpatialTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#trainingData">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Описание предобучения</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#ChartQaTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#ImageTask"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VisionLanguageTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#plannedOn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">планируется оценка на</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdfs:range rdf:resource="https://w3id.org/ml-atlas/simple#Dataset"/>
+    <owl:propertyChainAxiom rdf:nodeID="N020965b07e0049f1981941505479db3c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8fdc179796454d12a44c3f081f1ad22f">
+    <rdf:first rdf:nodeID="Nfdcae726475a41868c58794673863b42"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#evidenceFile">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Сохранённый источник относительно research</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#describedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">описана в статье</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdfs:range rdf:resource="https://w3id.org/ml-atlas/simple#Paper"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#aboutModel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">относится к модели</rdfs:label>
+    <rdfs:range rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#ImageReasoningQaTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#ImageTask"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VisionLanguageTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N571a5ee6894b4747a73daabffa326a35">
+    <rdf:first rdf:nodeID="N51cc2bc6d6374d1a86da8ce20f60ee10"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1daf987b70e3444ebdb6f3a123ad3b3d">
+    <rdf:first rdf:nodeID="N433db9c78d2f4277a26f9fc39a3f165d"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#repository">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Репозиторий весов</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#Paper">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Статья</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6a6c616887e64f55825f859a572bd59a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nbce89f10bdbf4b54a4a9484649dbc95a"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#VideoActionClassificationTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VideoTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#SpatialTeacherModel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <owl:equivalentClass rdf:nodeID="Nf46bd6f8caa24c94a8ebda7663b68725"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N130b7996d1084b9a80361f6f24712e98">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdf:rest rdf:nodeID="N5d03e7d3537749dab42d381aadd091e0"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#teaches">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/ml-atlas/simple#distilledFrom"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#originalRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+    <rdfs:label xml:lang="ru">Полная исходная запись JSON</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#SpatialPlanModel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <owl:equivalentClass rdf:nodeID="N2432cc837264497d9b04a4719f6c695b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8387debbf492435cb1753b3b614a6b23">
+    <rdf:first rdf:nodeID="Nbe398714dd2b43eea929edd56c596733"/>
+    <rdf:rest rdf:nodeID="N1cc11d8e7bb34092ad901a50b57587e5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#architecture">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Архитектура</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5d03e7d3537749dab42d381aadd091e0">
+    <rdf:first rdf:nodeID="N36eaa8f6f075457590a82a23111c774d"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#DocumentQaTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#ImageTask"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VisionLanguageTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0b28abda22044da7923e559ceec1f4fa">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#Dataset"/>
+    <rdf:rest rdf:nodeID="N6ae67a7de37d4460ad86d650c92a3023"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#SemanticSegmentationTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#ImageTask"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#SpatialTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N454cc46006094ff5906e34812f55366d">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#hasPublishedResult"/>
+    <rdf:rest rdf:nodeID="N66eda79c364d4f049e96b453dd174ad7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3e5b633d43fc4a49add8e33512abf3ed">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#onDataset"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc81ebc785ccf4413a8b3e18512c8fad4">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#VisionLanguageTask"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#scope">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Область утверждения</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#reportedOn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">есть авторская оценка на</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdfs:range rdf:resource="https://w3id.org/ml-atlas/simple#Dataset"/>
+    <owl:propertyChainAxiom rdf:nodeID="N454cc46006094ff5906e34812f55366d"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#VideoLanguagePlanModel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <owl:equivalentClass rdf:nodeID="N64573bd6369847688ed637141ab46518"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#Dataset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Датасет</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#FineGrainedActionClassificationTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VideoTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#onDataset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">на датасете</rdfs:label>
+    <rdfs:range rdf:resource="https://w3id.org/ml-atlas/simple#Dataset"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#verifiedLocally">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Проверено нашим инференсом</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbce89f10bdbf4b54a4a9484649dbc95a">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdf:rest rdf:nodeID="N1badc4a29f554d4c9797f2da2b1314e4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#metric">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Метрика</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#ModelWithPublishedResult">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Модель с опубликованным результатом (вывод reasoner)</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="N415ca01effb54b30a61820ec5bdf4367"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6ae67a7de37d4460ad86d650c92a3023">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#Paper"/>
+    <rdf:rest rdf:nodeID="Nf4f0d88427aa4e29b57a6acadb92382c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N66eda79c364d4f049e96b453dd174ad7">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#onDataset"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#PublishedResult">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Результат из публикации</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#StudentDepthPlan">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#PlannedExperiment"/>
+    <owl:equivalentClass rdf:nodeID="N58d2cd22634444848d903459c3c49de1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#mediaDownloaded">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Файлы датасета загружены</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N36182f7ef8724d0aab1616f8007d31f0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N212d5ffce1ba4e99a9c0de445d8d1fca"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf4f0d88427aa4e29b57a6acadb92382c">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#PublishedResult"/>
+    <rdf:rest rdf:nodeID="Nd584d3f97b914e57ad11437318fb24db"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:label xml:lang="ru">ML Atlas — модели, задачи и эксперименты</rdfs:label>
+    <rdfs:comment xml:lang="ru">Каталог по сохранённому исследованию октября 2026. Локальные бенчмарки не проводились. Полные источники: ML_Atlas_Full.owl и ML_Atlas_Research.xlsx.</rdfs:comment>
+    <owl:versionInfo>ML Atlas 2 — задачи и логический вывод</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#priority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Приоритет запуска</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N980b9ce2ced04a3cba3b6bd489997d43">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdf:rest rdf:nodeID="Nd6448be40fc348cba370c385cae1e12e"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nec20126168684292b0d2545eff88cc89">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nd08c7affbf96408da54dbc080ed908a0"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#ImageAndVideoPublishedModel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <owl:equivalentClass rdf:nodeID="N36182f7ef8724d0aab1616f8007d31f0"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5ce7d3d7b7df4411a0fe6aa243c4f9b4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Ned90937952c646eabc6cd74e84f5dc53"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#bf16WeightsGiB">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Только веса BF16, GiB; не измеренная VRAM</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd08c7affbf96408da54dbc080ed908a0">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#VideoTask"/>
+    <rdf:rest rdf:nodeID="Nc81ebc785ccf4413a8b3e18512c8fad4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd584d3f97b914e57ad11437318fb24db">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#PlannedExperiment"/>
+    <rdf:rest rdf:nodeID="N1ae4903a51e641938e001b5653c47719"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#SpatialPublishedAndPlannedModel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <owl:equivalentClass rdf:nodeID="N6a6c616887e64f55825f859a572bd59a"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7982975701c04da1894979ff928ec5f1">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#hasPublishedResult"/>
+    <rdf:rest rdf:nodeID="N74b0ac6a86dd40308c2379dc5649d824"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#Family">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Семейство моделей</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#PlannedExperiment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">План эксперимента</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N020965b07e0049f1981941505479db3c">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#hasPlannedExperiment"/>
+    <rdf:rest rdf:nodeID="N3e5b633d43fc4a49add8e33512abf3ed"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#SpatialStudyFamily">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#Family"/>
+    <owl:equivalentClass rdf:nodeID="N5ce7d3d7b7df4411a0fe6aa243c4f9b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#access">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Доступ</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#license">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Заявленная лицензия</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N551acb763d7c4507ba193516608d08ca">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#hasMember"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/ml-atlas/simple#SpatialPlanModel"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#split">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Часть датасета</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#VideoTextRetrievalTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VideoTask"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VisionLanguageTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ned90937952c646eabc6cd74e84f5dc53">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#Family"/>
+    <rdf:rest rdf:nodeID="Nf2c62ac34b7d4bdf80be6761716288a3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd0f39aeb966242e3ae6f5ce78437a1d6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="N40310d21d83944b5b40ebd00e1411a1b"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#published">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Дата публикации</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N78b8a43cd11e4e95a42218450c889d68">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#Family"/>
+    <rdf:rest rdf:nodeID="N0b28abda22044da7923e559ceec1f4fa"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbe398714dd2b43eea929edd56c596733">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#targetsTask"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/ml-atlas/simple#DepthEstimationTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N74b0ac6a86dd40308c2379dc5649d824">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#targetsTask"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#hasPlannedExperiment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">имеет план эксперимента</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdfs:range rdf:resource="https://w3id.org/ml-atlas/simple#PlannedExperiment"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N36eaa8f6f075457590a82a23111c774d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#plansTask"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/ml-atlas/simple#SpatialTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1cc11d8e7bb34092ad901a50b57587e5">
+    <rdf:first rdf:nodeID="N76486de2092947e591547a1c33d202c2"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#authors">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Авторы</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#task">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Задача</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf766a9c53fd049a19ed814eaaaf9d7e2">
+    <rdf:first rdf:nodeID="N4ab754677d894e0c93b2f28451864c6a"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N433db9c78d2f4277a26f9fc39a3f165d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#publishedTask"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/ml-atlas/simple#VideoTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#ImageClassificationTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#ImageTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#Task">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na3e077d047a543a5913fd44562d0396c">
+    <rdf:first rdf:nodeID="N14ae751f76164a55913eddc6e81d827d"/>
+    <rdf:rest rdf:nodeID="N8fdc179796454d12a44c3f081f1ad22f"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N212d5ffce1ba4e99a9c0de445d8d1fca">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdf:rest rdf:nodeID="N38afaafba3004cbfb42b97589be7726c"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf46bd6f8caa24c94a8ebda7663b68725">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N20174ec0340040e79b479ce8384972f1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#VideoTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#Task"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#hasMember">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/ml-atlas/simple#inFamily"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#ConceptSegmentationTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#SpatialTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf2c62ac34b7d4bdf80be6761716288a3">
+    <rdf:first rdf:nodeID="N551acb763d7c4507ba193516608d08ca"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#unit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">Единицы</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3c8be8bc98e6451cb95fc5f19947eab6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#publishedTask"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/ml-atlas/simple#ImageTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#publishedTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:propertyChainAxiom rdf:nodeID="N7982975701c04da1894979ff928ec5f1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N415ca01effb54b30a61820ec5bdf4367">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nde0e58bd843d4934a7462eb3f17b3511"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#SpatialTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#Task"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#VideoQaTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VideoTask"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#VisionLanguageTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N40310d21d83944b5b40ebd00e1411a1b">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+    <rdf:rest rdf:nodeID="N78b8a43cd11e4e95a42218450c889d68"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb1d7007b08c144d1b99c530c674e92c3">
+    <rdf:first rdf:nodeID="Ndec5a265f43b47498c9b6550f37e214b"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#ImageTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/ml-atlas/simple#Task"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0291eafe17ff4fdcaae7f7b3503deffa">
+    <rdf:first rdf:resource="https://w3id.org/ml-atlas/simple#PlannedExperiment"/>
+    <rdf:rest rdf:nodeID="N8387debbf492435cb1753b3b614a6b23"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/ml-atlas/simple#Model">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Модель — конкретный вариант весов</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N10ea3034644742d6806eb69ad787c739">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://w3id.org/ml-atlas/simple#distilledFrom"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/ml-atlas/simple#Model"/>
+  </rdf:Description>
+</rdf:RDF>

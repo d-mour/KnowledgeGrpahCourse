@@ -1,0 +1,220 @@
+﻿model,dataset,relation,scope,source,note
+qwen25,mmmu,reported_evaluation,exact_checkpoint,evidence/models_qwen25/README.md,Evaluation table / Qwen2.5-VL-3B column; protocol incomplete
+qwen25,mvbench,reported_evaluation,exact_checkpoint,evidence/models_qwen25/README.md,Evaluation table / Qwen2.5-VL-3B column; protocol incomplete
+qwen25,docvqa,reported_evaluation,exact_checkpoint,evidence/models_qwen25/README.md,Evaluation table / Qwen2.5-VL-3B column; protocol incomplete
+qwen25,videomme,reported_evaluation,exact_checkpoint,evidence/models_qwen25/README.md,VideoMME row: raw 67.6/61.5; protocol incomplete
+smolvlm2,mmmu,reported_evaluation,exact_checkpoint,evidence/models_smolvlm2/README.md,Vision/Video Evaluation / 2.2B column; protocol incomplete
+smolvlm2,mvbench,reported_evaluation,exact_checkpoint,evidence/models_smolvlm2/README.md,Vision/Video Evaluation / 2.2B column; protocol incomplete
+smolvlm2,videomme,reported_evaluation,exact_checkpoint,evidence/models_smolvlm2/README.md,Vision/Video Evaluation / 2.2B column; protocol incomplete
+smolvlm2,docvqa,reported_evaluation,exact_checkpoint,evidence/models_smolvlm2/README.md,Vision/Video Evaluation / 2.2B column; protocol incomplete
+smolvlm2,chartqa,reported_evaluation,exact_checkpoint,evidence/models_smolvlm2/README.md,Vision/Video Evaluation / 2.2B column; protocol incomplete
+qwen3,mmmu,reported_evaluation,exact_checkpoint,evidence/supplement/qwen3_performance.jpg,Visually checked: Qwen3-VL 4B Instruct column; protocol incomplete
+qwen3,mvbench,reported_evaluation,exact_checkpoint,evidence/supplement/qwen3_performance.jpg,Visually checked: Qwen3-VL 4B Instruct column; protocol incomplete
+qwen3,videomme,reported_evaluation,exact_checkpoint,evidence/supplement/qwen3_performance.jpg,Visually checked: Qwen3-VL 4B Instruct column; protocol incomplete
+qwen3,docvqa,reported_evaluation,exact_checkpoint,evidence/supplement/qwen3_performance.jpg,Visually checked: Qwen3-VL 4B Instruct column; protocol incomplete
+qwen35,mmmu,reported_evaluation,exact_checkpoint,evidence/models_qwen35/README.md,HTML visual benchmark table / final Qwen3.5-4B column; protocol incomplete
+qwen35,mvbench,reported_evaluation,exact_checkpoint,evidence/models_qwen35/README.md,HTML visual benchmark table / final Qwen3.5-4B column; protocol incomplete
+qwen35,videomme,reported_evaluation,exact_checkpoint,evidence/models_qwen35/README.md,VideoMME(w sub.) / final column; protocol incomplete
+qwen35,videomme,reported_evaluation,exact_checkpoint,evidence/models_qwen35/README.md,VideoMME(w/o sub.) / final column; protocol incomplete
+dinov3,ade20k,reported_evaluation,exact_checkpoint,evidence/supplement/dinov3_model_card.txt,"First table, web pretrained ViT backbone row; protocol incomplete"
+dinov3,nyuv2,reported_evaluation,exact_checkpoint,evidence/supplement/dinov3_model_card.txt,"First table, web pretrained ViT backbone row; protocol incomplete"
+dinov3,davis,reported_evaluation,exact_checkpoint,evidence/supplement/dinov3_model_card.txt,"First table, web pretrained ViT backbone row; protocol incomplete"
+dinov3_7b,ade20k,reported_evaluation,exact_checkpoint,evidence/supplement/dinov3_model_card.txt,"First table, web pretrained ViT backbone row; protocol incomplete"
+dinov3_7b,nyuv2,reported_evaluation,exact_checkpoint,evidence/supplement/dinov3_model_card.txt,"First table, web pretrained ViT backbone row; protocol incomplete"
+dinov3_7b,davis,reported_evaluation,exact_checkpoint,evidence/supplement/dinov3_model_card.txt,"First table, web pretrained ViT backbone row; protocol incomplete"
+pe_giant,imagenet1k,reported_evaluation,exact_checkpoint,evidence/models_pe_giant/README.md,Model Performance / G/14 448px row; protocol incomplete
+pe_giant,coco_captions,reported_evaluation,exact_checkpoint,evidence/models_pe_giant/README.md,Model Performance / G/14 448px row; protocol incomplete
+pe_giant,kinetics400,reported_evaluation,exact_checkpoint,evidence/models_pe_giant/README.md,Model Performance / G/14 448px row; protocol incomplete
+pe_giant,msrvtt,reported_evaluation,exact_checkpoint,evidence/models_pe_giant/README.md,Model Performance / G/14 448px row; protocol incomplete
+dinov2,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+dinov2,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+dinov2_giant,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+dinov2_giant,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+dinov3,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+dinov3,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+dinov3_7b,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+dinov3_7b,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+siglip2,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+siglip2,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+siglip2_giant,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+siglip2_giant,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+clip,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+clip,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+pe_giant,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+pe_giant,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+aimv2_3b,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+aimv2_3b,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frozen feature common probe; external flagship runs where needed
+dinov2_giant,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same head/training recipe; adapter needed; external flagship runs where needed
+dinov2_giant,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same head/training recipe; adapter needed; external flagship runs where needed
+dinov3,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same head/training recipe; adapter needed; external flagship runs where needed
+dinov3,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_7b,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_7b,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same head/training recipe; adapter needed; external flagship runs where needed
+aimv2_3b,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same head/training recipe; adapter needed; external flagship runs where needed
+aimv2_3b,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same head/training recipe; adapter needed; external flagship runs where needed
+clip,flickr30k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,image-text retrieval; exact gallery manifest; external flagship runs where needed
+clip,coco_captions,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,image-text retrieval; exact gallery manifest; external flagship runs where needed
+siglip2,flickr30k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,image-text retrieval; exact gallery manifest; external flagship runs where needed
+siglip2,coco_captions,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,image-text retrieval; exact gallery manifest; external flagship runs where needed
+siglip2_giant,flickr30k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,image-text retrieval; exact gallery manifest; external flagship runs where needed
+siglip2_giant,coco_captions,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,image-text retrieval; exact gallery manifest; external flagship runs where needed
+pe_giant,flickr30k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,image-text retrieval; exact gallery manifest; external flagship runs where needed
+pe_giant,coco_captions,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,image-text retrieval; exact gallery manifest; external flagship runs where needed
+qwen_embedding,flickr30k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,image-text retrieval; exact gallery manifest; external flagship runs where needed
+qwen_embedding,coco_captions,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,image-text retrieval; exact gallery manifest; external flagship runs where needed
+grounding_dino,coco_detection,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,fixed detection protocol; external flagship runs where needed
+grounding_dino,lvis,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,fixed detection protocol; external flagship runs where needed
+owlv2,coco_detection,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,fixed detection protocol; external flagship runs where needed
+owlv2,lvis,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,fixed detection protocol; external flagship runs where needed
+sam2_tiny,sav,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,identical spatial prompts; not concept prompting; external flagship runs where needed
+sam2_tiny,davis,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,identical spatial prompts; not concept prompting; external flagship runs where needed
+sam2_tiny,mose,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,identical spatial prompts; not concept prompting; external flagship runs where needed
+sam2_small,sav,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,identical spatial prompts; not concept prompting; external flagship runs where needed
+sam2_small,davis,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,identical spatial prompts; not concept prompting; external flagship runs where needed
+sam2_small,mose,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,identical spatial prompts; not concept prompting; external flagship runs where needed
+sam3,saco,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,"concept segmentation, separate evaluator; external flagship runs where needed"
+sam31,saco,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,"concept segmentation, separate evaluator; external flagship runs where needed"
+videomae,ssv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same frozen probe recipe; no native text task; external flagship runs where needed
+videomae,diving48,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same frozen probe recipe; no native text task; external flagship runs where needed
+vjepa2,ssv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same frozen probe recipe; no native text task; external flagship runs where needed
+vjepa2,diving48,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same frozen probe recipe; no native text task; external flagship runs where needed
+vjepa21_b,ssv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same frozen probe recipe; no native text task; external flagship runs where needed
+vjepa21_b,diving48,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same frozen probe recipe; no native text task; external flagship runs where needed
+vjepa21_g,ssv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same frozen probe recipe; no native text task; external flagship runs where needed
+vjepa21_g,diving48,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,same frozen probe recipe; no native text task; external flagship runs where needed
+clip,msrvtt,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frame baseline vs native video-text retrieval; external flagship runs where needed
+siglip2_giant,msrvtt,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frame baseline vs native video-text retrieval; external flagship runs where needed
+pe_giant,msrvtt,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frame baseline vs native video-text retrieval; external flagship runs where needed
+internvideo2,msrvtt,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,frame baseline vs native video-text retrieval; external flagship runs where needed
+qwen3,mmmu,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3,videomme,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3,mvbench,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen35,mmmu,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen35,videomme,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen35,mvbench,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+internvl35,mmmu,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+internvl35,videomme,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+internvl35,mvbench,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+smolvlm2,mmmu,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+smolvlm2,videomme,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+smolvlm2,mvbench,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3_flagship,mmmu,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3_flagship,videomme,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3_flagship,mvbench,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen35_flagship,mmmu,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen35_flagship,videomme,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen35_flagship,mvbench,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+internvl35_flagship,mmmu,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+internvl35_flagship,videomme,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+internvl35_flagship,mvbench,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+internvideo3,mmmu,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+internvideo3,videomme,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+internvideo3,mvbench,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+dinov2_small,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov2_small,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov2_large,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov2_large,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov2_reg_small,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov2_reg_small,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov2_reg_base,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov2_reg_base,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov2_reg_large,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov2_reg_large,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov2_reg_giant,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov2_reg_giant,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov2_reg_giant,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov2_reg_giant,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_small,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_small,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_small,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_small,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_smallplus,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_smallplus,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_smallplus,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_smallplus,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_large,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_large,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_large,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_large,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_hugeplus,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_hugeplus,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_hugeplus,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_hugeplus,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_convnext_tiny,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_convnext_tiny,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_convnext_tiny,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_convnext_tiny,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_convnext_small,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_convnext_small,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_convnext_small,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_convnext_small,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_convnext_base,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_convnext_base,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_convnext_base,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_convnext_base,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_convnext_large,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_convnext_large,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+dinov3_convnext_large,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+dinov3_convnext_large,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+siglip2_large,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+siglip2_large,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+siglip2_large,flickr30k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed
+siglip2_large,coco_captions,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed
+siglip2_so400m,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+siglip2_so400m,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+siglip2_so400m,flickr30k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed
+siglip2_so400m,coco_captions,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed
+pe_base,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+pe_base,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+pe_base,flickr30k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed
+pe_base,coco_captions,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed
+pe_base,msrvtt,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frame baseline vs native video-text retrieval; external flagship runs where needed
+pe_large,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+pe_large,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+pe_large,flickr30k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed
+pe_large,coco_captions,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed
+pe_large,msrvtt,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frame baseline vs native video-text retrieval; external flagship runs where needed
+aimv2_large,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+aimv2_large,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+aimv2_large,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+aimv2_large,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+aimv2_huge,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+aimv2_huge,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+aimv2_huge,ade20k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+aimv2_huge,nyuv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same head/training recipe; adapter needed; external flagship runs where needed
+vjepa2_huge,ssv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same frozen probe recipe; no native text task; external flagship runs where needed
+vjepa2_huge,diving48,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same frozen probe recipe; no native text task; external flagship runs where needed
+vjepa2_giant,ssv2,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same frozen probe recipe; no native text task; external flagship runs where needed
+vjepa2_giant,diving48,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; same frozen probe recipe; no native text task; external flagship runs where needed
+sam2_baseplus,sav,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; identical spatial prompts; not concept prompting; external flagship runs where needed
+sam2_baseplus,davis,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; identical spatial prompts; not concept prompting; external flagship runs where needed
+sam2_baseplus,mose,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; identical spatial prompts; not concept prompting; external flagship runs where needed
+sam2_large,sav,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; identical spatial prompts; not concept prompting; external flagship runs where needed
+sam2_large,davis,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; identical spatial prompts; not concept prompting; external flagship runs where needed
+sam2_large,mose,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; identical spatial prompts; not concept prompting; external flagship runs where needed
+clip_base16,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+clip_base16,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+clip_base16,flickr30k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed
+clip_base16,coco_captions,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed
+clip_base16,msrvtt,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frame baseline vs native video-text retrieval; external flagship runs where needed
+clip_large14,imagenet1k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+clip_large14,cifar100,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frozen feature common probe; external flagship runs where needed
+clip_large14,flickr30k,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed
+clip_large14,coco_captions,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; image-text retrieval; exact gallery manifest; external flagship runs where needed
+clip_large14,msrvtt,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; frame baseline vs native video-text retrieval; external flagship runs where needed
+qwen3_2b,mmmu,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3_2b,videomme,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3_2b,mvbench,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3_8b,mmmu,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3_8b,videomme,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3_8b,mvbench,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3_32b,mmmu,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3_32b,videomme,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+qwen3_32b,mvbench,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+smolvlm2_500m,mmmu,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+smolvlm2_500m,videomme,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+smolvlm2_500m,mvbench,proposed_evaluation,exact_checkpoint,BENCHMARK_PLAN.md,Same-family size comparison proposed; matched prompts/media/frame budget; capability adapter required; external flagship runs where needed
+dinov2,lvd142m,reported_pretraining,family_or_checkpoint_as_in_source,https://arxiv.org/abs/2304.07193,"Training relation, not evaluation; media overlap unknown"
+dinov3,lvd1689m,reported_pretraining,family_or_checkpoint_as_in_source,evidence/supplement/dinov3_model_card.txt,"Training relation, not evaluation; media overlap unknown"
+siglip2,webli,reported_pretraining,family_or_checkpoint_as_in_source,evidence/models_siglip2/README.md,"Training relation, not evaluation; media overlap unknown"
+videomae,kinetics400,reported_pretraining,family_or_checkpoint_as_in_source,evidence/models_videomae/README.md,"Training relation, not evaluation; media overlap unknown"
