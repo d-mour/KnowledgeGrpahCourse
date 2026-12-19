@@ -8,7 +8,7 @@
 
 | Этап | Что открыть |
 | --- | --- |
-| Тема и сценарий | [Презентация](docs/Умный%20гардероб.pptx) |
+| Тема и сценарий | [Презентация](docs/Умны%D0%B8%CC%86%20гардероб.pptx) |
 | Источники данных | [Ссылки на версии и контрольные суммы](data/snapshots.json), [словарь Fashionpedia](data/fashionpedia.json), [сопоставление категорий](src/catalog_mapping.py) |
 | Онтология | [Схема OWL](ontology/rdf/ontology.ttl), [словарь ролей и категорий](ontology/rdf/vocabulary.ttl), [примеры](ontology/rdf/examples.ttl), [ограничения SHACL](ontology/rdf/shapes.ttl) |
 | Компетентностные вопросы | [Восемь вопросов](docs/Компетентностные%20вопросы.pdf) |
