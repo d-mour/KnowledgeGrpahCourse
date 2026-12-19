@@ -1,0 +1,18 @@
+# 8. К каким типам по составу основы и наличию дополнительного слоя относится каждый комплект?
+
+PREFIX wg: <https://example.org/wardrobe/ontology#>
+
+SELECT DISTINCT ?outfit ?kind
+WHERE {
+    ?outfit a wg:Outfit .
+
+    OPTIONAL {
+        VALUES ?kind {
+            wg:OnePieceBaseOutfit
+            wg:SeparateBaseOutfit
+            wg:LayeredOutfit
+        }
+        ?outfit a ?kind .
+    }
+}
+ORDER BY ?outfit ?kind

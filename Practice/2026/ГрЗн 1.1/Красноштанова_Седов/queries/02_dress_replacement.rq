@@ -1,0 +1,29 @@
+# 2. В каких комплектах две разные личные вещи заменяют одно платье из образца и как между ними распределены роли верха и низа?
+
+PREFIX wg: <https://example.org/wardrobe/ontology#>
+PREFIX fp: <https://example.org/wardrobe/vocab/fashionpedia/category/>
+
+SELECT DISTINCT ?outfit ?dress ?upper ?lower
+WHERE {
+    ?outfit a wg:CandidateOutfit ;
+            wg:basedOnOutfit/wg:hasEntry ?original ;
+            wg:hasEntry ?upperEntry, ?lowerEntry .
+
+    ?original wg:item ?dress ;
+              wg:fillsRole wg:BaseUpper, wg:BaseLower .
+    ?dress wg:hasCategory fp:10 .
+
+    ?upperEntry wg:replacesEntry ?original ;
+                wg:item ?upper ;
+                wg:fillsRole wg:BaseUpper .
+
+    ?lowerEntry wg:replacesEntry ?original ;
+                wg:item ?lower ;
+                wg:fillsRole wg:BaseLower .
+
+    ?upper a wg:PersonalItem .
+    ?lower a wg:PersonalItem .
+
+    FILTER (?upper != ?lower)
+}
+ORDER BY ?outfit ?dress ?upper ?lower

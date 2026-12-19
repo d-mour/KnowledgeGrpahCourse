@@ -1,0 +1,1649 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix local: <https://example.org/wardrobe/vocab/local/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wg: <https://example.org/wardrobe/ontology#> .
+
+<https://example.org/wardrobe/data/profile/everyday-v1> a wg:CompletenessProfile ;
+    rdfs:label "Повседневный базовый состав"@ru ;
+    rdfs:comment "Обязательные роли: верх, низ и обувь. Платье может выполнять две базовые роли. Неиспользуемые вещи исходного комплекта можно пропустить. Все роли используемых вещей сохраняются."@ru ;
+    wg:requiresRole wg:BaseLower,
+        wg:BaseUpper,
+        wg:Footwear .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute-group/animal> a skos:Concept ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:prefLabel "animal"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute-group/leather> a skos:Concept ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:prefLabel "leather"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute-group/length> a skos:Concept ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:prefLabel "length"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute-group/neckline%20type> a skos:Concept ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:prefLabel "neckline type"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute-group/nickname> a skos:Concept ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:prefLabel "nickname"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute-group/non-textile%20material%20type> a skos:Concept ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:prefLabel "non-textile material type"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute-group/opening%20type> a skos:Concept ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:prefLabel "opening type"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute-group/silhouette> a skos:Concept ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:prefLabel "silhouette"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute-group/textile%20finishing%2C%20manufacturing%20techniques> a skos:Concept ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:prefLabel "textile finishing, manufacturing techniques"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute-group/textile%20pattern> a skos:Concept ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:prefLabel "textile pattern"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute-group/waistline> a skos:Concept ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:prefLabel "waistline"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/0> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/1> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/10> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/100> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/101> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/102> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/103> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/104> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/105> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/106> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/107> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/108> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/109> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/11> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/110> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/111> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/112> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/113> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/114> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/115> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/116> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/117> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/118> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/119> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/12> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/120> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/121> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/122> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/123> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/124> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/125> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/126> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/127> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/128> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/129> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/13> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/130> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/131> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/132> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/133> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/134> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/135> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/136> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/137> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/138> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/139> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/14> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/140> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/141> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/142> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/143> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/144> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/145> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/146> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/147> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/148> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/149> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/15> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/150> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/151> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/152> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/153> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/154> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/155> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/156> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/157> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/158> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/159> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/16> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/160> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/161> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/162> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/163> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/164> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/165> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/166> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/167> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/168> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/169> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/17> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/170> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/171> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/172> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/173> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/174> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/175> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/176> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/177> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/178> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/179> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/18> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/180> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/181> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/182> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/183> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/184> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/185> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/186> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/187> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/188> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/189> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/19> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/190> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/191> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/192> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/193> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/194> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/195> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/196> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/197> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/198> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/199> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/2> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/20> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/200> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/201> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/202> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/203> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/204> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/205> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/206> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/207> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/208> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/209> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/21> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/210> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/211> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/212> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/213> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/214> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/215> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/216> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/217> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/218> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/219> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/22> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/220> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/221> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/222> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/223> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/224> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/225> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/226> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/227> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/228> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/229> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/23> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/230> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/231> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/232> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/233> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/234> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/24> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/25> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/26> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/27> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/28> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/281> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/282> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/283> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/285> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/286> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/287> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/288> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/289> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/29> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/290> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/291> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/292> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/293> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/294> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/295> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/296> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/297> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/298> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/299> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/3> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/30> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/300> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/301> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/302> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/303> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/304> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/305> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/306> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/307> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/308> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/309> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/31> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/310> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/311> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/312> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/313> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/314> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/315> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/316> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/317> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/318> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/319> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/32> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/320> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/321> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/322> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/323> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/324> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/325> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/326> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/327> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/328> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/329> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/33> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/330> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/331> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/332> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/333> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/334> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/335> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/336> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/337> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/338> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/339> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/34> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/340> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/35> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/36> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/37> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/38> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/39> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/4> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/40> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/41> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/42> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/43> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/44> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/45> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/46> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/47> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/48> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/49> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/5> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/50> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/51> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/52> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/53> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/54> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/55> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/56> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/57> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/58> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/59> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/6> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/60> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/61> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/62> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/63> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/64> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/65> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/66> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/67> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/68> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/69> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/7> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/70> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/71> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/72> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/73> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/74> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/75> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/76> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/77> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/78> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/79> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/8> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/80> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/81> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/82> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/83> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/84> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/85> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/86> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/87> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/88> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/89> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/9> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/90> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/91> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/92> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/93> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/94> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/95> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/96> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/97> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/98> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/attribute/99> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:AttributeScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/arms%20and%20hands> a skos:Concept ;
+    rdfs:label "Для рук"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "arms and hands"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/closures> a skos:Concept ;
+    skos:inScheme wg:PartScheme ;
+    skos:prefLabel "closures"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/decorations> a skos:Concept ;
+    skos:inScheme wg:PartScheme ;
+    skos:prefLabel "decorations"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/garment%20parts> a skos:Concept ;
+    skos:inScheme wg:PartScheme ;
+    skos:prefLabel "garment parts"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/head> a skos:Concept ;
+    rdfs:label "Для головы"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "head"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/legs%20and%20feet> a skos:Concept ;
+    rdfs:label "Для ног"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "legs and feet"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/lowerbody> a skos:Concept ;
+    rdfs:label "Для нижней части тела"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "lowerbody"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/neck> a skos:Concept ;
+    rdfs:label "Для шеи"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "neck"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/others> a skos:Concept ;
+    rdfs:label "Другие предметы"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "others"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/upperbody> a skos:Concept ;
+    rdfs:label "Для верхней части тела"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "upperbody"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/waist> a skos:Concept ;
+    rdfs:label "Для талии"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "waist"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/wholebody> a skos:Concept ;
+    rdfs:label "Для всего тела"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "wholebody"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/0> a skos:Concept ;
+    rdfs:label "Рубашка или блузка"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Рубашка, блузка"@ru ;
+    wg:mayFillRole wg:BaseUpper,
+        wg:MidLayer .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/1> a skos:Concept ;
+    rdfs:label "Топ или футболка"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Топ, футболка, свитшот"@ru ;
+    wg:mayFillRole wg:BaseUpper,
+        wg:MidLayer .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/10> a skos:Concept ;
+    rdfs:label "Платье"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Платье"@ru ;
+    wg:mayFillRole wg:BaseLower,
+        wg:BaseUpper .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/11> a skos:Concept ;
+    rdfs:label "Комбинезон"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Комбинезон"@ru ;
+    wg:mayFillRole wg:BaseLower,
+        wg:BaseUpper .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/12> a skos:Concept ;
+    rdfs:label "Накидка"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    wg:mayFillRole wg:OuterLayer .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/13> a skos:Concept ;
+    rdfs:label "Очки"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Очки"@ru ;
+    wg:mayFillRole wg:Accessory .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/14> a skos:Concept ;
+    rdfs:label "Головной убор"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    wg:mayFillRole wg:Accessory .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/15> a skos:Concept ;
+    rdfs:label "Повязка или украшение для волос"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    wg:mayFillRole wg:Accessory .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/16> a skos:Concept ;
+    rdfs:label "Галстук"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    wg:mayFillRole wg:Accessory .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/17> a skos:Concept ;
+    rdfs:label "Перчатки"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    wg:mayFillRole wg:Accessory .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/18> a skos:Concept ;
+    rdfs:label "Часы"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    wg:mayFillRole wg:Accessory .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/19> a skos:Concept ;
+    rdfs:label "Ремень"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    wg:mayFillRole wg:Accessory .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/2> a skos:Concept ;
+    rdfs:label "Свитер"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Свитер"@ru ;
+    wg:mayFillRole wg:BaseUpper,
+        wg:MidLayer .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/20> a skos:Concept ;
+    rdfs:label "Гетры"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    wg:mayFillRole wg:Accessory .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/21> a skos:Concept ;
+    rdfs:label "Колготки или чулки"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    wg:mayFillRole wg:Accessory .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/22> a skos:Concept ;
+    rdfs:label "Носки"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    wg:mayFillRole wg:Accessory .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/23> a skos:Concept ;
+    rdfs:label "Категория обуви"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Обувь"@ru ;
+    wg:mayFillRole wg:Footwear .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/24> a skos:Concept ;
+    rdfs:label "Сумка или кошелек"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Сумка, кошелёк"@ru ;
+    wg:mayFillRole wg:Carried .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/25> a skos:Concept ;
+    rdfs:label "Шарф"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Шарф"@ru ;
+    wg:mayFillRole wg:Accessory .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/26> a skos:Concept ;
+    rdfs:label "Зонт"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    wg:mayFillRole wg:Carried .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/27> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/28> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/29> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/3> a skos:Concept ;
+    rdfs:label "Кардиган"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Кардиган"@ru ;
+    wg:mayFillRole wg:MidLayer .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/30> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/31> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/32> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/33> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/34> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/35> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/36> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/37> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/38> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/39> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/4> a skos:Concept ;
+    rdfs:label "Куртка"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Куртка, жакет"@ru ;
+    wg:mayFillRole wg:OuterLayer .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/40> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/41> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/42> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/43> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/44> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/45> a skos:Concept ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:PartScheme .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/5> a skos:Concept ;
+    rdfs:label "Жилет"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Жилет"@ru ;
+    wg:mayFillRole wg:MidLayer .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/6> a skos:Concept ;
+    rdfs:label "Брюки"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Брюки"@ru ;
+    wg:mayFillRole wg:BaseLower .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/7> a skos:Concept ;
+    rdfs:label "Шорты"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    wg:mayFillRole wg:BaseLower .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/8> a skos:Concept ;
+    rdfs:label "Юбка"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Юбка"@ru ;
+    wg:mayFillRole wg:BaseLower .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category/9> a skos:Concept ;
+    rdfs:label "Пальто"@ru ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "Пальто"@ru ;
+    wg:mayFillRole wg:OuterLayer .
+
+local:black a skos:Concept ;
+    rdfs:label "Чёрный"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Чёрный"@ru .
+
+local:cotton a skos:Concept ;
+    rdfs:label "Хлопок"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Хлопок"@ru .
+
+local:khaki a skos:Concept ;
+    rdfs:label "Хаки"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Хаки"@ru .
+
+local:minimalist a skos:Concept ;
+    rdfs:label "Минималистичный стиль"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Минималистичный стиль"@ru .
+
+local:off-white a skos:Concept ;
+    rdfs:label "Молочно-белый"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Молочно-белый"@ru .
+
+local:plaid a skos:Concept ;
+    rdfs:label "Клетка"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Клетка"@ru .
+
+local:red a skos:Concept ;
+    rdfs:label "Красный"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Красный"@ru .
+
+local:tan a skos:Concept ;
+    rdfs:label "Светло-коричневый"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Светло-коричневый"@ru .
+
+local:white a skos:Concept ;
+    rdfs:label "Белый"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Белый"@ru .
+
+wg:Carried a skos:Concept ;
+    rdfs:label "Предмет с собой"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Предмет с собой"@ru .
+
+wg:Footwear a skos:Concept ;
+    rdfs:label "Роль обуви"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Обувь"@ru .
+
+wg:OuterLayer a skos:Concept ;
+    rdfs:label "Внешний слой"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Внешний слой"@ru .
+
+wg:MidLayer a skos:Concept ;
+    rdfs:label "Средний слой"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Средний слой"@ru .
+
+wg:BaseLower a skos:Concept ;
+    rdfs:label "Базовый низ"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Базовый низ"@ru .
+
+wg:BaseUpper a skos:Concept ;
+    rdfs:label "Базовый верх"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Базовый верх"@ru .
+
+wg:RoleScheme a skos:ConceptScheme ;
+    rdfs:label "Роли в комплекте"@ru .
+
+wg:Accessory a skos:Concept ;
+    rdfs:label "Роль аксессуара"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Аксессуар"@ru .
+
+wg:PartScheme a skos:ConceptScheme ;
+    rdfs:label "Части и отделка одежды"@ru .
+
+wg:CategoryScheme a skos:ConceptScheme ;
+    rdfs:label "Категории самостоятельных вещей"@ru .
+
+wg:AttributeScheme a skos:ConceptScheme ;
+    rdfs:label "Признаки"@ru .
+

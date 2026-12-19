@@ -1,0 +1,14 @@
+# 5. Какие роли может выполнять каждая личная вещь, у которой есть несколько допустимых ролей?
+
+PREFIX wg: <https://example.org/wardrobe/ontology#>
+
+SELECT DISTINCT ?item ?role
+WHERE {
+    ?item a wg:PersonalItem ;
+          wg:hasCategory ?category .
+
+    ?category wg:mayFillRole ?role, ?otherRole .
+
+    FILTER (?role != ?otherRole)
+}
+ORDER BY ?item ?role

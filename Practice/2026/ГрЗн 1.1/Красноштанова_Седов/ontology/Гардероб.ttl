@@ -1,0 +1,1328 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix fp: <https://example.org/wardrobe/vocab/fashionpedia/category/> .
+@prefix local: <https://example.org/wardrobe/vocab/local/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wg: <https://example.org/wardrobe/ontology#> .
+
+dct:identifier a owl:AnnotationProperty ;
+    rdfs:label "исходный номер"@ru .
+
+dct:source a owl:AnnotationProperty ;
+    rdfs:label "ссылка на источник"@ru .
+
+skos:broader a owl:ObjectProperty ;
+    rdfs:label "имеет более общее понятие"@ru ;
+    rdfs:subPropertyOf skos:broaderTransitive .
+
+skos:notation a owl:DatatypeProperty .
+
+skos:note a owl:AnnotationProperty .
+
+skos:prefLabel a owl:AnnotationProperty .
+
+<https://example.org/wardrobe/data/demo/candidate/dress> a owl:NamedIndividual,
+        wg:CandidateOutfit,
+        wg:Outfit ;
+    rdfs:label "Платье и ботильоны"@ru ;
+    wg:answersRequest <https://example.org/wardrobe/data/demo/request/dress> ;
+    wg:basedOnOutfit <https://example.org/wardrobe/data/polyvore/outfit/207512310> ;
+    wg:hasEntry <https://example.org/wardrobe/data/demo/entry/dress/1>,
+        <https://example.org/wardrobe/data/demo/entry/dress/2> .
+
+<https://example.org/wardrobe/data/demo/candidate/merge-dress> a owl:NamedIndividual,
+        wg:CandidateOutfit,
+        wg:Outfit ;
+    rdfs:label "Платье вместо свитера и брюк"@ru ;
+    wg:answersRequest <https://example.org/wardrobe/data/demo/request/dress> ;
+    wg:basedOnOutfit <https://example.org/wardrobe/data/fashionstylist/Female/outfit/b157> ;
+    wg:hasEntry <https://example.org/wardrobe/data/demo/entry/merge-dress/1>,
+        <https://example.org/wardrobe/data/demo/entry/merge-dress/2>,
+        <https://example.org/wardrobe/data/demo/entry/merge-dress/3> .
+
+<https://example.org/wardrobe/data/demo/candidate/split-dress> a owl:NamedIndividual,
+        wg:CandidateOutfit,
+        wg:Outfit ;
+    rdfs:label "Блузка и юбка вместо платья"@ru ;
+    wg:answersRequest <https://example.org/wardrobe/data/demo/request/skirt> ;
+    wg:basedOnOutfit <https://example.org/wardrobe/data/polyvore/outfit/207512310> ;
+    wg:hasEntry <https://example.org/wardrobe/data/demo/entry/split-dress/1>,
+        <https://example.org/wardrobe/data/demo/entry/split-dress/2>,
+        <https://example.org/wardrobe/data/demo/entry/split-dress/3> .
+
+<https://example.org/wardrobe/data/demo/candidate/sweater> a owl:NamedIndividual,
+        wg:CandidateOutfit,
+        wg:Outfit ;
+    rdfs:label "Плащ, свитер, брюки и кроссовки"@ru ;
+    wg:answersRequest <https://example.org/wardrobe/data/demo/request/sweater> ;
+    wg:basedOnOutfit <https://example.org/wardrobe/data/fashionstylist/Female/outfit/b157> ;
+    wg:hasEntry <https://example.org/wardrobe/data/demo/entry/sweater/1>,
+        <https://example.org/wardrobe/data/demo/entry/sweater/2>,
+        <https://example.org/wardrobe/data/demo/entry/sweater/3>,
+        <https://example.org/wardrobe/data/demo/entry/sweater/4> .
+
+<https://example.org/wardrobe/ontology> a owl:Ontology ;
+    rdfs:label "Умный гардероб"@ru ;
+    rdfs:comment "Описывает вещи гардероба, состав комплектов, роли и замены."@ru .
+
+wg:AccessoryEntry a owl:Class ;
+    rdfs:label "Аксессуар в комплекте"@ru ;
+    rdfs:comment "Вещь используется как аксессуар или предмет, который берут с собой."@ru ;
+    rdfs:subClassOf wg:OutfitEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:onProperty wg:fillsRole ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( wg:Accessory wg:Carried ) ] ] ) ] .
+
+wg:FootwearEntry a owl:Class ;
+    rdfs:label "Обувь в комплекте"@ru ;
+    rdfs:comment "Вещь выполняет роль обуви в этом комплекте."@ru ;
+    rdfs:subClassOf wg:OutfitEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:hasValue wg:Footwear ;
+                        owl:onProperty wg:fillsRole ] ) ] .
+
+wg:LayeredOutfit a owl:Class ;
+    rdfs:label "Комплект со слоем поверх основы"@ru ;
+    rdfs:comment "В комплекте есть средний или внешний слой. Этот класс может сочетаться с любым типом основы."@ru ;
+    rdfs:subClassOf wg:Outfit ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:Outfit [ a owl:Restriction ;
+                        owl:onProperty wg:hasEntry ;
+                        owl:someValuesFrom wg:LayerEntry ] ) ] .
+
+wg:OnePieceBaseOutfit a owl:Class ;
+    rdfs:label "Комплект с цельной основой"@ru ;
+    rdfs:comment "В комплекте есть одна вещь, которая закрывает базовый верх и низ. Например, платье."@ru ;
+    rdfs:subClassOf wg:Outfit ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:Outfit [ a owl:Restriction ;
+                        owl:onProperty wg:hasEntry ;
+                        owl:someValuesFrom wg:CombinedBaseEntry ] ) ] .
+
+wg:SeparateBaseOutfit a owl:Class ;
+    rdfs:label "Комплект с раздельной основой"@ru ;
+    rdfs:comment "В комплекте есть отдельный базовый верх и отдельный базовый низ. Например, блузка и юбка."@ru ;
+    rdfs:subClassOf wg:Outfit ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:Outfit [ a owl:Restriction ;
+                        owl:onProperty wg:hasEntry ;
+                        owl:someValuesFrom wg:SeparateUpperEntry ] [ a owl:Restriction ;
+                        owl:onProperty wg:hasEntry ;
+                        owl:someValuesFrom wg:SeparateLowerEntry ] ) ] .
+
+wg:answersRequest a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "отвечает на запрос"@ru ;
+    rdfs:domain wg:CandidateOutfit ;
+    rdfs:range wg:SelectionRequest .
+
+wg:basedOnOutfit a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "собран по примеру"@ru ;
+    rdfs:domain wg:CandidateOutfit ;
+    rdfs:range wg:ReferenceOutfit .
+
+wg:containsItem a owl:ObjectProperty ;
+    rdfs:label "содержит вещь"@ru ;
+    rdfs:comment "Выводится через связь комплекта с вещью в роли. Сама роль хранится у вещи в этом комплекте."@ru ;
+    rdfs:domain wg:Outfit ;
+    rdfs:range wg:ItemDescription ;
+    owl:propertyChainAxiom ( wg:hasEntry wg:item ) .
+
+wg:hasAttribute a owl:ObjectProperty ;
+    rdfs:label "имеет признак"@ru ;
+    rdfs:domain wg:ItemDescription ;
+    rdfs:range wg:AttributeConcept .
+
+wg:hasItem a owl:ObjectProperty ;
+    rdfs:label "содержит личную вещь"@ru ;
+    rdfs:domain wg:Wardrobe ;
+    rdfs:range wg:PersonalItem ;
+    owl:inverseOf wg:inWardrobe .
+
+wg:mayFillRole a owl:ObjectProperty ;
+    rdfs:label "допускает роль"@ru ;
+    rdfs:comment "Задаёт допустимые роли для категории вещи."@ru ;
+    rdfs:domain wg:CategoryConcept ;
+    rdfs:range wg:OutfitRole .
+
+wg:profile a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "задает требования к составу"@ru ;
+    rdfs:domain wg:SelectionRequest ;
+    rdfs:range wg:CompletenessProfile .
+
+wg:replacesEntry a owl:ObjectProperty ;
+    rdfs:label "заменяет вещь в примере"@ru ;
+    rdfs:comment "Связывает вещь в предложенном комплекте с заменяемой вещью исходного комплекта."@ru ;
+    rdfs:domain wg:OutfitEntry ;
+    rdfs:range wg:OutfitEntry ;
+    owl:inverseOf wg:replacedByEntry .
+
+wg:requiresRole a owl:ObjectProperty ;
+    rdfs:label "требует роль"@ru ;
+    rdfs:domain wg:CompletenessProfile ;
+    rdfs:range wg:OutfitRole .
+
+wg:selectedItem a owl:ObjectProperty ;
+    rdfs:label "включает выбранную вещь"@ru ;
+    rdfs:domain wg:SelectionRequest ;
+    rdfs:range wg:PersonalItem .
+
+wg:sourceDataset a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "взят из набора данных"@ru ;
+    rdfs:comment "Источник вещи или исходного комплекта. Номер записи и ссылка хранятся в аннотациях."@ru ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( wg:ItemDescription wg:ReferenceOutfit ) ] ;
+    rdfs:range schema:Dataset .
+
+wg:wardrobe a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "использует гардероб"@ru ;
+    rdfs:domain wg:SelectionRequest ;
+    rdfs:range wg:Wardrobe .
+
+skos:broaderTransitive a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "имеет общее понятие выше по словарю"@ru .
+
+<https://example.org/wardrobe/data/demo/entry/dress/1> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Платье в простом комплекте"@ru ;
+    wg:fillsRole wg:BaseLower,
+        wg:BaseUpper ;
+    wg:item <https://example.org/wardrobe/data/demo/item/dress> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/polyvore/entry/207512310/1> .
+
+<https://example.org/wardrobe/data/demo/entry/dress/2> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Ботильоны в простом комплекте"@ru ;
+    wg:fillsRole wg:Footwear ;
+    wg:item <https://example.org/wardrobe/data/demo/item/boots> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/polyvore/entry/207512310/2> .
+
+<https://example.org/wardrobe/data/demo/entry/merge-dress/1> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Платье под плащом"@ru ;
+    wg:fillsRole wg:BaseLower,
+        wg:BaseUpper ;
+    wg:item <https://example.org/wardrobe/data/demo/item/dress> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p856>,
+        <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p857> .
+
+<https://example.org/wardrobe/data/demo/entry/merge-dress/2> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Ботильоны рядом с платьем и плащом"@ru ;
+    wg:fillsRole wg:Footwear ;
+    wg:item <https://example.org/wardrobe/data/demo/item/boots> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p858> .
+
+<https://example.org/wardrobe/data/demo/entry/merge-dress/3> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Плащ поверх платья"@ru ;
+    wg:fillsRole wg:OuterLayer ;
+    wg:item <https://example.org/wardrobe/data/demo/item/coat> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p855> .
+
+<https://example.org/wardrobe/data/demo/entry/split-dress/1> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Блузка вместо верха платья"@ru ;
+    wg:fillsRole wg:BaseUpper ;
+    wg:item <https://example.org/wardrobe/data/demo/item/blouse> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/polyvore/entry/207512310/1> .
+
+<https://example.org/wardrobe/data/demo/entry/split-dress/2> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Юбка вместо низа платья"@ru ;
+    wg:fillsRole wg:BaseLower ;
+    wg:item <https://example.org/wardrobe/data/demo/item/skirt> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/polyvore/entry/207512310/1> .
+
+<https://example.org/wardrobe/data/demo/entry/split-dress/3> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Ботильоны рядом с блузкой и юбкой"@ru ;
+    wg:fillsRole wg:Footwear ;
+    wg:item <https://example.org/wardrobe/data/demo/item/boots> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/polyvore/entry/207512310/2> .
+
+<https://example.org/wardrobe/data/demo/entry/sweater/1> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Плащ поверх свитера"@ru ;
+    wg:fillsRole wg:OuterLayer ;
+    wg:item <https://example.org/wardrobe/data/demo/item/coat> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p855> .
+
+<https://example.org/wardrobe/data/demo/entry/sweater/2> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Свитер как базовый верх"@ru ;
+    wg:fillsRole wg:BaseUpper ;
+    wg:item <https://example.org/wardrobe/data/demo/item/sweater> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p856> .
+
+<https://example.org/wardrobe/data/demo/entry/sweater/3> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Брюки как базовый низ"@ru ;
+    wg:fillsRole wg:BaseLower ;
+    wg:item <https://example.org/wardrobe/data/demo/item/trousers> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p857> .
+
+<https://example.org/wardrobe/data/demo/entry/sweater/4> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Кроссовки рядом со свитером и брюками"@ru ;
+    wg:fillsRole wg:Footwear ;
+    wg:item <https://example.org/wardrobe/data/demo/item/sneakers> ;
+    wg:replacesEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p858> .
+
+<https://example.org/wardrobe/data/demo/item/bag> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Красная сумка"@ru ;
+    dct:identifier "demo/bag" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:red ;
+    wg:hasCategory fp:24 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/item/hat> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Чёрный берет"@ru ;
+    dct:identifier "demo/hat" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:black ;
+    wg:hasCategory fp:14 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/request/skirt> a owl:NamedIndividual,
+        wg:SelectionRequest ;
+    rdfs:label "Подобрать комплект с юбкой"@ru ;
+    wg:profile <https://example.org/wardrobe/data/profile/everyday-v1> ;
+    wg:selectedItem <https://example.org/wardrobe/data/demo/item/skirt> ;
+    wg:wardrobe <https://example.org/wardrobe/data/demo/wardrobe> .
+
+<https://example.org/wardrobe/data/demo/request/sweater> a owl:NamedIndividual,
+        wg:SelectionRequest ;
+    rdfs:label "Подобрать комплект со свитером и брюками"@ru ;
+    wg:profile <https://example.org/wardrobe/data/profile/everyday-v1> ;
+    wg:selectedItem <https://example.org/wardrobe/data/demo/item/sweater>,
+        <https://example.org/wardrobe/data/demo/item/trousers> ;
+    wg:wardrobe <https://example.org/wardrobe/data/demo/wardrobe> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/item/p855> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "khaki trench coat with faux shearling collar"@en,
+        "Плащ из FashionStylist"@ru ;
+    dct:identifier "fashionstylist/Female/item/p855" ;
+    dct:source <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label%28p1-2406%29.csv>,
+        <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label_en.csv> ;
+    wg:hasAttribute local:khaki ;
+    wg:hasCategory fp:9 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/fashionstylist> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/item/p856> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "off-white half-zip knit sweater"@en,
+        "Свитер из FashionStylist"@ru ;
+    dct:identifier "fashionstylist/Female/item/p856" ;
+    dct:source <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label%28p1-2406%29.csv>,
+        <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label_en.csv> ;
+    wg:hasAttribute local:off-white ;
+    wg:hasCategory fp:2 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/fashionstylist> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/item/p857> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "tan wool wide-leg trousers"@en,
+        "Брюки из FashionStylist"@ru ;
+    dct:identifier "fashionstylist/Female/item/p857" ;
+    dct:source <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label%28p1-2406%29.csv>,
+        <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label_en.csv> ;
+    wg:hasAttribute local:tan ;
+    wg:hasCategory fp:6 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/fashionstylist> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/item/p858> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "all-white platform casual sneakers"@en,
+        "Кроссовки из FashionStylist"@ru ;
+    dct:identifier "fashionstylist/Female/item/p858" ;
+    dct:source <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label%28p1-2406%29.csv>,
+        <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/label_en.csv> ;
+    wg:hasAttribute local:white ;
+    wg:hasCategory fp:23 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/fashionstylist> .
+
+<https://example.org/wardrobe/data/polyvore/entry/207512310/3> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Сумка в примере Polyvore"@ru ;
+    wg:fillsRole wg:Carried ;
+    wg:item <https://example.org/wardrobe/data/polyvore/item/207512310_3> .
+
+<https://example.org/wardrobe/data/polyvore/entry/207512310/4> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Берет в примере Polyvore"@ru ;
+    wg:fillsRole wg:Accessory ;
+    wg:item <https://example.org/wardrobe/data/polyvore/item/207512310_4> .
+
+<https://example.org/wardrobe/data/polyvore/item/207512310_1> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "plus size v-neck floral print dress tie waist"@en,
+        "Платье из Polyvore"@ru ;
+    dct:identifier "polyvore/train/207512310/items/1" ;
+    dct:source <https://raw.githubusercontent.com/xthan/polyvore-dataset/ba8aa71b6589e8920d172a8b5df84746be724d00/polyvore.tar.gz> ;
+    wg:hasCategory fp:10 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/polyvore> .
+
+<https://example.org/wardrobe/data/polyvore/item/207512310_2> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "yoins heeled suede ankle boots black"@en,
+        "Ботильоны из Polyvore"@ru ;
+    dct:identifier "polyvore/train/207512310/items/2" ;
+    dct:source <https://raw.githubusercontent.com/xthan/polyvore-dataset/ba8aa71b6589e8920d172a8b5df84746be724d00/polyvore.tar.gz> ;
+    wg:hasAttribute local:black ;
+    wg:hasCategory fp:23 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/polyvore> .
+
+<https://example.org/wardrobe/data/polyvore/item/207512310_3> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "yoins drawstring bucket bag red"@en,
+        "Сумка из Polyvore"@ru ;
+    dct:identifier "polyvore/train/207512310/items/3" ;
+    dct:source <https://raw.githubusercontent.com/xthan/polyvore-dataset/ba8aa71b6589e8920d172a8b5df84746be724d00/polyvore.tar.gz> ;
+    wg:hasAttribute local:red ;
+    wg:hasCategory fp:24 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/polyvore> .
+
+<https://example.org/wardrobe/data/polyvore/item/207512310_4> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:ReferenceItem ;
+    rdfs:label "yoins short beret black"@en,
+        "Берет из Polyvore"@ru ;
+    dct:identifier "polyvore/train/207512310/items/4" ;
+    dct:source <https://raw.githubusercontent.com/xthan/polyvore-dataset/ba8aa71b6589e8920d172a8b5df84746be724d00/polyvore.tar.gz> ;
+    wg:hasAttribute local:black ;
+    wg:hasCategory fp:14 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/polyvore> .
+
+wg:AccessoryDescription a owl:Class ;
+    rdfs:label "Аксессуар"@ru ;
+    rdfs:comment "Дополнительные предметы из словаря Fashionpedia. Их наличие зависит от требований к комплекту."@ru ;
+    rdfs:subClassOf wg:ItemDescription ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:ItemDescription [ a owl:Restriction ;
+                        owl:onProperty wg:hasCategory ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( fp:13 fp:14 fp:15 fp:16 fp:17 fp:18 fp:19 fp:20 fp:21 fp:22 fp:24 fp:25 fp:26 ) ] ] ) ] .
+
+wg:FootwearDescription a owl:Class ;
+    rdfs:label "Обувь"@ru ;
+    rdfs:subClassOf wg:ItemDescription ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:ItemDescription [ a owl:Restriction ;
+                        owl:hasValue fp:23 ;
+                        owl:onProperty wg:hasCategory ] ) ] .
+
+wg:LayerEntry a owl:Class ;
+    rdfs:label "Слой поверх основы"@ru ;
+    rdfs:comment "Вещь используется как средний или внешний слой. Например, плащ поверх свитера."@ru ;
+    rdfs:subClassOf wg:OutfitEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:onProperty wg:fillsRole ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( wg:MidLayer wg:OuterLayer ) ] ] ) ] .
+
+wg:entryOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "входит в комплект"@ru ;
+    rdfs:domain wg:OutfitEntry ;
+    rdfs:range wg:Outfit .
+
+wg:inWardrobe a owl:ObjectProperty ;
+    rdfs:label "принадлежит гардеробу"@ru ;
+    rdfs:domain wg:PersonalItem ;
+    rdfs:range wg:Wardrobe .
+
+wg:replacedByEntry a owl:ObjectProperty ;
+    rdfs:label "заменяется вещью из гардероба"@ru ;
+    rdfs:comment "Обратная связь для replacesEntry."@ru ;
+    rdfs:domain wg:OutfitEntry ;
+    rdfs:range wg:OutfitEntry .
+
+wg:usedInEntry a owl:ObjectProperty ;
+    rdfs:label "используется в комплекте через роль"@ru ;
+    rdfs:domain wg:ItemDescription ;
+    rdfs:range wg:OutfitEntry .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/neck> a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Для шеи"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "neck"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/waist> a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Для талии"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "waist"@en .
+
+<https://example.org/wardrobe/data/demo/item/blouse> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Белая блузка"@ru ;
+    dct:identifier "demo/blouse" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:white ;
+    wg:hasCategory fp:0 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/item/sneakers> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Белые кроссовки"@ru ;
+    dct:identifier "demo/sneakers" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:white ;
+    wg:hasCategory fp:23 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/request/dress> a owl:NamedIndividual,
+        wg:SelectionRequest ;
+    rdfs:label "Подобрать комплект с платьем"@ru ;
+    wg:profile <https://example.org/wardrobe/data/profile/everyday-v1> ;
+    wg:selectedItem <https://example.org/wardrobe/data/demo/item/dress> ;
+    wg:wardrobe <https://example.org/wardrobe/data/demo/wardrobe> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/outfit/b157> a owl:NamedIndividual,
+        wg:Outfit,
+        wg:ReferenceOutfit ;
+    rdfs:label "Пример со свитером и брюками"@ru ;
+    dct:identifier "fashionstylist/Female/outfit/b157" ;
+    dct:source <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/look%28b1-500%29.csv>,
+        <https://raw.githubusercontent.com/recsys-benchmark/FashionStylist/f834484cecaed20d08fea97be7781426063a7275/Dataset/Female/look_en.csv> ;
+    wg:hasEntry <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p855>,
+        <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p856>,
+        <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p857>,
+        <https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p858> ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/fashionstylist> .
+
+<https://example.org/wardrobe/data/polyvore/outfit/207512310> a owl:NamedIndividual,
+        wg:Outfit,
+        wg:ReferenceOutfit ;
+    rdfs:label "Fall Look: Plus Size Dresses(yoins2)"@en,
+        "Пример с платьем"@ru ;
+    dct:identifier "polyvore/train/207512310" ;
+    dct:source <https://raw.githubusercontent.com/xthan/polyvore-dataset/ba8aa71b6589e8920d172a8b5df84746be724d00/polyvore.tar.gz> ;
+    wg:hasEntry <https://example.org/wardrobe/data/polyvore/entry/207512310/1>,
+        <https://example.org/wardrobe/data/polyvore/entry/207512310/2>,
+        <https://example.org/wardrobe/data/polyvore/entry/207512310/3>,
+        <https://example.org/wardrobe/data/polyvore/entry/207512310/4> ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/polyvore> .
+
+wg:AttributeConcept a owl:Class ;
+    rdfs:label "Признак вещи"@ru ;
+    rdfs:subClassOf skos:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue wg:AttributeScheme ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+wg:CombinedBaseEntry a owl:Class ;
+    rdfs:label "Верх и низ одной вещью"@ru ;
+    rdfs:comment "Одна вещь выполняет роли базового верха и низа. Например, платье."@ru ;
+    rdfs:subClassOf wg:BaseClothingEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:onProperty wg:item ;
+                        owl:someValuesFrom wg:WholeBodyGarmentDescription ] [ a owl:Restriction ;
+                        owl:hasValue wg:BaseUpper ;
+                        owl:onProperty wg:fillsRole ] [ a owl:Restriction ;
+                        owl:hasValue wg:BaseLower ;
+                        owl:onProperty wg:fillsRole ] ) ] .
+
+wg:LowerBodyGarmentDescription a owl:Class ;
+    rdfs:label "Одежда для низа"@ru ;
+    rdfs:subClassOf wg:GarmentDescription ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:ItemDescription [ a owl:Restriction ;
+                        owl:onProperty wg:hasCategory ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( fp:6 fp:7 fp:8 ) ] ] ) ] .
+
+wg:SeparateLowerEntry a owl:Class ;
+    rdfs:label "Отдельный низ"@ru ;
+    rdfs:comment "Одежда для низа выполняет роль базового низа. Например, юбка или брюки."@ru ;
+    rdfs:subClassOf wg:BaseClothingEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:onProperty wg:item ;
+                        owl:someValuesFrom wg:LowerBodyGarmentDescription ] [ a owl:Restriction ;
+                        owl:hasValue wg:BaseLower ;
+                        owl:onProperty wg:fillsRole ] ) ] .
+
+wg:SeparateUpperEntry a owl:Class ;
+    rdfs:label "Отдельный верх"@ru ;
+    rdfs:comment "Одежда для верха выполняет роль базового верха. Например, блузка."@ru ;
+    rdfs:subClassOf wg:BaseClothingEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:onProperty wg:item ;
+                        owl:someValuesFrom wg:UpperBodyGarmentDescription ] [ a owl:Restriction ;
+                        owl:hasValue wg:BaseUpper ;
+                        owl:onProperty wg:fillsRole ] ) ] .
+
+wg:UpperBodyGarmentDescription a owl:Class ;
+    rdfs:label "Одежда для верха"@ru ;
+    rdfs:subClassOf wg:GarmentDescription ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:ItemDescription [ a owl:Restriction ;
+                        owl:onProperty wg:hasCategory ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( fp:0 fp:1 fp:2 fp:3 fp:4 fp:5 ) ] ] ) ] .
+
+wg:WholeBodyGarmentDescription a owl:Class ;
+    rdfs:label "Одежда для всего тела"@ru ;
+    rdfs:comment "Пальто, платье, комбинезон и накидка по словарю Fashionpedia."@ru ;
+    rdfs:subClassOf wg:GarmentDescription ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:ItemDescription [ a owl:Restriction ;
+                        owl:onProperty wg:hasCategory ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( fp:9 fp:10 fp:11 fp:12 ) ] ] ) ] .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/arms%20and%20hands> a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Для рук"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "arms and hands"@en .
+
+fp:13 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Очки"@ru ;
+    dct:identifier "obj000023_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/head> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "13" ;
+    skos:prefLabel "glasses"@en,
+        "Очки"@ru ;
+    wg:mayFillRole wg:Accessory .
+
+fp:15 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Повязка или украшение для волос"@ru ;
+    dct:identifier "combo000002" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/head> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "15" ;
+    skos:prefLabel "headband, head covering, hair accessory"@en ;
+    wg:mayFillRole wg:Accessory .
+
+fp:16 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Галстук"@ru ;
+    dct:identifier "obj000030_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/neck> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "16" ;
+    skos:prefLabel "tie"@en ;
+    wg:mayFillRole wg:Accessory .
+
+fp:17 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Перчатки"@ru ;
+    dct:identifier "obj000032_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/arms%20and%20hands> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "17" ;
+    skos:prefLabel "glove"@en ;
+    wg:mayFillRole wg:Accessory .
+
+fp:18 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Часы"@ru ;
+    dct:identifier "obj000033_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/arms%20and%20hands> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "18" ;
+    skos:prefLabel "watch"@en ;
+    wg:mayFillRole wg:Accessory .
+
+fp:19 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Ремень"@ru ;
+    dct:identifier "obj000035_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/waist> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "19" ;
+    skos:prefLabel "belt"@en ;
+    wg:mayFillRole wg:Accessory .
+
+fp:20 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Гетры"@ru ;
+    dct:identifier "obj000037_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/legs%20and%20feet> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "20" ;
+    skos:prefLabel "leg warmer"@en ;
+    wg:mayFillRole wg:Accessory .
+
+fp:21 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Колготки или чулки"@ru ;
+    dct:identifier "combo000003" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/legs%20and%20feet> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "21" ;
+    skos:prefLabel "tights, stockings"@en ;
+    wg:mayFillRole wg:Accessory .
+
+fp:22 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Носки"@ru ;
+    dct:identifier "obj000040_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/legs%20and%20feet> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "22" ;
+    skos:prefLabel "sock"@en ;
+    wg:mayFillRole wg:Accessory .
+
+fp:25 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Шарф"@ru ;
+    dct:identifier "obj000045_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/others> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "25" ;
+    skos:prefLabel "scarf"@en,
+        "Шарф"@ru ;
+    wg:mayFillRole wg:Accessory .
+
+fp:26 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Зонт"@ru ;
+    dct:identifier "obj000046_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/others> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "26" ;
+    skos:prefLabel "umbrella"@en ;
+    wg:mayFillRole wg:Carried .
+
+local:khaki a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Хаки"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Хаки"@ru .
+
+local:off-white a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Молочно-белый"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Молочно-белый"@ru .
+
+local:red a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Красный"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Красный"@ru .
+
+local:tan a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Светло-коричневый"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Светло-коричневый"@ru .
+
+skos:inScheme a owl:ObjectProperty ;
+    rdfs:label "входит в словарь"@ru .
+
+<https://example.org/wardrobe/data/demo/item/coat> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Плащ цвета хаки"@ru ;
+    dct:identifier "demo/coat" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:khaki ;
+    wg:hasCategory fp:9 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/item/skirt> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Чёрная юбка"@ru ;
+    dct:identifier "demo/skirt" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:black ;
+    wg:hasCategory fp:8 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/item/sweater> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Светлый свитер"@ru ;
+    dct:identifier "demo/sweater" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:off-white ;
+    wg:hasCategory fp:2 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/item/trousers> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Светло-коричневые брюки"@ru ;
+    dct:identifier "demo/trousers" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:tan ;
+    wg:hasCategory fp:6 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/wardrobe> a owl:NamedIndividual,
+        wg:Wardrobe ;
+    rdfs:label "Учебный гардероб"@ru ;
+    wg:hasItem <https://example.org/wardrobe/data/demo/item/bag>,
+        <https://example.org/wardrobe/data/demo/item/blouse>,
+        <https://example.org/wardrobe/data/demo/item/boots>,
+        <https://example.org/wardrobe/data/demo/item/coat>,
+        <https://example.org/wardrobe/data/demo/item/dress>,
+        <https://example.org/wardrobe/data/demo/item/hat>,
+        <https://example.org/wardrobe/data/demo/item/skirt>,
+        <https://example.org/wardrobe/data/demo/item/sneakers>,
+        <https://example.org/wardrobe/data/demo/item/sweater>,
+        <https://example.org/wardrobe/data/demo/item/trousers> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p855> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Плащ в примере FashionStylist"@ru ;
+    wg:fillsRole wg:OuterLayer ;
+    wg:item <https://example.org/wardrobe/data/fashionstylist/Female/item/p855> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p856> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Свитер в примере FashionStylist"@ru ;
+    wg:fillsRole wg:BaseUpper ;
+    wg:item <https://example.org/wardrobe/data/fashionstylist/Female/item/p856> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p857> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Брюки в примере FashionStylist"@ru ;
+    wg:fillsRole wg:BaseLower ;
+    wg:item <https://example.org/wardrobe/data/fashionstylist/Female/item/p857> .
+
+<https://example.org/wardrobe/data/fashionstylist/Female/entry/b157/p858> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Кроссовки в примере FashionStylist"@ru ;
+    wg:fillsRole wg:Footwear ;
+    wg:item <https://example.org/wardrobe/data/fashionstylist/Female/item/p858> .
+
+<https://example.org/wardrobe/data/polyvore/entry/207512310/2> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Ботильоны в примере Polyvore"@ru ;
+    wg:fillsRole wg:Footwear ;
+    wg:item <https://example.org/wardrobe/data/polyvore/item/207512310_2> .
+
+<https://example.org/wardrobe/data/profile/everyday-v1> a owl:NamedIndividual,
+        wg:CompletenessProfile ;
+    rdfs:label "Повседневный базовый состав"@ru ;
+    rdfs:comment "Обязательные роли: верх, низ и обувь. Платье может выполнять две базовые роли. Неиспользуемые вещи исходного комплекта можно пропустить. Все роли используемых вещей сохраняются."@ru ;
+    wg:requiresRole wg:BaseLower,
+        wg:BaseUpper,
+        wg:Footwear .
+
+wg:BaseClothingEntry a owl:Class ;
+    rdfs:label "Основа комплекта"@ru ;
+    rdfs:comment "Вещь выполняет роль базового верха или низа в этом комплекте."@ru ;
+    rdfs:subClassOf wg:OutfitEntry ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:OutfitEntry [ a owl:Restriction ;
+                        owl:onProperty wg:fillsRole ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( wg:BaseUpper wg:BaseLower ) ] ] ) ] .
+
+wg:CategoryConcept a owl:Class ;
+    rdfs:label "Категория вещи"@ru ;
+    rdfs:subClassOf skos:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue wg:CategoryScheme ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/head> a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Для головы"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "head"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/lowerbody> a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Для нижней части тела"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "lowerbody"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/others> a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Другие предметы"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "others"@en .
+
+fp:1 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Топ или футболка"@ru ;
+    dct:identifier "combo000001" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/upperbody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "1" ;
+    skos:prefLabel "top, t-shirt, sweatshirt"@en,
+        "Топ, футболка, свитшот"@ru ;
+    wg:mayFillRole wg:BaseUpper,
+        wg:MidLayer .
+
+fp:11 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Комбинезон"@ru ;
+    dct:identifier "obj000019_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/wholebody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "11" ;
+    skos:prefLabel "jumpsuit"@en,
+        "Комбинезон"@ru ;
+    wg:mayFillRole wg:BaseLower,
+        wg:BaseUpper .
+
+fp:12 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Накидка"@ru ;
+    dct:identifier "obj000020_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/wholebody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "12" ;
+    skos:prefLabel "cape"@en ;
+    wg:mayFillRole wg:OuterLayer .
+
+fp:3 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Кардиган"@ru ;
+    dct:identifier "obj000009_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/upperbody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "3" ;
+    skos:prefLabel "cardigan"@en,
+        "Кардиган"@ru ;
+    wg:mayFillRole wg:MidLayer .
+
+fp:4 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Куртка"@ru ;
+    dct:identifier "obj000010_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/upperbody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "4" ;
+    skos:prefLabel "jacket"@en,
+        "Куртка, жакет"@ru ;
+    wg:mayFillRole wg:OuterLayer .
+
+fp:5 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Жилет"@ru ;
+    dct:identifier "obj000011_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/upperbody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "5" ;
+    skos:prefLabel "vest"@en,
+        "Жилет"@ru ;
+    wg:mayFillRole wg:MidLayer .
+
+fp:7 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Шорты"@ru ;
+    dct:identifier "obj000014_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/lowerbody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "7" ;
+    skos:prefLabel "shorts"@en ;
+    wg:mayFillRole wg:BaseLower .
+
+local:white a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Белый"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Белый"@ru .
+
+skos:ConceptScheme a owl:Class ;
+    rdfs:label "Словарь"@ru .
+
+<https://example.org/wardrobe/data/demo/item/boots> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Чёрные ботильоны"@ru ;
+    dct:identifier "demo/boots" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:black ;
+    wg:hasCategory fp:23 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/demo/item/dress> a owl:NamedIndividual,
+        wg:ItemDescription,
+        wg:PersonalItem ;
+    rdfs:label "Чёрное платье"@ru ;
+    dct:identifier "demo/dress" ;
+    dct:source <https://example.org/wardrobe/demo> ;
+    wg:hasAttribute local:black ;
+    wg:hasCategory fp:10 ;
+    wg:sourceDataset <https://example.org/wardrobe/data/dataset/demo> .
+
+<https://example.org/wardrobe/data/polyvore/entry/207512310/1> a owl:NamedIndividual,
+        wg:OutfitEntry ;
+    rdfs:label "Платье в примере Polyvore"@ru ;
+    wg:fillsRole wg:BaseLower,
+        wg:BaseUpper ;
+    wg:item <https://example.org/wardrobe/data/polyvore/item/207512310_1> .
+
+wg:CompletenessProfile a owl:Class ;
+    rdfs:label "Требования к составу"@ru ;
+    rdfs:comment "Обязательные роли в комплекте. В повседневном примере это верх, низ и обувь."@ru .
+
+wg:GarmentDescription a owl:Class ;
+    rdfs:label "Одежда"@ru ;
+    rdfs:subClassOf wg:ItemDescription ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wg:ItemDescription [ a owl:Restriction ;
+                        owl:onProperty wg:hasCategory ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:oneOf ( fp:0 fp:1 fp:2 fp:3 fp:4 fp:5 fp:6 fp:7 fp:8 fp:9 fp:10 fp:11 fp:12 ) ] ] ) ] .
+
+wg:OutfitRole a owl:Class ;
+    rdfs:label "Роль в комплекте"@ru ;
+    rdfs:subClassOf skos:Concept ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( skos:Concept [ a owl:Restriction ;
+                        owl:hasValue wg:RoleScheme ;
+                        owl:onProperty skos:inScheme ] ) ] .
+
+wg:ReferenceOutfit a owl:Class ;
+    rdfs:label "Комплект из источника"@ru ;
+    rdfs:subClassOf wg:Outfit .
+
+wg:item a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "использует вещь"@ru ;
+    rdfs:domain wg:OutfitEntry ;
+    rdfs:range wg:ItemDescription ;
+    owl:inverseOf wg:usedInEntry .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/legs%20and%20feet> a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Для ног"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "legs and feet"@en .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/wholebody> a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Для всего тела"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "wholebody"@en .
+
+fp:0 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Рубашка или блузка"@ru ;
+    dct:identifier "combo000000" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/upperbody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "0" ;
+    skos:prefLabel "shirt, blouse"@en,
+        "Рубашка, блузка"@ru ;
+    wg:mayFillRole wg:BaseUpper,
+        wg:MidLayer .
+
+fp:14 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Головной убор"@ru ;
+    dct:identifier "obj000025_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/head> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "14" ;
+    skos:prefLabel "hat"@en ;
+    wg:mayFillRole wg:Accessory .
+
+fp:24 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Сумка или кошелек"@ru ;
+    dct:identifier "combo000004" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/others> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "24" ;
+    skos:prefLabel "bag, wallet"@en,
+        "Сумка, кошелёк"@ru ;
+    wg:mayFillRole wg:Carried .
+
+fp:8 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Юбка"@ru ;
+    dct:identifier "obj000015_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/lowerbody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "8" ;
+    skos:prefLabel "skirt"@en,
+        "Юбка"@ru ;
+    wg:mayFillRole wg:BaseLower .
+
+schema:Dataset a owl:Class ;
+    rdfs:label "Набор данных"@ru .
+
+<https://example.org/wardrobe/data/dataset/fashionstylist> a owl:NamedIndividual,
+        schema:Dataset ;
+    rdfs:label "FashionStylist"@ru .
+
+<https://example.org/wardrobe/data/dataset/polyvore> a owl:NamedIndividual,
+        schema:Dataset ;
+    rdfs:label "Polyvore"@ru .
+
+wg:Carried a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Предмет с собой"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Предмет с собой"@ru .
+
+wg:Wardrobe a owl:Class ;
+    rdfs:label "Гардероб"@ru .
+
+wg:hasEntry a owl:ObjectProperty ;
+    rdfs:label "содержит вещь в роли"@ru ;
+    rdfs:domain wg:Outfit ;
+    rdfs:range wg:OutfitEntry ;
+    owl:inverseOf wg:entryOf .
+
+fp:10 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Платье"@ru ;
+    dct:identifier "obj000018_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/wholebody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "10" ;
+    skos:prefLabel "dress"@en,
+        "Платье"@ru ;
+    wg:mayFillRole wg:BaseLower,
+        wg:BaseUpper .
+
+fp:2 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Свитер"@ru ;
+    dct:identifier "obj000008_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/upperbody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "2" ;
+    skos:prefLabel "sweater"@en,
+        "Свитер"@ru ;
+    wg:mayFillRole wg:BaseUpper,
+        wg:MidLayer .
+
+fp:6 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Брюки"@ru ;
+    dct:identifier "obj000013_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/lowerbody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "6" ;
+    skos:prefLabel "pants"@en,
+        "Брюки"@ru ;
+    wg:mayFillRole wg:BaseLower .
+
+fp:9 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Пальто"@ru ;
+    dct:identifier "obj000017_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/wholebody> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "9" ;
+    skos:prefLabel "coat"@en,
+        "Пальто"@ru ;
+    wg:mayFillRole wg:OuterLayer .
+
+wg:CandidateOutfit a owl:Class ;
+    rdfs:label "Предложенный комплект"@ru ;
+    rdfs:subClassOf wg:Outfit .
+
+wg:hasCategory a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "имеет категорию"@ru ;
+    rdfs:domain wg:ItemDescription ;
+    rdfs:range wg:CategoryConcept .
+
+<https://example.org/wardrobe/vocab/fashionpedia/category-group/upperbody> a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Для верхней части тела"@ru ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:prefLabel "upperbody"@en .
+
+fp:23 a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Категория обуви"@ru ;
+    dct:identifier "obj000041_00" ;
+    dct:source <https://raw.githubusercontent.com/KMnP/fashionpedia-api/1ef732050e15d446c38d58ef945ccadc28c59328/data/demo/category_attributes_descriptions.json> ;
+    skos:broader <https://example.org/wardrobe/vocab/fashionpedia/category-group/legs%20and%20feet> ;
+    skos:inScheme wg:CategoryScheme ;
+    skos:notation "23" ;
+    skos:prefLabel "shoe"@en,
+        "Обувь"@ru ;
+    wg:mayFillRole wg:Footwear .
+
+local:black a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Чёрный"@ru ;
+    skos:inScheme wg:AttributeScheme ;
+    skos:note "Локальное понятие проекта; не идентификатор Fashionpedia."@ru ;
+    skos:prefLabel "Чёрный"@ru .
+
+wg:AttributeScheme a owl:NamedIndividual,
+        skos:ConceptScheme ;
+    rdfs:label "Признаки"@ru ;
+    skos:prefLabel "Значения признаков"@ru .
+
+wg:MidLayer a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Средний слой"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Средний слой"@ru .
+
+wg:OuterLayer a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Внешний слой"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Внешний слой"@ru .
+
+wg:ReferenceItem a owl:Class ;
+    rdfs:label "Вещь из примера"@ru ;
+    rdfs:comment "Вещь из комплекта, взятого из источника."@ru ;
+    rdfs:subClassOf wg:ItemDescription .
+
+wg:RoleScheme a owl:NamedIndividual,
+        skos:ConceptScheme ;
+    rdfs:label "Роли в комплекте"@ru ;
+    skos:prefLabel "Роли в комплекте"@ru .
+
+wg:SelectionRequest a owl:Class ;
+    rdfs:label "Запрос пользователя"@ru ;
+    rdfs:comment "Пользователь выбирает одну или несколько вещей. В ответе должны быть все выбранные вещи."@ru .
+
+wg:fillsRole a owl:ObjectProperty ;
+    rdfs:label "выполняет роль"@ru ;
+    rdfs:domain wg:OutfitEntry ;
+    rdfs:range wg:OutfitRole .
+
+<https://example.org/wardrobe/data/dataset/demo> a owl:NamedIndividual,
+        schema:Dataset ;
+    rdfs:label "Пример гардероба"@ru ;
+    rdfs:comment "Десять вещей для примеров комплектов."@ru .
+
+wg:Footwear a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Роль обуви"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Обувь"@ru .
+
+wg:PersonalItem a owl:Class ;
+    rdfs:label "Личная вещь"@ru ;
+    rdfs:comment "Вещь из личного гардероба."@ru ;
+    rdfs:subClassOf wg:ItemDescription .
+
+wg:Accessory a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Роль аксессуара"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Аксессуар"@ru .
+
+wg:BaseLower a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Базовый низ"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Базовый низ"@ru .
+
+wg:BaseUpper a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Базовый верх"@ru ;
+    skos:inScheme wg:RoleScheme ;
+    skos:prefLabel "Базовый верх"@ru .
+
+wg:Outfit a owl:Class ;
+    rdfs:label "Комплект"@ru .
+
+wg:ItemDescription a owl:Class ;
+    rdfs:label "Вещь"@ru ;
+    rdfs:comment "Одежда, обувь или аксессуар. Каждый отдельный экземпляр представлен своей записью."@ru .
+
+wg:CategoryScheme a owl:NamedIndividual,
+        skos:ConceptScheme ;
+    rdfs:label "Категории самостоятельных вещей"@ru ;
+    skos:prefLabel "Категории предметов"@ru .
+
+wg:OutfitEntry a owl:Class ;
+    rdfs:label "Вещь в комплекте"@ru ;
+    rdfs:comment "Связывает одну вещь с одним комплектом и ее ролью. В другом комплекте у той же вещи может быть другая роль."@ru .
+
+skos:Concept a owl:Class ;
+    rdfs:label "Понятие словаря"@ru .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( fp:0 fp:1 fp:2 fp:3 fp:4 fp:5 fp:6 fp:7 fp:8 fp:9 fp:10 fp:11 fp:12 fp:13 fp:14 fp:15 fp:16 fp:17 fp:18 fp:19 fp:20 fp:21 fp:22 fp:23 fp:24 fp:25 fp:26 ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wg:GarmentDescription wg:FootwearDescription wg:AccessoryDescription ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wg:UpperBodyGarmentDescription wg:LowerBodyGarmentDescription wg:WholeBodyGarmentDescription ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wg:CategoryConcept wg:AttributeConcept wg:OutfitRole ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wg:ItemDescription wg:Wardrobe wg:Outfit wg:OutfitEntry wg:SelectionRequest wg:CompletenessProfile skos:Concept skos:ConceptScheme ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wg:SeparateUpperEntry wg:SeparateLowerEntry wg:CombinedBaseEntry ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( wg:BaseUpper wg:BaseLower wg:MidLayer wg:OuterLayer wg:Footwear wg:Accessory wg:Carried ) .
+
