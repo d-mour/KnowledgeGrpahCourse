@@ -1,0 +1,8 @@
+# Сканер выдал P0301 и P0201. Они про один и тот же цилиндр?
+# Граф: ontology/obd-vehicle-codes.owl
+PREFIX obd: <https://example.org/obd-vehicle-codes#>
+
+SELECT ?cylinder WHERE {
+  obd:P0301 obd:codeCylinderNumber ?cylinder .
+  obd:P0201 obd:codeCylinderNumber ?cylinder .
+}

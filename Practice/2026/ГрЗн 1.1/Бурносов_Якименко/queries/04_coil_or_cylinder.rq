@@ -1,0 +1,11 @@
+# P0351 — это катушка A или пропуски в первом цилиндре?
+# Граф: ontology/obd-vehicle-codes.owl
+PREFIX obd: <https://example.org/obd-vehicle-codes#>
+
+SELECT ?code ?coil ?cylinder WHERE {
+  VALUES ?entry { obd:P0351 obd:P0301 }
+  ?entry obd:codeValue ?code .
+  OPTIONAL { ?entry obd:coilLetter ?coil }
+  OPTIONAL { ?entry obd:codeCylinderNumber ?cylinder }
+}
+ORDER BY ?code

@@ -1,0 +1,9 @@
+# Сканер показал сразу P0301 и P0171. Может, это из-за одной проблемы?
+# Граф: ontology/obd-vehicle-codes.owl
+PREFIX obd: <https://example.org/obd-vehicle-codes#>
+
+SELECT DISTINCT ?cause WHERE {
+  obd:P0301 obd:possibleCauseText ?cause .
+  obd:P0171 obd:possibleCauseText ?cause .
+}
+ORDER BY ?cause
