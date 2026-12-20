@@ -1,0 +1,42 @@
+PREFIX cs2:  <http://example.org/cs2#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?wear ?wearName ?statTrakSkinCount ?normalSkinCount
+WHERE {
+  ?wear a cs2:Wear ;
+        rdfs:label ?wearName .
+
+  OPTIONAL {
+    {
+      SELECT ?wear (COUNT(DISTINCT ?skin) AS ?stCount)
+      WHERE {
+        ?item a cs2:Item ;
+              cs2:ofSkin ?skin ;
+              cs2:hasWear ?wear ;
+              cs2:hasQuality cs2:StatTrak ;
+              cs2:price ?price .
+        FILTER (?price > 100)
+      }
+      GROUP BY ?wear
+    }
+  }
+  OPTIONAL {
+    {
+      SELECT ?wear (COUNT(DISTINCT ?skin) AS ?normalCount)
+      WHERE {
+        ?item a cs2:Item ;
+              cs2:ofSkin ?skin ;
+              cs2:hasWear ?wear ;
+              cs2:hasQuality cs2:Normal ;
+              cs2:price ?price .
+        FILTER (?price > 100)
+      }
+      GROUP BY ?wear
+    }
+  }
+
+  BIND (COALESCE(?stCount, 0) AS ?statTrakSkinCount)
+  BIND (COALESCE(?normalCount, 0) AS ?normalSkinCount)
+  FILTER (?statTrakSkinCount > ?normalSkinCount)
+}
+ORDER BY DESC(?statTrakSkinCount) ?wearName

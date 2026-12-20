@@ -1,0 +1,395 @@
+@prefix cs2: <http://example.org/cs2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/cs2> a owl:Ontology ;
+    rdfs:label "CS2 skins ontology"@en,
+        "Онтология скинов CS2"@ru ;
+    rdfs:comment "Предметы рынка CS2: скин, оружие, редкость, износ, качество, фаза, коллекция, кейс, цена."@ru .
+
+cs2:BlackPearl a cs2:Phase,
+        owl:NamedIndividual ;
+    rdfs:label "Black Pearl" .
+
+cs2:Emerald a cs2:Phase,
+        owl:NamedIndividual ;
+    rdfs:label "Emerald" .
+
+cs2:Phase1 a cs2:Phase,
+        owl:NamedIndividual ;
+    rdfs:label "Phase 1" .
+
+cs2:Phase2 a cs2:Phase,
+        owl:NamedIndividual ;
+    rdfs:label "Phase 2" .
+
+cs2:Phase3 a cs2:Phase,
+        owl:NamedIndividual ;
+    rdfs:label "Phase 3" .
+
+cs2:Phase4 a cs2:Phase,
+        owl:NamedIndividual ;
+    rdfs:label "Phase 4" .
+
+cs2:Ruby a cs2:Phase,
+        owl:NamedIndividual ;
+    rdfs:label "Ruby" .
+
+cs2:Sapphire a cs2:Phase,
+        owl:NamedIndividual ;
+    rdfs:label "Sapphire" .
+
+cs2:droppedFrom a owl:ObjectProperty ;
+    rdfs:label "выпадает из"@ru ;
+    rdfs:domain cs2:Skin ;
+    rdfs:range cs2:Container ;
+    owl:inverseOf cs2:dropsSkin .
+
+cs2:finishName a owl:DatatypeProperty ;
+    rdfs:label "название раскраски"@ru ;
+    rdfs:domain cs2:Skin ;
+    rdfs:range xsd:string .
+
+cs2:hasPhase a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "фаза"@ru ;
+    rdfs:domain cs2:Item ;
+    rdfs:range cs2:Phase .
+
+cs2:hasQuality a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "качество"@ru ;
+    rdfs:domain cs2:Item ;
+    rdfs:range cs2:Quality .
+
+cs2:hasRarity a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "редкость"@ru ;
+    rdfs:domain cs2:Skin ;
+    rdfs:range cs2:Rarity .
+
+cs2:hasWear a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "износ"@ru ;
+    rdfs:domain cs2:Item ;
+    rdfs:range cs2:Wear .
+
+cs2:isSouvenir a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "сувенир"@ru ;
+    rdfs:domain cs2:Item ;
+    rdfs:range xsd:boolean .
+
+cs2:isStatTrak a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "StatTrak"@ru ;
+    rdfs:domain cs2:Item ;
+    rdfs:range xsd:boolean .
+
+cs2:itemInCollection a owl:ObjectProperty ;
+    rdfs:label "предмет из коллекции"@ru ;
+    rdfs:comment "Выводится ризонером: предмет → его скин → коллекция скина."@ru ;
+    rdfs:domain cs2:Item ;
+    rdfs:range cs2:Collection ;
+    owl:propertyChainAxiom ( cs2:ofSkin cs2:inCollection ) .
+
+cs2:marketHashName a owl:DatatypeProperty ;
+    rdfs:label "рыночное название"@ru ;
+    rdfs:domain cs2:Item ;
+    rdfs:range xsd:string .
+
+cs2:maxFloat a owl:DatatypeProperty ;
+    rdfs:label "макс. флоат"@ru ;
+    rdfs:range xsd:decimal .
+
+cs2:minFloat a owl:DatatypeProperty ;
+    rdfs:label "мин. флоат"@ru ;
+    rdfs:comment "У скина — нижняя граница флоата раскраски, у износа — нижняя граница диапазона."@ru ;
+    rdfs:range xsd:decimal .
+
+cs2:moreRareThan a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "реже, чем"@ru ;
+    rdfs:comment "Транзитивное: заданы только соседние ступени, остальные пары выводит ризонер."@ru ;
+    rdfs:domain cs2:Rarity ;
+    rdfs:range cs2:Rarity .
+
+cs2:ofWeapon a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "оружие"@ru ;
+    rdfs:domain cs2:Skin ;
+    rdfs:range cs2:Weapon ;
+    owl:inverseOf cs2:hasSkin .
+
+cs2:price a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "цена, USD"@ru ;
+    rdfs:comment "Минимальная цена среди лотов на момент выгрузки."@ru ;
+    rdfs:domain cs2:Item ;
+    rdfs:range xsd:decimal .
+
+cs2:priceSource a owl:DatatypeProperty ;
+    rdfs:label "источник цены"@ru ;
+    rdfs:domain cs2:Item ;
+    rdfs:range xsd:string .
+
+cs2:rarityColor a owl:DatatypeProperty ;
+    rdfs:label "цвет редкости"@ru ;
+    rdfs:domain cs2:Rarity ;
+    rdfs:range xsd:string .
+
+cs2:rarityRank a owl:DatatypeProperty ;
+    rdfs:label "ранг редкости"@ru ;
+    rdfs:comment "1 — самая частая, 8 — самая редкая."@ru ;
+    rdfs:domain cs2:Rarity ;
+    rdfs:range xsd:integer .
+
+cs2:wearCode a owl:DatatypeProperty ;
+    rdfs:label "код износа"@ru ;
+    rdfs:domain cs2:Wear ;
+    rdfs:range xsd:string .
+
+cs2:Case a owl:Class ;
+    rdfs:label "Case"@en,
+        "Кейс"@ru ;
+    rdfs:subClassOf cs2:Container .
+
+cs2:Equipment a owl:Class ;
+    rdfs:label "Equipment"@en,
+        "Снаряжение"@ru ;
+    rdfs:subClassOf cs2:Weapon .
+
+cs2:Gloves a owl:Class ;
+    rdfs:label "Gloves"@en,
+        "Перчатки"@ru ;
+    rdfs:subClassOf cs2:Weapon .
+
+cs2:Heavy a owl:Class ;
+    rdfs:label "Heavy"@en,
+        "Тяжёлое оружие"@ru ;
+    rdfs:subClassOf cs2:Weapon .
+
+cs2:Knife a owl:Class ;
+    rdfs:label "Knife"@en,
+        "Нож"@ru ;
+    rdfs:subClassOf cs2:Weapon .
+
+cs2:Pistol a owl:Class ;
+    rdfs:label "Pistol"@en,
+        "Пистолет"@ru ;
+    rdfs:subClassOf cs2:Weapon .
+
+cs2:Rifle a owl:Class ;
+    rdfs:label "Rifle"@en,
+        "Винтовка"@ru ;
+    rdfs:subClassOf cs2:Weapon .
+
+cs2:SMG a owl:Class ;
+    rdfs:label "SMG"@en,
+        "Пистолет-пулемёт"@ru ;
+    rdfs:subClassOf cs2:Weapon .
+
+cs2:SouvenirPackage a owl:Class ;
+    rdfs:label "Souvenir package"@en,
+        "Сувенирный набор"@ru ;
+    rdfs:subClassOf cs2:Container .
+
+cs2:Terminal a owl:Class ;
+    rdfs:label "Terminal"@en,
+        "Терминал"@ru ;
+    rdfs:subClassOf cs2:Container .
+
+cs2:containsSkin a owl:ObjectProperty ;
+    rdfs:label "содержит скин"@ru .
+
+cs2:dropsSkin a owl:ObjectProperty ;
+    rdfs:label "даёт скин"@ru .
+
+cs2:hasItem a owl:ObjectProperty ;
+    rdfs:label "предмет на рынке"@ru .
+
+cs2:hasSkin a owl:ObjectProperty ;
+    rdfs:label "скин"@ru .
+
+cs2:inCollection a owl:ObjectProperty ;
+    rdfs:label "входит в коллекцию"@ru ;
+    rdfs:domain cs2:Skin ;
+    rdfs:range cs2:Collection ;
+    owl:inverseOf cs2:containsSkin .
+
+cs2:ofSkin a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "скин"@ru ;
+    rdfs:domain cs2:Item ;
+    rdfs:range cs2:Skin ;
+    owl:inverseOf cs2:hasItem .
+
+cs2:BattleScarred a cs2:Wear,
+        owl:NamedIndividual ;
+    rdfs:label "Battle-Scarred" ;
+    cs2:maxFloat 1.00 ;
+    cs2:minFloat 0.45 ;
+    cs2:wearCode "BS" .
+
+cs2:Contraband a cs2:Rarity,
+        owl:NamedIndividual ;
+    rdfs:label "Contraband" ;
+    cs2:moreRareThan cs2:Extraordinary ;
+    cs2:rarityColor "#e4ae39" ;
+    cs2:rarityRank 8 .
+
+cs2:FactoryNew a cs2:Wear,
+        owl:NamedIndividual ;
+    rdfs:label "Factory New" ;
+    cs2:maxFloat 0.07 ;
+    cs2:minFloat 0.00 ;
+    cs2:wearCode "FN" .
+
+cs2:FieldTested a cs2:Wear,
+        owl:NamedIndividual ;
+    rdfs:label "Field-Tested" ;
+    cs2:maxFloat 0.38 ;
+    cs2:minFloat 0.15 ;
+    cs2:wearCode "FT" .
+
+cs2:MinimalWear a cs2:Wear,
+        owl:NamedIndividual ;
+    rdfs:label "Minimal Wear" ;
+    cs2:maxFloat 0.15 ;
+    cs2:minFloat 0.07 ;
+    cs2:wearCode "MW" .
+
+cs2:Normal a cs2:Quality,
+        owl:NamedIndividual ;
+    rdfs:label "Normal"@en,
+        "Обычный"@ru .
+
+cs2:Souvenir a cs2:Quality,
+        owl:NamedIndividual ;
+    rdfs:label "Souvenir" .
+
+cs2:StatTrak a cs2:Quality,
+        owl:NamedIndividual ;
+    rdfs:label "StatTrak™" .
+
+cs2:WellWorn a cs2:Wear,
+        owl:NamedIndividual ;
+    rdfs:label "Well-Worn" ;
+    cs2:maxFloat 0.45 ;
+    cs2:minFloat 0.38 ;
+    cs2:wearCode "WW" .
+
+cs2:Classified a cs2:Rarity,
+        owl:NamedIndividual ;
+    rdfs:label "Classified" ;
+    cs2:moreRareThan cs2:Restricted ;
+    cs2:rarityColor "#d32ce6" ;
+    cs2:rarityRank 5 .
+
+cs2:Collection a owl:Class ;
+    rdfs:label "Collection"@en,
+        "Коллекция"@ru .
+
+cs2:ConsumerGrade a cs2:Rarity,
+        owl:NamedIndividual ;
+    rdfs:label "Consumer Grade" ;
+    cs2:rarityColor "#b0c3d9" ;
+    cs2:rarityRank 1 .
+
+cs2:Covert a cs2:Rarity,
+        owl:NamedIndividual ;
+    rdfs:label "Covert" ;
+    cs2:moreRareThan cs2:Classified ;
+    cs2:rarityColor "#eb4b4b" ;
+    cs2:rarityRank 6 .
+
+cs2:Extraordinary a cs2:Rarity,
+        owl:NamedIndividual ;
+    rdfs:label "Extraordinary" ;
+    cs2:moreRareThan cs2:Covert ;
+    cs2:rarityColor "#eb4b4b" ;
+    cs2:rarityRank 7 .
+
+cs2:IndustrialGrade a cs2:Rarity,
+        owl:NamedIndividual ;
+    rdfs:label "Industrial Grade" ;
+    cs2:moreRareThan cs2:ConsumerGrade ;
+    cs2:rarityColor "#5e98d9" ;
+    cs2:rarityRank 2 .
+
+cs2:MilSpecGrade a cs2:Rarity,
+        owl:NamedIndividual ;
+    rdfs:label "Mil-Spec Grade" ;
+    cs2:moreRareThan cs2:IndustrialGrade ;
+    cs2:rarityColor "#4b69ff" ;
+    cs2:rarityRank 3 .
+
+cs2:Restricted a cs2:Rarity,
+        owl:NamedIndividual ;
+    rdfs:label "Restricted" ;
+    cs2:moreRareThan cs2:MilSpecGrade ;
+    cs2:rarityColor "#8847ff" ;
+    cs2:rarityRank 4 .
+
+cs2:Container a owl:Class ;
+    rdfs:label "Container"@en,
+        "Контейнер"@ru ;
+    rdfs:comment "То, из чего выпадает скин: кейс, сувенирный набор, терминал."@ru .
+
+cs2:Quality a owl:Class ;
+    rdfs:label "Quality"@en,
+        "Качество"@ru ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( cs2:Normal cs2:StatTrak cs2:Souvenir ) ] .
+
+cs2:Skin a owl:Class ;
+    rdfs:label "Skin"@en,
+        "Скин"@ru ;
+    rdfs:comment "Раскраска на конкретном оружии, например AK-47 | Redline."@ru .
+
+cs2:Wear a owl:Class ;
+    rdfs:label "Wear"@en,
+        "Износ"@ru ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( cs2:FactoryNew cs2:MinimalWear cs2:FieldTested cs2:WellWorn cs2:BattleScarred ) ] .
+
+cs2:Weapon a owl:Class ;
+    rdfs:label "Weapon"@en,
+        "Оружие / снаряжение"@ru .
+
+cs2:Phase a owl:Class ;
+    rdfs:label "Phase"@en,
+        "Фаза"@ru ;
+    rdfs:comment "Фаза Doppler / Gamma Doppler."@ru .
+
+cs2:Item a owl:Class ;
+    rdfs:label "Market item"@en,
+        "Предмет на рынке"@ru ;
+    rdfs:comment "Конкретный продаваемый предмет: скин + износ + качество (+ фаза). Соответствует market_hash_name."@ru .
+
+cs2:Rarity a owl:Class ;
+    rdfs:label "Rarity"@en,
+        "Редкость"@ru ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( cs2:ConsumerGrade cs2:IndustrialGrade cs2:MilSpecGrade cs2:Restricted cs2:Classified cs2:Covert cs2:Extraordinary cs2:Contraband ) ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( cs2:Rifle cs2:Pistol cs2:SMG cs2:Heavy cs2:Knife cs2:Gloves cs2:Equipment ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( cs2:Item cs2:Skin cs2:Weapon cs2:Collection cs2:Container cs2:Rarity cs2:Wear cs2:Quality cs2:Phase ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( cs2:ConsumerGrade cs2:IndustrialGrade cs2:MilSpecGrade cs2:Restricted cs2:Classified cs2:Covert cs2:Extraordinary cs2:Contraband ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( cs2:FactoryNew cs2:MinimalWear cs2:FieldTested cs2:WellWorn cs2:BattleScarred ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( cs2:Normal cs2:StatTrak cs2:Souvenir ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( cs2:Case cs2:SouvenirPackage cs2:Terminal ) .
+

@@ -1,0 +1,15 @@
+PREFIX cs2:  <http://example.org/cs2#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Требуется включённый OWL reasoner.
+# В исходном графе есть Skin cs2:inCollection Collection;
+# Collection cs2:containsSkin Skin выводится из owl:inverseOf.
+SELECT ?collectionName (COUNT(DISTINCT ?skin) AS ?inferredSkinCount)
+WHERE {
+  ?collection a cs2:Collection ;
+              rdfs:label ?collectionName ;
+              cs2:containsSkin ?skin .
+  ?skin a cs2:Skin .
+}
+GROUP BY ?collectionName
+ORDER BY ?collectionName

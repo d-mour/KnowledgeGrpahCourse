@@ -1,0 +1,43 @@
+PREFIX cs2: <http://example.org/cs2#>
+
+# Пары перечислены по cs2:rarityRank; cs2:moreRareThan проверяет порядок в онтологии.
+ASK
+WHERE {
+  VALUES (?rarerRarity ?lessRareRarity) {
+    (cs2:Covert cs2:IndustrialGrade)
+    (cs2:Covert cs2:Restricted)
+    (cs2:Contraband cs2:Extraordinary) (cs2:Contraband cs2:Covert)
+    (cs2:Contraband cs2:Classified) (cs2:Contraband cs2:Restricted)
+    (cs2:Contraband cs2:MilSpecGrade) (cs2:Contraband cs2:IndustrialGrade)
+    (cs2:Contraband cs2:ConsumerGrade)
+    (cs2:Extraordinary cs2:Covert) (cs2:Extraordinary cs2:Classified)
+    (cs2:Extraordinary cs2:Restricted) (cs2:Extraordinary cs2:MilSpecGrade)
+    (cs2:Extraordinary cs2:IndustrialGrade) (cs2:Extraordinary cs2:ConsumerGrade)
+    (cs2:Covert cs2:Classified) (cs2:Covert cs2:MilSpecGrade)
+    (cs2:Covert cs2:ConsumerGrade)
+    (cs2:Classified cs2:Restricted) (cs2:Classified cs2:MilSpecGrade)
+    (cs2:Classified cs2:IndustrialGrade) (cs2:Classified cs2:ConsumerGrade)
+    (cs2:Restricted cs2:MilSpecGrade) (cs2:Restricted cs2:IndustrialGrade)
+    (cs2:Restricted cs2:ConsumerGrade)
+    (cs2:MilSpecGrade cs2:IndustrialGrade) (cs2:MilSpecGrade cs2:ConsumerGrade)
+    (cs2:IndustrialGrade cs2:ConsumerGrade)
+  }
+
+  ?rarerRarity cs2:moreRareThan+ ?lessRareRarity .
+
+  ?rarerSkin cs2:ofWeapon ?weapon ;
+             cs2:hasRarity ?rarerRarity .
+  ?lessRareSkin cs2:ofWeapon ?weapon ;
+                cs2:hasRarity ?lessRareRarity .
+
+  ?rarerItem cs2:ofSkin ?rarerSkin ;
+             cs2:hasWear ?wear ;
+             cs2:hasQuality ?quality ;
+             cs2:price ?rarerPrice .
+  ?lessRareItem cs2:ofSkin ?lessRareSkin ;
+                cs2:hasWear ?wear ;
+                cs2:hasQuality ?quality ;
+                cs2:price ?lessRarePrice .
+
+  FILTER (?rarerPrice < ?lessRarePrice)
+}

@@ -1,0 +1,14 @@
+PREFIX cs2:  <http://example.org/cs2#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?skinName
+WHERE {
+  ?skin rdfs:label ?skinName ;
+        cs2:droppedFrom ?case .
+  ?case a cs2:Case .
+
+  FILTER NOT EXISTS {
+    ?skin cs2:inCollection ?collection .
+  }
+}
+ORDER BY ?skinName
