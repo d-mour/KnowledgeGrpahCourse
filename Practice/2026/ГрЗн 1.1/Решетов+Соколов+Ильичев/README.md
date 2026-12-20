@@ -4,7 +4,7 @@
 
 | Номер | Раздел | Материалы |
 | --- | --- | --- |
-| 01 | Тема | Граф крафтов и ограничений контрактов обмена скинов CS2. Презентация пока не приложена. |
+| 01 | Тема | Граф крафтов и ограничений контрактов обмена скинов CS2. |
 | 02 | Источники данных и правил | [LIS-SKINS](https://lis-skins.com/), [ByMykel/CSGO-API](https://github.com/ByMykel/CSGO-API), [Steam Support](https://help.steampowered.com/en/faqs/view/0151-608B-BCAA-D7D5), [Valve — контракты на пять Covert](https://www.counter-strike.net/newsentry/516350567072662004?l=english), [Valve — Souvenir](https://www.counter-strike.net/newsentry/685254577766793646?l=english) |
 | 03 | Онтология | [Схема OWL в Turtle](cs2_ontology.ttl), [построение графа](cs2_build_graph.py) |
 | 04 | Компетентностные вопросы | [Девять вопросов к графу](sparql/README.md) |
