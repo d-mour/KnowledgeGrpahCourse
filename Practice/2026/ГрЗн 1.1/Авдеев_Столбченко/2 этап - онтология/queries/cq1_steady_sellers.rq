@@ -1,0 +1,28 @@
+# CQ1. Какие клубы устойчиво продают игроков конкретной команде?
+# «Устойчиво»: не меньше 3 переходов в эту команду минимум в 2 разных сезонах.
+# Возвраты из аренды не считаются, аренды показаны отдельной колонкой. Пример: Chelsea.
+PREFIX tkg:  <http://example.org/transfer-kg/ontology#>
+PREFIX data: <http://example.org/transfer-kg/data#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?seller (SAMPLE(?sellerName) AS ?club)
+       (COUNT(DISTINCT ?move) AS ?transfers)
+       (COUNT(DISTINCT ?season) AS ?seasons)
+       (COUNT(DISTINCT ?loan) AS ?loans)
+       (SUM(?fee) AS ?totalFeeEur)
+WHERE {
+  VALUES ?buyer { data:Chelsea_FC_631 }
+  VALUES ?type  { tkg:ПлатныйПереход tkg:БесплатныйПереход tkg:ПереходБезСуммы tkg:Аренда }
+  ?move a ?type ;
+        tkg:вКлуб   ?buyer ;
+        tkg:изКлуба ?seller ;
+        tkg:вСезоне ?season .
+  ?seller rdfs:label ?sellerName .
+  FILTER NOT EXISTS { ?seller a tkg:РезервнаяКоманда }
+  OPTIONAL { ?move tkg:суммаЕвро ?f }
+  BIND (COALESCE(?f, 0) AS ?fee)
+  BIND (IF(?type = tkg:Аренда, ?move, ?unbound) AS ?loan)
+}
+GROUP BY ?seller
+HAVING (COUNT(DISTINCT ?move) >= 3 && COUNT(DISTINCT ?season) >= 2)
+ORDER BY DESC(?transfers) DESC(?totalFeeEur)

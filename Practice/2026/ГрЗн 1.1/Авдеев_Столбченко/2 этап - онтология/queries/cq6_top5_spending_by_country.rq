@@ -1,0 +1,30 @@
+# CQ6. Из каких стран клубы топ-5 покупают больше всего игроков и сколько на это тратят?
+# Учитываются постоянные переходы (без аренд и возвратов) в клуб, игравший в сезоне перехода
+# в лиге топ-5, из клуба, который в этом сезоне в топ-5 не играл. Страна — страна лиги продавца.
+PREFIX tkg:  <http://example.org/transfer-kg/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?country (SAMPLE(?countryName) AS ?name)
+       (COUNT(DISTINCT ?player) AS ?players)
+       (SUM(?fee) AS ?spentEur)
+       (MAX(?fee) AS ?maxFeeEur)
+WHERE {
+  {
+    # у клуба может быть несколько турниров в сезоне — берём каждую пару «переход — страна» один раз
+    SELECT DISTINCT ?move ?country WHERE {
+      VALUES ?type { tkg:ПлатныйПереход tkg:БесплатныйПереход tkg:ПереходБезСуммы }
+      ?move a ?type ;
+            tkg:лигаПолучателя/a tkg:ЛигаТоп5 ;
+            tkg:лигаИсточника/tkg:вСтране ?country .
+      FILTER NOT EXISTS { ?move tkg:лигаИсточника/a tkg:ЛигаТоп5 }
+      FILTER NOT EXISTS { ?move tkg:изКлуба/a tkg:РезервнаяКоманда }
+    }
+  }
+  ?move tkg:игрокПерехода ?player .
+  ?country rdfs:label ?countryName .
+  OPTIONAL { ?move tkg:суммаЕвро ?f }
+  BIND (COALESCE(?f, 0) AS ?fee)
+}
+GROUP BY ?country
+ORDER BY DESC(?spentEur)
+LIMIT 20

@@ -1,0 +1,26 @@
+# CQ7. Какие клубы топ-5 активнее всего отдают игроков в аренду и куда — в топ-5 или ниже?
+# Аренда — не продажа: игрок потом возвращается. Считаются аренды из клуба, который в сезоне
+# аренды играл в лиге топ-5; «внутри топ-5» — если клуб-получатель в этом сезоне тоже в топ-5.
+PREFIX tkg:  <http://example.org/transfer-kg/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?club (SAMPLE(?clubName) AS ?name)
+       (COUNT(DISTINCT ?loan) AS ?loans)
+       (COUNT(DISTINCT ?player) AS ?players)
+       (COUNT(DISTINCT ?insideTop5) AS ?loansInsideTop5)
+       (COUNT(DISTINCT ?loan) - COUNT(DISTINCT ?insideTop5) AS ?loansOutsideTop5)
+       (COUNT(DISTINCT ?returned) AS ?returnedBack)
+WHERE {
+  ?loan a tkg:Аренда ;
+        tkg:изКлуба ?club ;
+        tkg:игрокПерехода ?player ;
+        tkg:лигаИсточника/a tkg:ЛигаТоп5 .
+  OPTIONAL { ?loan tkg:лигаПолучателя/a tkg:ЛигаТоп5 . BIND (?loan AS ?insideTop5) }
+  # следующий переход игрока — возврат в этот же клуб
+  OPTIONAL { ?loan tkg:следующийПереход ?next . ?next a tkg:ВозвратИзАренды ; tkg:вКлуб ?club .
+             BIND (?loan AS ?returned) }
+  ?club rdfs:label ?clubName .
+}
+GROUP BY ?club
+ORDER BY DESC(?loans)
+LIMIT 20
