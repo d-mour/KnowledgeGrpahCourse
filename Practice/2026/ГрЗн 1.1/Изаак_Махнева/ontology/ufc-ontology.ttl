@@ -1,0 +1,405 @@
+@prefix ufc:  <http://ufc-kg.org/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+#################################################################
+#  Онтология «UFC: граф побед бойцов» (схема, TBox)
+#################################################################
+
+<http://ufc-kg.org/ontology> a owl:Ontology ;
+    rdfs:label "UFC: граф побед бойцов"@ru ;
+    rdfs:comment """Онтология для сравнения бойцов UFC, которые никогда не встречались.
+Центральное отношение — ufc:победил (боец → боец). Оно не задаётся вручную, а выводится резонером
+из боёв: если у боя победитель A и проигравший B, то A победил B. Транзитивное надсвойство
+ufc:цепочкаПобедДо описывает цепочку
+A → B → … → C. По условию задачи цепочка не доказывает, что A сильнее C, поэтому само
+отношение «победил» не транзитивно."""@ru ;
+    dct:creator "Изаак Герман" , "Махнева Ирина" ;
+    dct:source <http://ufcstats.com> , <https://en.wikipedia.org> , <https://www.ufc.com/rankings> ;
+    owl:versionInfo "2.0" .
+
+dct:creator a owl:AnnotationProperty .
+dct:source a owl:AnnotationProperty .
+
+#################################################################
+#  Классы
+#################################################################
+
+### Бойцы
+
+ufc:Боец a owl:Class ;
+    rdfs:label "Боец"@ru ;
+    rdfs:comment "Спортсмен, проведший хотя бы один бой в UFC."@ru .
+
+ufc:Чемпион a owl:Class ;
+    rdfs:label "Чемпион"@ru ;
+    rdfs:comment "Определяемый класс: боец, выигравший хотя бы один бой за титул чемпиона UFC. Резонер относит бойца к классу сам."@ru ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( ufc:Боец
+            [ a owl:Restriction ; owl:onProperty [ owl:inverseOf ufc:победитель ] ; owl:someValuesFrom ufc:БойЗаТитул ] ) ] .
+
+ufc:ВременныйЧемпион a owl:Class ;
+    rdfs:label "Временный чемпион"@ru ;
+    rdfs:comment "Определяемый класс: боец, выигравший бой за временный (interim) титул."@ru ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( ufc:Боец
+            [ a owl:Restriction ; owl:onProperty [ owl:inverseOf ufc:победитель ] ; owl:someValuesFrom ufc:БойЗаВременныйТитул ] ) ] .
+
+ufc:ПобедительЧемпиона a owl:Class ;
+    rdfs:label "Победитель чемпиона"@ru ;
+    rdfs:comment "Определяемый класс: боец, который победил чемпиона. Нужен для вопроса «кого победили те, кто победил чемпиона?» (DL-запрос: inverse (победил) some ПобедительЧемпиона)."@ru ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( ufc:Боец
+            [ a owl:Restriction ; owl:onProperty ufc:победил ; owl:someValuesFrom ufc:Чемпион ] ) ] .
+
+### Турниры и бои
+
+ufc:Турнир a owl:Class ;
+    rdfs:label "Турнир"@ru ;
+    rdfs:comment "Турнир (вечер боёв) UFC, например UFC 229."@ru .
+
+ufc:Бой a owl:Class ;
+    rdfs:label "Бой"@ru ;
+    rdfs:comment "Бой двух бойцов на турнире UFC."@ru ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty ufc:участник ;
+          owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ; owl:onClass ufc:Боец ] ,
+        [ a owl:Restriction ; owl:onProperty ufc:частьТурнира ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ufc:Турнир ] ,
+        [ a owl:Restriction ; owl:onProperty ufc:исход ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ufc:ИсходБоя ] .
+
+ufc:БойСПобедителем a owl:Class ;
+    rdfs:label "Бой с победителем"@ru ;
+    rdfs:comment "Определяемый класс: бой с исходом «Победа». У него ровно один победитель и один проигравший."@ru ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( ufc:Бой [ a owl:Restriction ; owl:onProperty ufc:исход ; owl:hasValue ufc:Победа ] ) ] ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty ufc:победитель ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ufc:Боец ] ,
+        [ a owl:Restriction ; owl:onProperty ufc:проигравший ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ufc:Боец ] .
+
+ufc:ТитульныйБой a owl:Class ;
+    rdfs:subClassOf ufc:Бой ;
+    rdfs:label "Титульный бой"@ru .
+
+ufc:БойЗаТитул a owl:Class ;
+    rdfs:subClassOf ufc:ТитульныйБой ;
+    owl:disjointWith ufc:БойЗаВременныйТитул ;
+    rdfs:label "Бой за титул чемпиона"@ru .
+
+ufc:БойЗаВременныйТитул a owl:Class ;
+    rdfs:subClassOf ufc:ТитульныйБой ;
+    rdfs:label "Бой за временный титул"@ru .
+
+ufc:ФиналТурнира a owl:Class ;
+    rdfs:subClassOf ufc:Бой ;
+    owl:disjointWith ufc:ТитульныйБой ;
+    rdfs:label "Финал турнира на выбывание"@ru ;
+    rdfs:comment "Финал турнира на выбывание: ранние UFC (1993–1997), The Ultimate Fighter, Road to UFC."@ru .
+
+### Справочники
+
+ufc:ИсходБоя a owl:Class ;
+    rdfs:label "Исход боя"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( ufc:Победа ufc:Ничья ufc:БойНеСостоялся ) ] .
+
+ufc:СпособЗавершения a owl:Class ;
+    rdfs:label "Способ завершения боя"@ru .
+
+ufc:ДосрочноеЗавершение a owl:Class ;
+    rdfs:subClassOf ufc:СпособЗавершения ;
+    rdfs:label "Досрочное завершение"@ru .
+
+ufc:РешениеСудей a owl:Class ;
+    rdfs:subClassOf ufc:СпособЗавершения ;
+    rdfs:label "Решение судей"@ru .
+
+ufc:ПрочийСпособ a owl:Class ;
+    rdfs:subClassOf ufc:СпособЗавершения ;
+    rdfs:label "Прочий способ"@ru ;
+    rdfs:comment "Дисквалификация, отмена результата, невозможность продолжить бой."@ru .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ufc:ДосрочноеЗавершение ufc:РешениеСудей ufc:ПрочийСпособ ) .
+
+ufc:ВесоваяКатегория a owl:Class ;
+    rdfs:label "Весовая категория"@ru .
+
+ufc:Стойка a owl:Class ;
+    rdfs:label "Стойка"@ru .
+
+ufc:Страна a owl:Class ;
+    rdfs:label "Страна"@ru .
+
+ufc:Город a owl:Class ;
+    rdfs:label "Город"@ru .
+
+### Рейтинги UFC.com
+
+ufc:РейтинговыйДивизион a owl:Class ;
+    rdfs:label "Рейтинговый дивизион"@ru ;
+    rdfs:comment "Рейтинг весовой категории или рейтинг «вне зависимости от веса» (pound-for-pound) на UFC.com."@ru .
+
+ufc:ПозицияВРейтинге a owl:Class ;
+    rdfs:label "Позиция в рейтинге"@ru ;
+    rdfs:comment "N-арное отношение «боец × дивизион × место × дата». Место 0 — действующий чемпион."@ru ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty ufc:занимаетБоец ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ufc:Боец ] ,
+        [ a owl:Restriction ; owl:onProperty ufc:вДивизионе ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ufc:РейтинговыйДивизион ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ufc:Боец ufc:Турнир ufc:Бой ufc:ИсходБоя ufc:СпособЗавершения ufc:ВесоваяКатегория
+                  ufc:Стойка ufc:Страна ufc:Город ufc:РейтинговыйДивизион ufc:ПозицияВРейтинге ) .
+
+#################################################################
+#  Объектные свойства
+#  Обратные свойства («проиграл», «выиграл бой», «участвовал в бою» и т.п.) не вводятся:
+#  при необходимости в запросе пишется inverse (свойство).
+#################################################################
+
+### Бой → боец: кто дрался и кто выиграл
+
+ufc:участник a owl:ObjectProperty ;
+    rdfs:label "участник"@ru ;
+    rdfs:comment "Боец, который дрался в этом бою. В данных задаётся только для ничьих и боёв без результата; для боя с победителем следует из «победитель» и «проигравший»."@ru ;
+    rdfs:domain ufc:Бой ;
+    rdfs:range ufc:Боец .
+
+ufc:победитель a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ufc:участник ;
+    rdfs:label "победитель"@ru ;
+    rdfs:comment "Кто выиграл этот бой. Частный случай участника."@ru ;
+    rdfs:domain ufc:БойСПобедителем ;
+    rdfs:range ufc:Боец ;
+    owl:propertyDisjointWith ufc:проигравший .
+
+ufc:проигравший a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf ufc:участник ;
+    rdfs:label "проигравший"@ru ;
+    rdfs:comment "Кто проиграл этот бой. Частный случай участника."@ru ;
+    rdfs:domain ufc:БойСПобедителем ;
+    rdfs:range ufc:Боец .
+
+### Боец → боец: граф побед (оба свойства выводятся резонером)
+
+ufc:победил a owl:ObjectProperty ;
+    rdfs:label "победил"@ru ;
+    rdfs:comment "Ребро графа побед: A победил B хотя бы в одном бою UFC. Выводится из боя по цепочке inverse(победитель) ∘ проигравший: от бойца к бою, который он выиграл, и от боя к проигравшему. Не транзитивно и не асимметрично (бывают реванши)."@ru ;
+    rdfs:domain ufc:Боец ;
+    rdfs:range ufc:Боец ;
+    rdfs:subPropertyOf ufc:цепочкаПобедДо ;
+    owl:propertyChainAxiom ( [ owl:inverseOf ufc:победитель ] ufc:проигравший ) .
+
+ufc:цепочкаПобедДо a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "цепочка побед до"@ru ;
+    rdfs:comment "Транзитивное замыкание «победил»: A → B → … → C. Отвечает на вопрос, как связаны бойцы, которые не встречались. Если боец достижим сам из себя — он в круге побед."@ru ;
+    rdfs:domain ufc:Боец ;
+    rdfs:range ufc:Боец .
+
+### Бой
+
+ufc:частьТурнира a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "часть турнира"@ru ;
+    rdfs:domain ufc:Бой ;
+    rdfs:range ufc:Турнир .
+
+ufc:исход a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "исход"@ru ;
+    rdfs:domain ufc:Бой ;
+    rdfs:range ufc:ИсходБоя .
+
+ufc:способЗавершения a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "способ завершения"@ru ;
+    rdfs:domain ufc:Бой ;
+    rdfs:range ufc:СпособЗавершения .
+
+ufc:весоваяКатегория a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "весовая категория"@ru ;
+    rdfs:domain ufc:Бой ;
+    rdfs:range ufc:ВесоваяКатегория .
+
+### Боец, турнир, место
+
+ufc:гражданство a owl:ObjectProperty ;
+    rdfs:label "гражданство"@ru ;
+    rdfs:comment "У бойца может быть несколько гражданств."@ru ;
+    rdfs:domain ufc:Боец ;
+    rdfs:range ufc:Страна .
+
+ufc:стойка a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "стойка"@ru ;
+    rdfs:domain ufc:Боец ;
+    rdfs:range ufc:Стойка .
+
+ufc:местоПроведения a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "место проведения"@ru ;
+    rdfs:domain ufc:Турнир ;
+    rdfs:range ufc:Город .
+
+ufc:вСтране a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "в стране"@ru ;
+    rdfs:domain ufc:Город ;
+    rdfs:range ufc:Страна .
+
+ufc:странаПроведения a owl:ObjectProperty ;
+    rdfs:label "страна проведения"@ru ;
+    rdfs:comment "Выводится резонером: местоПроведения ∘ вСтране."@ru ;
+    rdfs:domain ufc:Турнир ;
+    rdfs:range ufc:Страна ;
+    owl:propertyChainAxiom ( ufc:местоПроведения ufc:вСтране ) .
+
+### Рейтинги
+
+ufc:занимаетБоец a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "занимает боец"@ru ;
+    rdfs:domain ufc:ПозицияВРейтинге ;
+    rdfs:range ufc:Боец .
+
+ufc:вДивизионе a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "в дивизионе"@ru ;
+    rdfs:domain ufc:ПозицияВРейтинге ;
+    rdfs:range ufc:РейтинговыйДивизион .
+
+ufc:дляКатегории a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "для весовой категории"@ru ;
+    rdfs:domain ufc:РейтинговыйДивизион ;
+    rdfs:range ufc:ВесоваяКатегория .
+
+#################################################################
+#  Свойства данных
+#################################################################
+
+### Боец
+
+ufc:имя a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "имя"@ru ; rdfs:domain ufc:Боец ; rdfs:range xsd:string .
+
+ufc:фамилия a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "фамилия"@ru ; rdfs:domain ufc:Боец ; rdfs:range xsd:string .
+
+ufc:датаРождения a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "дата рождения"@ru ; rdfs:domain ufc:Боец ; rdfs:range xsd:dateTime .
+
+ufc:ростСм a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "рост, см"@ru ; rdfs:domain ufc:Боец ; rdfs:range xsd:decimal .
+
+ufc:размахРукСм a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "размах рук, см"@ru ; rdfs:domain ufc:Боец ; rdfs:range xsd:decimal .
+
+ufc:весФунтов a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "вес, фунтов"@ru ; rdfs:domain ufc:Боец ; rdfs:range xsd:decimal .
+
+ufc:побед a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "побед в UFC"@ru ; rdfs:domain ufc:Боец ; rdfs:range xsd:nonNegativeInteger .
+
+ufc:поражений a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "поражений в UFC"@ru ; rdfs:domain ufc:Боец ; rdfs:range xsd:nonNegativeInteger .
+
+ufc:ничьих a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "ничьих в UFC"@ru ; rdfs:domain ufc:Боец ; rdfs:range xsd:nonNegativeInteger .
+
+ufc:безРезультата a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "боёв без результата в UFC"@ru ;
+    rdfs:comment "Бои, признанные несостоявшимися (No Contest)."@ru ;
+    rdfs:domain ufc:Боец ; rdfs:range xsd:nonNegativeInteger .
+
+### Бой, турнир, рейтинг
+
+ufc:дата a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "дата"@ru ;
+    rdfs:comment "Дата турнира, боя или публикации рейтинга."@ru ;
+    rdfs:range xsd:dateTime .
+
+ufc:раунд a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "раунд окончания"@ru ; rdfs:domain ufc:Бой ; rdfs:range xsd:positiveInteger .
+
+ufc:времяВРаундеСек a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "время окончания в раунде, с"@ru ; rdfs:domain ufc:Бой ; rdfs:range xsd:nonNegativeInteger .
+
+ufc:место a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "место в рейтинге"@ru ; rdfs:domain ufc:ПозицияВРейтинге ; rdfs:range xsd:nonNegativeInteger .
+
+### Справочники
+
+ufc:пол a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "пол"@ru ; rdfs:domain ufc:ВесоваяКатегория ; rdfs:range xsd:string .
+
+ufc:лимитВесаФунтов a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "лимит веса, фунтов"@ru ; rdfs:domain ufc:ВесоваяКатегория ; rdfs:range xsd:decimal .
+
+ufc:кодISO a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "код страны ISO 3166-1 alpha-3"@ru ; rdfs:domain ufc:Страна ; rdfs:range xsd:string .
+
+#################################################################
+#  Индивиды-справочники
+#################################################################
+
+### Исходы боя
+
+ufc:Победа a owl:NamedIndividual , ufc:ИсходБоя ; rdfs:label "Победа"@ru .
+ufc:Ничья a owl:NamedIndividual , ufc:ИсходБоя ; rdfs:label "Ничья"@ru .
+ufc:БойНеСостоялся a owl:NamedIndividual , ufc:ИсходБоя ;
+    rdfs:label "Бой признан несостоявшимся"@ru ;
+    rdfs:comment "No Contest: результат отменён, например из-за допинга или случайного запрещённого удара."@ru .
+[] a owl:AllDifferent ; owl:distinctMembers ( ufc:Победа ufc:Ничья ufc:БойНеСостоялся ) .
+
+### Способы завершения боя
+
+ufc:КО_ТКО a owl:NamedIndividual , ufc:ДосрочноеЗавершение ; rdfs:label "Нокаут или технический нокаут"@ru .
+ufc:Сабмишн a owl:NamedIndividual , ufc:ДосрочноеЗавершение ; rdfs:label "Болевой или удушающий приём"@ru .
+ufc:ОстановкаВрачом a owl:NamedIndividual , ufc:ДосрочноеЗавершение ; rdfs:label "Остановка врачом"@ru .
+ufc:ЕдиногласноеРешение a owl:NamedIndividual , ufc:РешениеСудей ; rdfs:label "Единогласное решение"@ru .
+ufc:РаздельноеРешение a owl:NamedIndividual , ufc:РешениеСудей ; rdfs:label "Раздельное решение"@ru .
+ufc:РешениеБольшинства a owl:NamedIndividual , ufc:РешениеСудей ; rdfs:label "Решение большинства"@ru .
+ufc:Дисквалификация a owl:NamedIndividual , ufc:ПрочийСпособ ; rdfs:label "Дисквалификация"@ru .
+ufc:РезультатОтменён a owl:NamedIndividual , ufc:ПрочийСпособ ; rdfs:label "Результат отменён"@ru .
+ufc:НеСмогПродолжить a owl:NamedIndividual , ufc:ПрочийСпособ ; rdfs:label "Боец не смог продолжить"@ru .
+ufc:ДругойСпособ a owl:NamedIndividual , ufc:ПрочийСпособ ; rdfs:label "Другое"@ru .
+
+### Стойки
+
+ufc:Правосторонняя a owl:NamedIndividual , ufc:Стойка ; rdfs:label "Правосторонняя (orthodox)"@ru .
+ufc:Левосторонняя a owl:NamedIndividual , ufc:Стойка ; rdfs:label "Левосторонняя (southpaw)"@ru .
+ufc:Смешанная a owl:NamedIndividual , ufc:Стойка ; rdfs:label "Смена стоек (switch)"@ru .
+ufc:Открытая a owl:NamedIndividual , ufc:Стойка ; rdfs:label "Открытая стойка"@ru .
+ufc:Боковая a owl:NamedIndividual , ufc:Стойка ; rdfs:label "Боковая стойка"@ru .
+
+### Весовые категории UFC
+
+ufc:Наилегчайший_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Наилегчайший вес (Flyweight)"@ru ; ufc:пол "мужской" ; ufc:лимитВесаФунтов 125.0 .
+ufc:Легчайший_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Легчайший вес (Bantamweight)"@ru ; ufc:пол "мужской" ; ufc:лимитВесаФунтов 135.0 .
+ufc:Полулёгкий_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Полулёгкий вес (Featherweight)"@ru ; ufc:пол "мужской" ; ufc:лимитВесаФунтов 145.0 .
+ufc:Лёгкий_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Лёгкий вес (Lightweight)"@ru ; ufc:пол "мужской" ; ufc:лимитВесаФунтов 155.0 .
+ufc:Полусредний_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Полусредний вес (Welterweight)"@ru ; ufc:пол "мужской" ; ufc:лимитВесаФунтов 170.0 .
+ufc:Средний_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Средний вес (Middleweight)"@ru ; ufc:пол "мужской" ; ufc:лимитВесаФунтов 185.0 .
+ufc:Полутяжёлый_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Полутяжёлый вес (Light Heavyweight)"@ru ; ufc:пол "мужской" ; ufc:лимитВесаФунтов 205.0 .
+ufc:Тяжёлый_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Тяжёлый вес (Heavyweight)"@ru ; ufc:пол "мужской" ; ufc:лимитВесаФунтов 265.0 .
+ufc:Женский_минимальный_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Женский минимальный вес (Strawweight)"@ru ; ufc:пол "женский" ; ufc:лимитВесаФунтов 115.0 .
+ufc:Женский_наилегчайший_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Женский наилегчайший вес (Flyweight)"@ru ; ufc:пол "женский" ; ufc:лимитВесаФунтов 125.0 .
+ufc:Женский_легчайший_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Женский легчайший вес (Bantamweight)"@ru ; ufc:пол "женский" ; ufc:лимитВесаФунтов 135.0 .
+ufc:Женский_полулёгкий_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Женский полулёгкий вес (Featherweight)"@ru ; ufc:пол "женский" ; ufc:лимитВесаФунтов 145.0 .
+ufc:Промежуточный_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Промежуточный вес (Catch Weight)"@ru ;
+    rdfs:comment "Бой по договорному лимиту веса, вне стандартных категорий."@ru .
+ufc:Абсолютный_вес a owl:NamedIndividual , ufc:ВесоваяКатегория ;
+    rdfs:label "Без ограничения веса (Open Weight)"@ru ;
+    rdfs:comment "Ранние турниры UFC 1–10 проходили без весовых категорий."@ru .
