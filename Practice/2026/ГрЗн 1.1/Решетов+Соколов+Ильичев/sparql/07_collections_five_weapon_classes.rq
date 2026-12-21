@@ -1,0 +1,19 @@
+PREFIX cs2:  <http://example.org/cs2#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?collectionName (COUNT(DISTINCT ?weaponClass) AS ?weaponClassCount)
+WHERE {
+  VALUES ?weaponClass {
+    cs2:Rifle cs2:Pistol cs2:SMG cs2:Heavy
+    cs2:Knife cs2:Gloves cs2:Equipment
+  }
+
+  ?collection a cs2:Collection ;
+              rdfs:label ?collectionName .
+  ?skin cs2:inCollection ?collection ;
+        cs2:ofWeapon ?weapon .
+  ?weapon a ?weaponClass .
+}
+GROUP BY ?collectionName
+HAVING (COUNT(DISTINCT ?weaponClass) >= 5)
+ORDER BY DESC(?weaponClassCount) ?collectionName

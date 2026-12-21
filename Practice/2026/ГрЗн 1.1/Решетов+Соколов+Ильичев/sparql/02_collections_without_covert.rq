@@ -1,0 +1,16 @@
+PREFIX cs2:  <http://example.org/cs2#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?collection ?collectionName
+WHERE {
+  ?collection a cs2:Collection ;
+              rdfs:label ?collectionName .
+
+  FILTER NOT EXISTS {
+    ?skin a cs2:Skin ;
+          cs2:inCollection ?collection ;
+          cs2:hasRarity cs2:Covert .
+  }
+}
+ORDER BY ?collectionName

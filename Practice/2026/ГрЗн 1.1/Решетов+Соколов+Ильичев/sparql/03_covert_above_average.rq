@@ -1,0 +1,22 @@
+PREFIX cs2:  <http://example.org/cs2#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?item ?itemName ?skinName ?price ?averageCovertPrice
+WHERE {
+  {
+    SELECT (AVG(?p) AS ?averageCovertPrice)
+    WHERE {
+      ?marketItem cs2:ofSkin ?covertSkin ;
+                   cs2:price ?p .
+      ?covertSkin cs2:hasRarity cs2:Covert .
+    }
+  }
+
+  ?item rdfs:label ?itemName ;
+        cs2:ofSkin ?skin ;
+        cs2:price ?price .
+  ?skin cs2:hasRarity cs2:Covert ;
+        rdfs:label ?skinName .
+
+  FILTER (?price > ?averageCovertPrice)
+}
