@@ -1,0 +1,11 @@
+# В каком слоте находится пассивное умение, принадлежащее Люкс?
+
+PREFIX lol: <https://example.org/lol-ontology#>
+
+SELECT ?slot ?ability ?abilityName
+WHERE {
+  ?ability a lol:PassiveAbility ;
+           lol:isAbilityOf lol:Lux ;
+           lol:slot ?slot ;
+           lol:name ?abilityName .
+}

@@ -1,0 +1,19 @@
+# Какие чемпионы категории Mage имеют по меньшей мере одно основное умение с эффектом щита для Ally и другое основное умение с эффектом контроля передвижения Enemy?
+
+PREFIX lol: <https://example.org/lol-ontology#>
+
+SELECT DISTINCT ?champion ?name ?shieldAbility ?controlAbility ?controlMechanic
+WHERE {
+  ?champion a lol:Champion ; lol:name ?name ;
+            lol:hasCategory lol:Category_Mage ;
+            lol:hasAbility ?shieldAbility, ?controlAbility .
+  ?shieldAbility lol:hasEffect ?shieldEffect .
+  ?shieldEffect lol:hasMechanic lol:Shield ;
+                lol:hasTargetType lol:Ally .
+  ?controlAbility lol:hasEffect ?controlEffect .
+  ?controlEffect lol:hasMechanic ?controlMechanic ;
+                 lol:hasTargetType lol:Enemy .
+  ?controlMechanic a lol:MovementControlMechanic .
+  FILTER (?shieldAbility != ?controlAbility)
+}
+ORDER BY ?champion ?shieldAbility ?controlAbility ?controlMechanic

@@ -1,0 +1,13 @@
+# Сколько чемпионов с игровым ресурсом «Энергия» относится к каждой категории?
+
+PREFIX lol: <https://example.org/lol-ontology#>
+
+SELECT ?category (COUNT(DISTINCT ?champion) AS ?championCount)
+WHERE {
+  ?champion a lol:Champion ;
+            lol:resourceType ?resource ;
+            lol:hasCategory ?category .
+  FILTER (STR(?resource) = "Энергия")
+}
+GROUP BY ?category
+ORDER BY DESC(?championCount) ?category

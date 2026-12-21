@@ -1,0 +1,21 @@
+# Кто имеет наибольшую базовую скорость передвижения среди чемпионов, одновременно относящихся к категориям Mage и Support?
+
+PREFIX lol: <https://example.org/lol-ontology#>
+
+SELECT ?champion ?name ?speed
+WHERE {
+  {
+    SELECT (MAX(?candidateSpeed) AS ?maxSpeed)
+    WHERE {
+      ?candidate a lol:Champion ;
+                 lol:hasCategory lol:Category_Mage, lol:Category_Support ;
+                 lol:baseMoveSpeed ?candidateSpeed .
+    }
+  }
+  ?champion a lol:Champion ;
+            lol:hasCategory lol:Category_Mage, lol:Category_Support ;
+            lol:name ?name ;
+            lol:baseMoveSpeed ?speed .
+  FILTER (?speed = ?maxSpeed)
+}
+ORDER BY ?champion
