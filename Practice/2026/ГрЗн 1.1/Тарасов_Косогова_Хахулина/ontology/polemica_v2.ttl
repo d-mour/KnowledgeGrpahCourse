@@ -1,0 +1,514 @@
+@prefix :     <http://example.org/polemica/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/polemica/> a owl:Ontology ;
+    owl:versionInfo "2" ;
+    rdfs:label "Граф знаний спортивной мафии (Polemica)"@ru ;
+    rdfs:comment "Только факты протоколов и простые логичные выводы. Аналитика (отношения игроков, веса доводов, эмбеддинги) хранится вне графа."@ru .
+
+# Пометка видимости: что видно за столом сразу, а что скрыто до конца игры
+
+:visibility a owl:AnnotationProperty ;
+    rdfs:label "видимость"@ru ;
+    rdfs:comment "Public — видно за столом в момент события. Hidden — скрыто от игроков до конца игры (роли, выстрелы, проверки). Движок строит доводы только из Public."@ru .
+
+:Visibility a owl:Class ;
+    rdfs:label "Видимость"@ru .
+:Public a owl:NamedIndividual , :Visibility ;
+    rdfs:label "видно сразу"@ru .
+:Hidden a owl:NamedIndividual , :Visibility ;
+    rdfs:label "скрыто до конца игры"@ru .
+
+# Классы: верхний уровень
+
+:Player a owl:Class ;
+    rdfs:label "Игрок"@ru ;
+    rdfs:comment "Человек, участвующий в разных играх."@ru ;
+    :visibility :Public .
+
+:GameStructure a owl:Class ;
+    rdfs:label "Каркас игры"@ru ;
+    rdfs:comment "Игра, её посадки и фазы."@ru .
+
+:GameEvent a owl:Class ;
+    rdfs:label "Событие игры"@ru ;
+    rdfs:comment "Что-то случилось в конкретный момент игры."@ru .
+
+:Candidacy a owl:Class ;
+    rdfs:label "Кандидатура в туре"@ru ;
+    rdfs:comment "Кандидатура игрока в конкретном туре голосования."@ru ;
+    :visibility :Public .
+
+:Team a owl:Class ;
+    rdfs:label "Команда"@ru .
+:Red a owl:NamedIndividual , :Team ;
+    rdfs:label "Красные"@ru .
+:Black a owl:NamedIndividual , :Team ;
+    rdfs:label "Чёрные"@ru .
+
+:EndReason a owl:Class ;
+    rdfs:label "Причина конца игры"@ru .
+:BlackParity a owl:NamedIndividual , :EndReason ;
+    rdfs:label "чёрных не меньше, чем красных"@ru .
+:AllBlackOut a owl:NamedIndividual , :EndReason ;
+    rdfs:label "все чёрные выбыли"@ru .
+:PPKLoss a owl:NamedIndividual , :EndReason ;
+    rdfs:label "ППК"@ru .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( :Player :GameStructure :GameEvent :Candidacy :Team :EndReason :Visibility ) .
+
+[] a owl:AllDifferent ;
+   owl:distinctMembers ( :Red :Black ) .
+
+# Каркас игры: Игра, Посадка, Фаза
+
+:Game a owl:Class ;
+    rdfs:subClassOf :GameStructure ;
+    rdfs:label "Игра"@ru ;
+    :visibility :Public .
+
+:Seat a owl:Class ;
+    rdfs:subClassOf :GameStructure ;
+    rdfs:label "Посадка"@ru ;
+    rdfs:comment "Игрок на конкретном месте в конкретной игре."@ru ;
+    :visibility :Public .
+
+:Phase a owl:Class ;
+    rdfs:subClassOf :GameStructure ;
+    rdfs:label "Фаза"@ru ;
+    rdfs:comment "День или ночь игры."@ru ;
+    :visibility :Public .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( :Game :Seat :Phase ) .
+
+# --- роли: команда -> роль. Скрыты до конца игры ---
+
+:BlackSeat a owl:Class ;
+    rdfs:subClassOf :Seat ;
+    rdfs:label "Чёрная посадка"@ru ;
+    :visibility :Hidden .
+:RedSeat a owl:Class ;
+    rdfs:subClassOf :Seat ;
+    rdfs:label "Красная посадка"@ru ;
+    :visibility :Hidden .
+:DonSeat a owl:Class ;
+    rdfs:subClassOf :BlackSeat ;
+    rdfs:label "Дон"@ru ;
+    :visibility :Hidden .
+:MafiaSeat a owl:Class ;
+    rdfs:subClassOf :BlackSeat ;
+    rdfs:label "Мафия"@ru ;
+    :visibility :Hidden .
+:SheriffSeat a owl:Class ;
+    rdfs:subClassOf :RedSeat ;
+    rdfs:label "Шериф"@ru ;
+    :visibility :Hidden .
+:CivSeat a owl:Class ;
+    rdfs:subClassOf :RedSeat ;
+    rdfs:label "Мирный"@ru ;
+    :visibility :Hidden .
+
+:BlackSeat owl:disjointWith :RedSeat .
+[] a owl:AllDisjointClasses ;
+   owl:members ( :DonSeat :MafiaSeat :SheriffSeat :CivSeat ) .
+
+# --- фазы ---
+
+:Day a owl:Class ;
+    rdfs:subClassOf :Phase ;
+    rdfs:label "День"@ru .
+:Night a owl:Class ;
+    rdfs:subClassOf :Phase ;
+    rdfs:label "Ночь"@ru .
+:Day owl:disjointWith :Night .
+
+# События игры
+
+:Nomination a owl:Class ;
+    rdfs:subClassOf :GameEvent ;
+    rdfs:label "Выставление"@ru ;
+    rdfs:comment "Игрок выставил кандидата во время своей речи."@ru ;
+    :visibility :Public .
+
+:Voting a owl:Class ;
+    rdfs:subClassOf :GameEvent ;
+    rdfs:label "Голосование"@ru ;
+    rdfs:comment "Один тур: 1 — основное голосование, 2 и далее — переголосования."@ru ;
+    :visibility :Public .
+
+:Lift a owl:Class ;
+    rdfs:subClassOf :GameEvent ;
+    rdfs:label "Подъём"@ru ;
+    rdfs:comment "Голосование за уход всех участников попила, если после переголосования их число не уменьшилось."@ru ;
+    :visibility :Public .
+
+:Shot a owl:Class ;
+    rdfs:subClassOf :GameEvent ;
+    rdfs:label "Выстрел"@ru ;
+    :visibility :Hidden .
+
+:Check a owl:Class ;
+    rdfs:subClassOf :GameEvent ;
+    rdfs:label "Проверка"@ru ;
+    :visibility :Hidden .
+:DonCheck a owl:Class ;
+    rdfs:subClassOf :Check ;
+    rdfs:label "Проверка дона"@ru .
+:SheriffCheck a owl:Class ;
+    rdfs:subClassOf :Check ;
+    rdfs:label "Проверка шерифа"@ru .
+:DonCheck owl:disjointWith :SheriffCheck .
+
+:Testament a owl:Class ;
+    rdfs:subClassOf :GameEvent ;
+    rdfs:label "Завещание"@ru ;
+    rdfs:comment "Создаётся каждому, у кого было право его оставить, даже если он ничего не оставил."@ru ;
+    :visibility :Public .
+:ColorTestament a owl:Class ;
+    rdfs:subClassOf :Testament ;
+    rdfs:label "Завещание цветами"@ru ;
+    rdfs:comment "Назвал чёрных (и красных — только первый убитый). Список полный: кого нет, того не называл."@ru .
+:WheelTestament a owl:Class ;
+    rdfs:subClassOf :Testament ;
+    rdfs:label "Руль"@ru ;
+    rdfs:comment "Только первый убитый: оставил руль одному игроку."@ru .
+:EmptyTestament a owl:Class ;
+    rdfs:subClassOf :Testament ;
+    rdfs:label "Пустое завещание"@ru ;
+    rdfs:comment "Имел право, но ничего не оставил."@ru .
+[] a owl:AllDisjointClasses ;
+   owl:members ( :ColorTestament :WheelTestament :EmptyTestament ) .
+
+:Penalty a owl:Class ;
+    rdfs:subClassOf :GameEvent ;
+    rdfs:label "Наказание"@ru ;
+    rdfs:comment "Наказание игрока: фол, технический фол или ППК."@ru ;
+    :visibility :Public .
+:Foul a owl:Class ;
+    rdfs:subClassOf :Penalty ;
+    rdfs:label "Фол"@ru .
+:TechFoul a owl:Class ;
+    rdfs:subClassOf :Penalty ;
+    rdfs:label "Техфол"@ru .
+:PPK a owl:Class ;
+    rdfs:subClassOf :Penalty ;
+    rdfs:label "ППК"@ru ;
+    rdfs:comment "За грубое нарушение; команда нарушителя проигрывает."@ru .
+[] a owl:AllDisjointClasses ;
+   owl:members ( :Foul :TechFoul :PPK ) .
+
+:Exit a owl:Class ;
+    rdfs:subClassOf :GameEvent ;
+    rdfs:label "Выбывание"@ru ;
+    :visibility :Public .
+:VotedOut a owl:Class ;
+    rdfs:subClassOf :Exit ;
+    rdfs:label "Заголосован"@ru .
+:LiftedOut a owl:Class ;
+    rdfs:subClassOf :VotedOut ;
+    rdfs:label "Поднят"@ru .
+:Killed a owl:Class ;
+    rdfs:subClassOf :Exit ;
+    rdfs:label "Убит ночью"@ru .
+:Removed a owl:Class ;
+    rdfs:subClassOf :Exit ;
+    rdfs:label "Удалён"@ru ;
+    rdfs:comment "Удаление игрока, в том числе напрямую за грубое нарушение без четырёх фолов или двух техфолов. Продолжение игры после удаления не является ППК."@ru .
+:RemovedFourFouls a owl:Class ;
+    rdfs:subClassOf :Removed ;
+    rdfs:label "Удалён за 4 фола"@ru  ;
+    rdfs:comment "Удаление за четыре фола; причина подтверждается протоколом."@ru .
+:RemovedTwoTechFouls a owl:Class ;
+    rdfs:subClassOf :Removed ;
+    rdfs:label "Удалён за 2 техфола"@ru  ;
+    rdfs:comment "Удаление за два технических фола; причина подтверждается протоколом."@ru .
+:RemovedPPK a owl:Class ;
+    rdfs:subClassOf :Removed ;
+    rdfs:label "Удалён по ППК"@ru  ;
+    rdfs:comment "Удаление с немедленным поражением команды нарушителя. ППК определяется по удалению, составу живых и результату: игра сразу закончилась победой соперника, хотя обычные условия победы после удаления её не дают. Если игра продолжилась, удаление не относится к ППК."@ru .
+[] a owl:AllDisjointClasses ;
+   owl:members ( :VotedOut :Killed :Removed ) .
+[] a owl:AllDisjointClasses ;
+   owl:members ( :RemovedFourFouls :RemovedTwoTechFouls :RemovedPPK ) .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( :Nomination :Voting :Lift :Shot :Check :Testament :Penalty :Exit ) .
+
+# Связи: каркас
+
+:hasPhase a owl:ObjectProperty ;
+    rdfs:domain :Game ; rdfs:range :Phase ;
+    rdfs:label "имеет фазу"@ru ;
+    :visibility :Public .
+
+:inGame a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Seat ; rdfs:range :Game ;
+    rdfs:label "в игре"@ru ;
+    :visibility :Public .
+
+:player a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Seat ; rdfs:range :Player ;
+    rdfs:label "игрок"@ru ;
+    :visibility :Public .
+
+:before a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain :Phase ; rdfs:range :Phase ;
+    rdfs:label "раньше чем"@ru ;
+    rdfs:comment "Фаза идёт раньше другой фазы той же игры (не обязательно сразу)."@ru ;
+    :visibility :Public .
+
+:after a owl:ObjectProperty , owl:TransitiveProperty ;
+    owl:inverseOf :before ;
+    rdfs:label "позже чем"@ru ;
+    :visibility :Public .
+
+:next a owl:ObjectProperty , owl:FunctionalProperty , owl:InverseFunctionalProperty ;
+    rdfs:subPropertyOf :before ;
+    rdfs:domain :Phase ; rdfs:range :Phase ;
+    rdfs:label "следующая фаза"@ru ;
+    rdfs:comment "Непосредственно следующая фаза."@ru ;
+    :visibility :Public .
+
+:prev a owl:ObjectProperty ;
+    owl:inverseOf :next ;
+    rdfs:label "предыдущая фаза"@ru ;
+    :visibility :Public .
+
+:firstSpeaker a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Day ; rdfs:range :Seat ;
+    rdfs:label "открывает день"@ru ;
+    rdfs:comment "На начало фазы. Переходит по часовой стрелке от открывавшего прошлый день; если он выбыл — к следующему живому."@ru ;
+    :visibility :Public .
+
+# Связи: выставления и голосования
+
+:hasNomination a owl:ObjectProperty ;
+    rdfs:domain :Day ; rdfs:range :Nomination ;
+    rdfs:label "имеет выставление"@ru ;
+    :visibility :Public .
+
+:candidate a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Nomination ; rdfs:range :Seat ;
+    rdfs:label "кого выставили"@ru ;
+    :visibility :Public .
+
+:nominatedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Nomination ; rdfs:range :Seat ;
+    rdfs:label "кто выставил"@ru ;
+    rdfs:comment "Выставление сделано во время речи этого игрока."@ru ;
+    :visibility :Public .
+
+:noNomination a owl:ObjectProperty ;
+    rdfs:domain :Seat ; rdfs:range :Day ;
+    rdfs:label "никого не выставил"@ru ;
+    rdfs:comment "Пишется только тому, у кого была речь и кто никого не выставил."@ru ;
+    :visibility :Public .
+
+:hasVoting a owl:ObjectProperty ;
+    rdfs:domain :Day ; rdfs:range :Voting ;
+    rdfs:label "имеет голосование"@ru ;
+    :visibility :Public .
+
+:inVoting a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Candidacy ; rdfs:range :Voting ;
+    rdfs:label "в туре"@ru ;
+    :visibility :Public .
+
+:hasCandidacy a owl:ObjectProperty ;
+    owl:inverseOf :inVoting ;
+    rdfs:label "имеет кандидатуру"@ru ;
+    :visibility :Public .
+
+:fromNomination a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Candidacy ; rdfs:range :Nomination ;
+    rdfs:label "по выставлению"@ru ;
+    rdfs:comment "На переголосовании кандидатура ссылается на то же выставление, что и в первом туре."@ru ;
+    :visibility :Public .
+
+:votesFor a owl:ObjectProperty ;
+    rdfs:domain :Seat ; rdfs:range :Candidacy ;
+    rdfs:label "голосует за"@ru ;
+    rdfs:comment "Голос посадки за кандидатуру в туре. Не поднявшему руку засчитывается голос за последнюю кандидатуру."@ru ;
+    :visibility :Public .
+
+:hasLift a owl:ObjectProperty ;
+    rdfs:domain :Day ; rdfs:range :Lift ;
+    rdfs:label "имеет подъём"@ru ;
+    :visibility :Public .
+
+:concerns a owl:ObjectProperty ;
+    rdfs:domain :Lift ; rdfs:range :Seat ;
+    rdfs:label "кого поднимают"@ru ;
+    :visibility :Public .
+
+:liftYes a owl:ObjectProperty ;
+    rdfs:domain :Seat ; rdfs:range :Lift ;
+    rdfs:label "за подъём"@ru ;
+    :visibility :Public .
+
+:liftNo a owl:ObjectProperty ;
+    rdfs:domain :Seat ; rdfs:range :Lift ;
+    owl:propertyDisjointWith :liftYes ;
+    rdfs:label "против подъёма"@ru ;
+    rdfs:comment "Не поднял руку — значит сознательно против."@ru ;
+    :visibility :Public .
+
+# Связи: ночь
+
+:inNight a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Shot :Check ) ] ;
+    rdfs:range :Night ;
+    rdfs:label "в ночь"@ru ;
+    :visibility :Hidden .
+
+:shooter a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Shot ; rdfs:range :Seat ;
+    rdfs:label "кто стрелял"@ru ;
+    :visibility :Hidden .
+
+:checker a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Check ; rdfs:range :Seat ;
+    rdfs:label "кто проверял"@ru ;
+    :visibility :Hidden .
+
+:target a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Shot :Check ) ] ;
+    rdfs:range :Seat ;
+    rdfs:label "в кого / кого"@ru ;
+    :visibility :Hidden .
+
+# Связи: завещание
+
+:author a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Testament ; rdfs:range :Seat ;
+    rdfs:label "автор"@ru ;
+    :visibility :Public .
+
+:namesBlack a owl:ObjectProperty ;
+    rdfs:domain :ColorTestament ; rdfs:range :Seat ;
+    rdfs:label "называет чёрным"@ru ;
+    :visibility :Public .
+
+:namesRed a owl:ObjectProperty ;
+    rdfs:domain :ColorTestament ; rdfs:range :Seat ;
+    rdfs:label "называет красным"@ru ;
+    :visibility :Public .
+
+:wheel a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :WheelTestament ; rdfs:range :Seat ;
+    rdfs:label "руль"@ru ;
+    :visibility :Public .
+
+# Связи: наказания и выбывания
+
+:by a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Penalty ; rdfs:range :Seat ;
+    rdfs:label "кому"@ru ;
+    :visibility :Public .
+
+:inPhase a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Penalty :Exit ) ] ;
+    rdfs:range :Phase ;
+    rdfs:label "в фазе"@ru ;
+    :visibility :Public .
+
+:duringSpeechOf a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Penalty ; rdfs:range :Seat ;
+    rdfs:label "во время речи"@ru ;
+    :visibility :Public .
+
+:duringVoting a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Penalty ; rdfs:range :Voting ;
+    rdfs:label "во время голосования"@ru ;
+    :visibility :Public .
+
+:exitOf a owl:ObjectProperty , owl:FunctionalProperty , owl:InverseFunctionalProperty ;
+    rdfs:domain :Exit ; rdfs:range :Seat ;
+    rdfs:label "кто выбыл"@ru ;
+    :visibility :Public .
+
+:exit a owl:ObjectProperty ;
+    owl:inverseOf :exitOf ;
+    rdfs:label "выбывание посадки"@ru ;
+    rdfs:comment "Событие выбывания посадки."@ru ;
+    :visibility :Public .
+
+:exitIn a owl:ObjectProperty ;
+    rdfs:domain :Seat ; rdfs:range :Phase ;
+    owl:propertyChainAxiom ( :exit :inPhase ) ;
+    rdfs:label "выбыл в фазе"@ru ;
+    rdfs:comment "Фаза выбывания, выводимая через событие Exit."@ru ;
+    :visibility :Public .
+
+# Связи: конец игры, кто задаёт отстрел
+
+:winner a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Game ; rdfs:range :Team ;
+    rdfs:label "победитель"@ru ;
+    rdfs:comment "Известен с фазы endsIn."@ru ;
+    :visibility :Public .
+
+:endReason a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Game ; rdfs:range :EndReason ;
+    rdfs:label "причина конца"@ru ;
+    :visibility :Public .
+
+:endsIn a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Game ; rdfs:range :Phase ;
+    rdfs:label "закончилась в фазе"@ru ;
+    :visibility :Public .
+
+:shotCaller a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Game ; rdfs:range :BlackSeat ;
+    rdfs:label "задаёт отстрелы"@ru ;
+    rdfs:comment "На всю игру. По умолчанию дон; если судья указал красного — тоже дон."@ru ;
+    :visibility :Hidden .
+
+# Значения (числа, текст, да/нет)
+
+:nick a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Player ; rdfs:range xsd:string ;
+    rdfs:label "ник"@ru ;
+    :visibility :Public .
+
+:slot a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Seat ; rdfs:range xsd:integer ;
+    rdfs:label "место"@ru ;
+    :visibility :Public .
+
+:number a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Phase ; rdfs:range xsd:integer ;
+    rdfs:label "номер дня или ночи"@ru ;
+    :visibility :Public .
+
+:globalNumber a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Phase ; rdfs:range xsd:integer ;
+    rdfs:label "сквозной номер фазы"@ru ;
+    :visibility :Public .
+
+:aliveAtStart a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Phase ; rdfs:range xsd:integer ;
+    rdfs:label "живых на начало фазы"@ru ;
+    :visibility :Public .
+
+:critical a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Day ; rdfs:range xsd:boolean ;
+    rdfs:label "критика"@ru ;
+    rdfs:comment "На начало дня красных на одного больше, чем чёрных. Считается по истинным ролям; скрыто от движка."@ru ;
+    :visibility :Hidden .
+
+:round a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Voting ; rdfs:range xsd:integer ;
+    rdfs:label "тур"@ru ;
+    rdfs:comment "Номер тура: 1 — основное голосование, 2 и далее — переголосования."@ru ;
+    :visibility :Public .
+
+:order a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain :Nomination ; rdfs:range xsd:integer ;
+    rdfs:label "порядок выставления"@ru ;
+    rdfs:comment "Он же порядок голосования."@ru ;
+    :visibility :Public .

@@ -1,0 +1,102 @@
+@prefix s: <https://example.org/polemica/source/> .
+@prefix p: <http://example.org/polemica/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+s: a owl:Ontology ; rdfs:label "Поля протокола Polemica"@ru .
+s:gameId a owl:DatatypeProperty ; rdfs:domain p:Game ; rdfs:range xsd:integer .
+s:startedAt a owl:DatatypeProperty ; rdfs:domain p:Game ; rdfs:range xsd:dateTime .
+s:seatNick a owl:DatatypeProperty ; rdfs:domain p:Seat ; rdfs:range xsd:string .
+s:accountId a owl:DatatypeProperty ; rdfs:domain p:Player ; rdfs:range xsd:integer .
+s:reportedShotCaller a owl:ObjectProperty ; rdfs:domain p:Game ; rdfs:range p:Seat .
+s:candidateSeat a owl:ObjectProperty ; rdfs:domain p:Candidacy ; rdfs:range p:Seat .
+s:archiveVersion a owl:DatatypeProperty ; rdfs:domain p:Game .
+s:archivePath a owl:DatatypeProperty ; rdfs:domain p:Game .
+s:stageCode a owl:DatatypeProperty .
+s:stageDay a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:stageRound a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:recordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+s:completed a owl:DatatypeProperty ; rdfs:domain p:Testament ; rdfs:range xsd:boolean .
+s:testamentOfExit a owl:ObjectProperty ; rdfs:domain p:Testament ; rdfs:range p:Exit .
+s:foulCount a owl:DatatypeProperty ; rdfs:domain p:Seat ; rdfs:range xsd:integer .
+s:techFoulCount a owl:DatatypeProperty ; rdfs:domain p:Seat ; rdfs:range xsd:integer .
+s:DisqualificationRecord a owl:Class ; rdfs:label "Запись судьи об удалении"@ru .
+s:disqualifiedSeat a owl:ObjectProperty ; rdfs:domain s:DisqualificationRecord ; rdfs:range p:Seat .
+s:recordPhase a owl:ObjectProperty ; rdfs:range p:Phase .
+s:SetupPhase a owl:Class ; rdfs:subClassOf p:Phase ; rdfs:label "Раздача и инструктаж до первого дня"@ru .
+s:stopsGame a owl:DatatypeProperty ; rdfs:domain s:DisqualificationRecord ; rdfs:range xsd:boolean .
+s:evidence a owl:DatatypeProperty ; rdfs:comment "Основание реконструкции события."@ru .
+
+
+# Метаданные источника. Факты игры используют основной словарь polemica_v2.
+s:gameName a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:protocolVersion a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:scoringType a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:scoringVersion a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:gameNumber a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:tableNumber a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:competitionPhase a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:scoreFactor a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+s:winScores a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+s:isLive a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+s:zeroVoting a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:masterId a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:tag a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+# Настройки сохранены как значения полей партии.
+s:dealingType a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:firstDayVoting a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+s:lift3From9 a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+s:openVoting a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+s:refereeKnowsRoles a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+s:speechTime a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:configIsLive a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+s:configScoringType a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:configScoringVersion a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:configZeroVoting a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+s:refereeId a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:refereeNick a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:refereeAvatar a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:refereeRegion a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:refereeCity a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:timerDuration a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:timerMax a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:timerStartedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+
+s:seatAvatar a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:profileNick a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:profileAvatar a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:quitAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+s:award a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+s:reportedTriple a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:aliveInRound a owl:DatatypeProperty ; rdfs:domain p:Voting ; rdfs:range xsd:integer .
+
+s:StageRecord a owl:Class ; rdfs:label "Исходная стадия интерфейса"@ru .
+s:reportedStage a owl:ObjectProperty ; rdfs:domain p:Game ; rdfs:range s:StageRecord .
+s:reportedStop a owl:ObjectProperty ; rdfs:domain p:Game ; rdfs:range s:StageRecord .
+s:stageSeat a owl:ObjectProperty ; rdfs:range p:Seat .
+s:TimingMark a owl:Class .
+s:timingMark a owl:ObjectProperty ; rdfs:domain p:Game ; rdfs:range s:TimingMark .
+s:timingCount a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:sourceIndex a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:timingAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+
+s:Pause a owl:Class .
+s:pauseBy a owl:ObjectProperty ; rdfs:domain s:Pause ; rdfs:range p:Seat .
+s:Bonus a owl:Class .
+s:bonus a owl:ObjectProperty ; rdfs:domain p:Game ; rdfs:range s:Bonus .
+s:bonusSeat a owl:ObjectProperty ; rdfs:domain s:Bonus ; rdfs:range p:Seat .
+s:bonusScore a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+s:bonusText a owl:DatatypeProperty ; rdfs:range xsd:string .
+s:basicBonus a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+s:PenaltyVote a owl:Class ; rdfs:label "Голосование о наказании"@ru .
+s:pendingPenalty a owl:ObjectProperty ; rdfs:domain p:Game ; rdfs:range s:PenaltyVote .
+s:penaltyVote a owl:ObjectProperty ; rdfs:domain p:Seat ; rdfs:range s:PenaltyVote .
+s:penaltyTarget a owl:ObjectProperty ; rdfs:domain s:PenaltyVote ; rdfs:range p:Seat .
+s:penaltyInitiator a owl:ObjectProperty ; rdfs:domain s:PenaltyVote ; rdfs:range p:Seat .
+s:penaltyYes a owl:ObjectProperty ; rdfs:domain s:PenaltyVote ; rdfs:range p:Seat .
+s:penaltyNo a owl:ObjectProperty ; rdfs:domain s:PenaltyVote ; rdfs:range p:Seat .
+s:reportedAlive a owl:DatatypeProperty ; rdfs:range xsd:integer .
+s:penaltyCode a owl:DatatypeProperty ; rdfs:range xsd:string .

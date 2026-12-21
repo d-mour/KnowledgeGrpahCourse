@@ -1,0 +1,35 @@
+PREFIX : <http://example.org/polemica/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?player ?redGames ?redWins ?blackGames ?redWinsWithBlack
+       ?pR ?pB ?deltaPp ?baseGames ?baseRedWins ?pBase WHERE {
+  {
+    SELECT ?player (SUM(?isRed) AS ?redGames)
+           (SUM(?isRed * ?cityWon) AS ?redWins)
+           (SUM(1 - ?isRed) AS ?blackGames)
+           (SUM((1 - ?isRed) * ?cityWon) AS ?redWinsWithBlack) WHERE {
+      {
+        SELECT DISTINCT ?player ?game ?isRed ?cityWon WHERE {
+          ?seat :inGame ?game ; :player ?player ;
+                rdf:type/rdfs:subClassOf* ?team .
+          VALUES ?team { :RedSeat :BlackSeat }
+          ?game :winner ?winner .
+          BIND(IF(?team = :RedSeat, 1, 0) AS ?isRed)
+          BIND(IF(?winner = :Red, 1, 0) AS ?cityWon)
+        }
+      }
+    } GROUP BY ?player
+  }
+  {
+    SELECT (COUNT(DISTINCT ?game) AS ?baseGames)
+           (COUNT(DISTINCT ?redGame) AS ?baseRedWins) WHERE {
+      ?game :winner ?winner .
+      OPTIONAL { ?game :winner :Red . BIND(?game AS ?redGame) }
+    }
+  }
+  BIND(?redWins / ?redGames AS ?pR)
+  BIND(?redWinsWithBlack / ?blackGames AS ?pB)
+  BIND(100 * (?pR - ?pB) AS ?deltaPp)
+  BIND(?baseRedWins / ?baseGames AS ?pBase)
+}
+ORDER BY ?player

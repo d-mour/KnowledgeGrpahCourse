@@ -1,0 +1,25 @@
+PREFIX : <http://example.org/polemica/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?player ?authorTeam ?kind (COUNT(*) AS ?mentions)
+       (SUM(?correct) AS ?correctMentions) (AVG(?correct) AS ?accuracy) WHERE {
+  {
+    SELECT DISTINCT ?player ?will ?authorTeam ?kind ?target ?correct WHERE {
+      ?author :player ?player ; :inGame ?game ; rdf:type/rdfs:subClassOf*
+        ?authorTeam .
+      VALUES ?authorTeam { :RedSeat :BlackSeat }
+      ?will :author ?author ; ?predicate ?target .
+      VALUES (?predicate ?kind ?expectedTeam) {
+        (:namesBlack "назвал чёрным" :BlackSeat)
+        (:namesRed "назвал красным" :RedSeat)
+        (:wheel "оставил руль" :RedSeat)
+      }
+      ?target :inGame ?game ; rdf:type/rdfs:subClassOf* ?actualTeam .
+      VALUES ?actualTeam { :RedSeat :BlackSeat }
+      BIND(IF(?actualTeam=?expectedTeam,1,0) AS ?correct)
+    }
+  }
+}
+GROUP BY ?player ?authorTeam ?kind
+ORDER BY ?player ?authorTeam ?kind

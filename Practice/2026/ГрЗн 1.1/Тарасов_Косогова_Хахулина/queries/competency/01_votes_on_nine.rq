@@ -1,0 +1,50 @@
+PREFIX : <http://example.org/polemica/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?player (COUNT(*) AS ?votes) (SUM(?hit) AS ?blackVotes)
+       (AVG(?hit) AS ?share) WHERE {
+  ?game :hasPhase ?day .
+  ?day :hasVoting ?voting ; :number ?dayNumber .
+  ?seat :player ?player ; :inGame ?game ; :votesFor ?candidate ;
+        rdf:type/rdfs:subClassOf* :RedSeat .
+  ?candidate :inVoting ?voting ; :fromNomination/:candidate ?target .
+  BIND(IF(EXISTS { ?target rdf:type/rdfs:subClassOf* :BlackSeat }, 1, 0) AS ?hit)
+  ?voting :round 1 .
+  {
+    SELECT ?voting (COUNT(DISTINCT ?voter) AS ?live) WHERE {
+      ?entry :inVoting ?voting .
+      ?voter :votesFor ?entry .
+    } GROUP BY ?voting
+  }
+  FILTER(?live = 9 || (?live = 10 && ?dayNumber = 2))
+  ?day :hasVoting ?last .
+  ?last :round ?lastNumber .
+  FILTER NOT EXISTS {
+    ?day :hasVoting ?later . ?later :round ?laterNumber .
+    FILTER(?laterNumber > ?lastNumber)
+  }
+  {
+    SELECT ?last (COUNT(DISTINCT ?leader) AS ?leaders) WHERE {
+      {
+        SELECT ?last ?leader (COUNT(DISTINCT ?voter) AS ?hands) WHERE {
+          ?leader :inVoting ?last .
+          OPTIONAL { ?voter :votesFor ?leader }
+        } GROUP BY ?last ?leader
+      }
+      {
+        SELECT ?last (MAX(?h) AS ?maximum) WHERE {
+          {
+            SELECT ?last ?entry (COUNT(DISTINCT ?voter) AS ?h) WHERE {
+              ?entry :inVoting ?last .
+              OPTIONAL { ?voter :votesFor ?entry }
+            } GROUP BY ?last ?entry
+          }
+        } GROUP BY ?last
+      }
+      FILTER(?hands = ?maximum && ?maximum > 0)
+    } GROUP BY ?last
+  }
+  FILTER(?leaders != 3)
+}
+GROUP BY ?player
+ORDER BY DESC(?share) DESC(?votes)

@@ -1,0 +1,21 @@
+PREFIX : <http://example.org/polemica/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?player (COUNT(*) AS ?votes) (SUM(?hit) AS ?blackVotes)
+       (AVG(?hit) AS ?share) WHERE {
+  ?game :hasPhase ?day .
+  ?day :hasVoting ?voting ; :number ?dayNumber .
+  ?seat :player ?player ; :inGame ?game ; :votesFor ?candidate ;
+        rdf:type/rdfs:subClassOf* :RedSeat .
+  ?candidate :inVoting ?voting ; :fromNomination/:candidate ?target .
+  BIND(IF(EXISTS { ?target rdf:type/rdfs:subClassOf* :BlackSeat }, 1, 0) AS ?hit)
+  {
+    SELECT ?voting (COUNT(DISTINCT ?voter) AS ?live) WHERE {
+      ?entry :inVoting ?voting .
+      ?voter :votesFor ?entry .
+    } GROUP BY ?voting
+  }
+  FILTER(?dayNumber != 1 || ?live != 10)
+}
+GROUP BY ?player
+ORDER BY DESC(?share) DESC(?votes)

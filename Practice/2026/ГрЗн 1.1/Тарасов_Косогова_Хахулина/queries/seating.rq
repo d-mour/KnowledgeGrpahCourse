@@ -1,0 +1,7 @@
+PREFIX p: <http://example.org/polemica/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?game ?position ?nick ?player WHERE {
+  ?seat a p:Seat ; p:inGame ?game ; p:slot ?position ; rdfs:label ?nick .
+  OPTIONAL { ?seat p:player ?player . }
+}
+ORDER BY ?game ?position

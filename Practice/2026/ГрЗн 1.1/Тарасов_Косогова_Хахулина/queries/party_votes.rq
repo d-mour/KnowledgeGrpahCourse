@@ -1,0 +1,11 @@
+PREFIX p: <http://example.org/polemica/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?game ?day ?round ?from ?to ?voterName ?targetName WHERE {
+  ?voter p:inGame ?game ; p:slot ?from ; rdfs:label ?voterName ; p:votesFor ?entry .
+  ?game p:hasPhase ?phase .
+  ?phase a p:Day ; p:number ?day ; p:hasVoting ?voting .
+  ?entry p:inVoting ?voting ; p:fromNomination/p:candidate ?target .
+  ?target p:inGame ?game ; p:slot ?to ; rdfs:label ?targetName .
+  ?voting p:round ?round .
+}
+ORDER BY ?game ?day ?round ?from

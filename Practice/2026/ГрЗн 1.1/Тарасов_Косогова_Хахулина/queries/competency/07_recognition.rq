@@ -1,0 +1,22 @@
+PREFIX : <http://example.org/polemica/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?player ?team (COUNT(DISTINCT ?game) AS ?games)
+       (SUM(?hit) AS ?matchingGames) (AVG(?hit) AS ?share) WHERE {
+  {
+    SELECT DISTINCT ?player ?game ?team ?hit WHERE {
+      ?seat :player ?player ; :inGame ?game ; rdf:type/rdfs:subClassOf* ?team .
+      VALUES ?team { :RedSeat :BlackSeat }
+      BIND(IF(?team=:RedSeat,
+        IF(EXISTS { ?exit :exitOf ?seat ; rdf:type/rdfs:subClassOf* :VotedOut
+          },1,0),
+        IF(EXISTS {
+          ?will :namesBlack ?seat ; :author ?author .
+          ?author :inGame ?game ; rdf:type/rdfs:subClassOf* :RedSeat .
+        },1,0)) AS ?hit)
+    }
+  }
+}
+GROUP BY ?player ?team
+ORDER BY ?player ?team
