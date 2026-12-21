@@ -1,0 +1,44 @@
+PREFIX : <http://example.org/polemica/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?a ?b (COUNT(*) AS ?n)
+       (SUM(?same) AS ?O) (SUM(?expected) AS ?E)
+       ((SUM(?same)+2.0)/(SUM(?expected)+2.0) AS ?index) WHERE {
+  {
+    SELECT ?a ?b ?voting ?same
+      (SUM(?squaredHands)*1.0/(SUM(?hands)*SUM(?hands)) AS ?expected) WHERE {
+      {
+        SELECT ?a ?b ?voting ?same ?peerTarget
+               (COUNT(DISTINCT ?peer) AS ?hands) WHERE {
+          ?sa :player ?a ; :inGame ?game ; :votesFor ?ca ;
+            rdf:type/rdfs:subClassOf* :BlackSeat .
+          ?sb :player ?b ; :inGame ?game ; :votesFor ?cb ;
+            rdf:type/rdfs:subClassOf* :RedSeat .
+          FILTER(?a!=?b)
+          ?ca :inVoting ?voting . ?cb :inVoting ?voting .
+          FILTER NOT EXISTS { ?cA :inVoting ?voting ; :fromNomination/:candidate
+            ?sa }
+          FILTER NOT EXISTS { ?cB :inVoting ?voting ; :fromNomination/:candidate
+            ?sb }
+          {
+    SELECT ?voting (COUNT(DISTINCT ?v) AS ?N) WHERE {
+      ?c0 :inVoting ?voting . ?v :votesFor ?c0 .
+    } GROUP BY ?voting
+  }
+          ?day :hasVoting ?voting ; :number ?dayNumber .
+          FILTER(?N != 10 || ?dayNumber != 1)
+          BIND(IF(?ca=?cb,1,0) AS ?same)
+          ?peer :inGame ?game ; :votesFor ?peerC .
+          FILTER(?peer!=?sa && ?peer!=?sb)
+          ?peerC :inVoting ?voting ; :fromNomination/:candidate ?peerTarget .
+        } GROUP BY ?a ?b ?voting ?same ?peerTarget
+        HAVING(COUNT(?peer) > 0)
+      }
+      BIND(?hands * ?hands AS ?squaredHands)
+    } GROUP BY ?a ?b ?voting ?same
+  }
+}
+GROUP BY ?a ?b
+HAVING(COUNT(?a) > 0 && COUNT(?b) > 0)
+ORDER BY DESC(?index) DESC(?n)

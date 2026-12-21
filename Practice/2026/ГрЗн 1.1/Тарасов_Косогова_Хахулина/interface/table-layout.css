@@ -1,0 +1,62 @@
+/* Same table geometry and seat styles in Состав and Разбор игры. */
+.table-layout { background: #15191e; position: relative; }
+.table-layout .player,
+.table-layout .judge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0;
+  min-height: 0;
+  box-shadow: none;
+  transition: outline-color .15s, opacity .15s;
+}
+.table-layout .player {
+  appearance: none;
+  width: 78px;
+  height: 78px;
+  z-index: 2;
+  font: 700 19px "DM Mono", ui-monospace, monospace;
+}
+.table-layout .player.occupied {
+  border: 2px solid var(--seat-outline, #67716d) !important;
+  color: var(--seat-ink, #171c1d);
+  background: var(--seat-fill, #b8c8b0);
+}
+.table-layout .player.vacant {
+  border: 1.5px solid #58616b !important;
+  background: transparent !important;
+  color: #a0aab3;
+}
+.table-layout .player.occupied:hover,
+.table-layout .player[aria-pressed="true"],
+.table-layout .player:focus-visible {
+  outline: 2px solid #e4e8dc;
+  outline-offset: 3px;
+  z-index: 5;
+}
+.table-layout button.player:hover:not(:disabled),
+.table-layout button.player:active:not(:disabled) { transform: translate(-50%, -50%); }
+.table-layout .seatno {
+  position: static;
+  background: none;
+  color: inherit;
+  width: auto;
+  height: auto;
+  padding: 0;
+  font: inherit;
+}
+.table-layout .judge {
+  width: 68px;
+  height: 68px;
+  background: #34303d;
+  border: 2px solid #9c8da8;
+  color: #e8dcea;
+  font: 9px "DM Mono", ui-monospace, monospace;
+  letter-spacing: .08em;
+  pointer-events: none;
+}
+.table-layout[data-compact] .player { width: 54px; height: 54px; font-size: 14px; }
+.table-layout[data-compact] .judge { width: 48px; height: 48px; font-size: 7px; }

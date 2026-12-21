@@ -1,0 +1,34 @@
+PREFIX : <http://example.org/polemica/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?a ?b (COUNT(*) AS ?n)
+       (SUM(?observed) AS ?O) (SUM(?expected) AS ?E)
+       ((SUM(?observed)+2.0)/(SUM(?expected)+2.0) AS ?index) WHERE {
+  {
+    SELECT ?a ?b ?voting ?observed
+      (SUM(?peerHit)*1.0/COUNT(DISTINCT ?peer) AS ?expected) WHERE {
+      ?sa :player ?a ; :inGame ?game ; :votesFor ?ownC ;
+        rdf:type/rdfs:subClassOf* :BlackSeat .
+      ?sb :player ?b ; :inGame ?game ; rdf:type/rdfs:subClassOf* :RedSeat .
+      FILTER(?a != ?b)
+      ?ownC :inVoting ?voting .
+      ?candidateB :inVoting ?voting ; :fromNomination/:candidate ?sb .
+      {
+    SELECT ?voting (COUNT(DISTINCT ?v) AS ?N) WHERE {
+      ?c0 :inVoting ?voting . ?v :votesFor ?c0 .
+    } GROUP BY ?voting
+  }
+      ?day :hasVoting ?voting ; :number ?dayNumber .
+      FILTER(?N != 10 || ?dayNumber != 1)
+      BIND(IF(EXISTS { ?sa :votesFor ?candidateB },1,0) AS ?observed)
+      ?peer :inGame ?game ; :votesFor ?peerC .
+      FILTER(?peer != ?sa && ?peer != ?sb)
+      ?peerC :inVoting ?voting ; :fromNomination/:candidate ?peerTarget .
+      BIND(IF(?peerTarget=?sb,1,0) AS ?peerHit)
+    } GROUP BY ?a ?b ?voting ?observed
+  }
+}
+GROUP BY ?a ?b
+HAVING(COUNT(?a) > 0 && COUNT(?b) > 0)
+ORDER BY DESC(?index) DESC(?n)

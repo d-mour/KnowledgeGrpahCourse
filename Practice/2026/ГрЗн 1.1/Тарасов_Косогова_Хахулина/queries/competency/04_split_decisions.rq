@@ -1,0 +1,102 @@
+PREFIX : <http://example.org/polemica/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?player (COUNT(*) AS ?decisions)
+       (COUNT(DISTINCT ?tiedRound) AS ?splitRounds)
+       (SUM(1 - ?isLift) AS ?hands) (SUM(?isLift) AS ?liftAnswers)
+       (SUM(?score) AS ?points) (AVG(?score) AS ?meanScore) WHERE {
+  ?seat :player ?player ; rdf:type/rdfs:subClassOf* :RedSeat .
+  {
+    ?game :hasPhase ?day .
+    ?day :hasVoting ?tiedRound .
+    ?seat :inGame ?game ; :votesFor ?candidate .
+    ?candidate :inVoting ?tiedRound .
+    {
+      SELECT ?tiedRound (COUNT(DISTINCT ?leader) AS ?leaders) (SUM(?isBlack) AS
+        ?blackLeaders) (MAX(?hands) AS ?leaderHands) WHERE {
+        {
+          SELECT ?tiedRound ?leader (COUNT(DISTINCT ?voter) AS ?hands) WHERE {
+            ?leader :inVoting ?tiedRound .
+            OPTIONAL { ?voter :votesFor ?leader }
+          } GROUP BY ?tiedRound ?leader
+        }
+        {
+          SELECT ?tiedRound (MAX(?h) AS ?maximum) WHERE {
+            {
+              SELECT ?tiedRound ?entry (COUNT(DISTINCT ?voter) AS ?h) WHERE {
+                ?entry :inVoting ?tiedRound .
+                OPTIONAL { ?voter :votesFor ?entry }
+              } GROUP BY ?tiedRound ?entry
+            }
+          } GROUP BY ?tiedRound
+        }
+        FILTER(?hands = ?maximum && ?maximum > 0)
+        ?leader :fromNomination/:candidate ?leaderSeat .
+        BIND(IF(EXISTS { ?leaderSeat rdf:type/rdfs:subClassOf* :BlackSeat }, 1, 0)
+             AS ?isBlack)
+      } GROUP BY ?tiedRound
+    }
+    FILTER(?leaders > 1)
+    {
+      SELECT ?tiedRound ?candidate (COUNT(DISTINCT ?voter) AS ?candidateHands)
+        WHERE {
+        ?candidate :inVoting ?tiedRound .
+        OPTIONAL { ?voter :votesFor ?candidate }
+      } GROUP BY ?tiedRound ?candidate
+    }
+    BIND(IF(?candidateHands = ?leaderHands, ?blackLeaders / ?leaders, 0) AS ?score)
+    BIND(0 AS ?isLift)
+  } UNION {
+    ?seat :inGame ?game ; ?answer ?lift .
+    VALUES (?answer ?isYes) { (:liftYes 1) (:liftNo 0) }
+    {
+      SELECT ?game ?lift ?tiedRound
+             (COUNT(DISTINCT ?liveSeat) AS ?alive)
+             (COUNT(DISTINCT ?liveBlack) AS ?blackAlive)
+             (COUNT(DISTINCT ?target) AS ?targets)
+             (COUNT(DISTINCT ?targetBlack) AS ?blackTargets) WHERE {
+        ?game :hasPhase ?day .
+        ?day :hasLift ?lift .
+        ?day :hasVoting ?tiedRound .
+        ?tiedRound :round ?lastNumber .
+        FILTER NOT EXISTS {
+          ?day :hasVoting ?later . ?later :round ?laterNumber .
+          FILTER(?laterNumber > ?lastNumber)
+        }
+        ?entry :inVoting ?tiedRound .
+        ?liveSeat :inGame ?game ; :votesFor ?entry .
+        ?lift :concerns ?target .
+        ?target :inGame ?game .
+        FILTER NOT EXISTS {
+          ?exit :inPhase ?day ; rdf:type/rdfs:subClassOf* :Removed .
+        }
+        FILTER NOT EXISTS {
+          ?lift :concerns ?missing .
+          FILTER NOT EXISTS {
+            ?missing :votesFor ?lastEntry . ?lastEntry :inVoting ?tiedRound .
+          }
+        }
+        OPTIONAL {
+          ?liveSeat rdf:type/rdfs:subClassOf* :BlackSeat .
+          BIND(?liveSeat AS ?liveBlack)
+        }
+        OPTIONAL {
+          ?target rdf:type/rdfs:subClassOf* :BlackSeat .
+          BIND(?target AS ?targetBlack)
+        }
+      } GROUP BY ?game ?lift ?tiedRound
+    }
+    ?seat :votesFor ?ownEntry .
+    ?ownEntry :inVoting ?tiedRound .
+    FILTER(?targets > 1 && ?alive > ?targets && ?blackAlive > 0)
+    BIND(?blackAlive - ?blackTargets AS ?remainingBlack)
+    BIND((?alive - ?blackAlive) - (?targets - ?blackTargets) AS ?remainingRed)
+    BIND(IF(?remainingBlack = 0, 1,
+            IF(?remainingBlack >= ?remainingRed, 0, ?blackTargets / ?targets)) AS
+              ?q)
+    BIND(IF(?isYes = 1, ?q, 1 - ?q) AS ?score)
+    BIND(1 AS ?isLift)
+  }
+}
+GROUP BY ?player
+ORDER BY DESC(?meanScore) DESC(?decisions)

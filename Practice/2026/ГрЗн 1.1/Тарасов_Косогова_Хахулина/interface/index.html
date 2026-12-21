@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Стол · рассадка и связи</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="table-layout.css">
+</head>
+<body>
+  <header><span class="brand">● <span>СТОЛ</span></span><span class="topnote">Учебные протоколы</span></header>
+  <main>
+    <section class="intro">
+      <h1>Кто <em>за столом.</em></h1>
+      <p>Выбери рассадку и посмотри, кто может голосовать за одного кандидата.</p>
+    </section>
+    <section class="workspace">
+      <div class="controls">
+        <label for="party">Протокол</label>
+        <select id="party"></select>
+        <label for="layer">Связи на столе</label>
+        <select id="layer">
+          <option value="pairs">Сходство голосов · DistMult</option>
+          <option value="votes">Голоса из протокола</option>
+        </select>
+        <div id="turnControl" hidden>
+          <label for="turn">Тур голосования</label>
+          <select id="turn"></select>
+        </div>
+        <div class="listhead">Места за столом</div>
+        <div class="selected" id="roster"></div>
+      </div>
+      <div class="result">
+        <div class="resulthead"><h2>Рассадка и связи</h2></div>
+        <div id="canvas" class="canvas table-layout"></div>
+        <div id="ballots" class="edgeList"></div>
+        <p id="status" class="source" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+PREFIX : <http://example.org/polemica/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?player ?team (COUNT(*) AS ?votes)
+       (SUM(?targetBlack) AS ?votesInBlack)
+       (AVG(?targetBlack) AS ?blackShare)
+       (AVG(?withMajority) AS ?majorityShare)
+       (COUNT(DISTINCT ?game) AS ?games)
+       (COUNT(DISTINCT ?nominatedGame) AS ?gamesWithNomination)
+       (COUNT(DISTINCT ?nominatedGame)*1.0/COUNT(DISTINCT ?game) AS
+         ?nominationShare) WHERE {
+  ?game :hasPhase ?day . ?day :hasVoting ?voting ; :number ?dayNumber .
+  ?voting :round 1 .
+  {
+    SELECT ?voting (COUNT(DISTINCT ?v) AS ?N) WHERE {
+      ?c0 :inVoting ?voting . ?v :votesFor ?c0 .
+    } GROUP BY ?voting
+  }
+  FILTER(?N = 9 || (?N = 10 && ?dayNumber = 2))
+  ?seat :player ?player ; :inGame ?game ; :votesFor ?c ;
+    rdf:type/rdfs:subClassOf* ?team .
+  VALUES ?team { :RedSeat :BlackSeat }
+  ?c :inVoting ?voting ; :fromNomination/:candidate ?target .
+  BIND(IF(EXISTS { ?target rdf:type/rdfs:subClassOf* :BlackSeat },1,0) AS
+    ?targetBlack)
+  {
+    SELECT ?voting ?c (COUNT(DISTINCT ?v) AS ?hands) WHERE {
+      ?c :inVoting ?voting . OPTIONAL { ?v :votesFor ?c }
+    } GROUP BY ?voting ?c
+  }
+  {
+    SELECT ?voting (MAX(?h) AS ?maximum) WHERE {
+      {
+        SELECT ?voting ?otherC (COUNT(DISTINCT ?v) AS ?h) WHERE {
+          ?otherC :inVoting ?voting . OPTIONAL { ?v :votesFor ?otherC }
+        } GROUP BY ?voting ?otherC
+      }
+    } GROUP BY ?voting
+  }
+  BIND(IF(?hands=?maximum,1,0) AS ?withMajority)
+  OPTIONAL {
+    { SELECT DISTINCT ?day ?seat WHERE {
+        ?day :hasNomination ?n . ?n :nominatedBy ?seat .
+      }
+    }
+    ?seat :inGame ?nominatedGame .
+  }
+}
+GROUP BY ?player ?team
+ORDER BY ?player ?team

@@ -1,0 +1,21 @@
+PREFIX : <http://example.org/polemica/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?player (COUNT(*) AS ?criticalVotes)
+       (SUM(?mistake) AS ?redVotes) (AVG(?mistake) AS ?errorRate) WHERE {
+  {
+    SELECT ?voting (COUNT(DISTINCT ?v) AS ?N)
+      (COUNT(DISTINCT ?red) AS ?R) (COUNT(DISTINCT ?black) AS ?B) WHERE {
+      ?c0 :inVoting ?voting . ?v :votesFor ?c0 .
+      OPTIONAL { ?v rdf:type/rdfs:subClassOf* :RedSeat . BIND(?v AS ?red) }
+      OPTIONAL { ?v rdf:type/rdfs:subClassOf* :BlackSeat . BIND(?v AS ?black) }
+    } GROUP BY ?voting
+  }
+  FILTER(?N = ?R + ?B && ?B > 0 && ?R = ?B + 1)
+  ?seat :player ?player ; :votesFor ?c ; rdf:type/rdfs:subClassOf* :RedSeat .
+  ?c :inVoting ?voting ; :fromNomination/:candidate ?target .
+  BIND(IF(EXISTS { ?target rdf:type/rdfs:subClassOf* :RedSeat },1,0) AS ?mistake)
+}
+GROUP BY ?player
+ORDER BY DESC(?errorRate) DESC(?criticalVotes)

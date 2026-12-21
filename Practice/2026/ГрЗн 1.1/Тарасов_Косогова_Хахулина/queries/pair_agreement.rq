@@ -1,0 +1,14 @@
+PREFIX p: <http://example.org/polemica/>
+
+SELECT DISTINCT ?game ?day ?round ?a ?b ?same WHERE {
+  ?game p:hasPhase ?phase .
+  ?phase a p:Day ; p:number ?day ; p:hasVoting ?voting .
+  ?voting p:round ?round .
+  ?left p:inGame ?game ; p:player ?a ; p:votesFor ?leftChoice .
+  ?right p:inGame ?game ; p:player ?b ; p:votesFor ?rightChoice .
+  ?leftChoice p:inVoting ?voting .
+  ?rightChoice p:inVoting ?voting .
+  FILTER(STR(?a) < STR(?b))
+  BIND(IF(?leftChoice = ?rightChoice, 1, 0) AS ?same)
+}
+ORDER BY ?game ?day ?round ?a ?b
