@@ -1,0 +1,18 @@
+# Какие механики, цели и условия применения указаны для каждого размеченного эффекта основных умений Кармы?
+
+PREFIX lol: <https://example.org/lol-ontology#>
+
+SELECT ?slot ?abilityName ?effect ?mechanicName ?targetName ?condition
+WHERE {
+  lol:Karma a lol:Champion ;
+            lol:hasAbility ?ability .
+  ?ability lol:slot ?slot ;
+           lol:name ?abilityName ;
+           lol:hasEffect ?effect .
+  ?effect lol:hasMechanic ?mechanic ;
+          lol:hasTargetType ?target ;
+          lol:conditionText ?condition .
+  ?mechanic lol:name ?mechanicName .
+  ?target lol:name ?targetName .
+}
+ORDER BY ?slot ?effect

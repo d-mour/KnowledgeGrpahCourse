@@ -1,0 +1,16 @@
+# Какие умения одного чемпиона имеют эффекты и для него самого, и для противника, и какие механики указаны для этих целей?
+
+PREFIX lol: <https://example.org/lol-ontology#>
+
+SELECT DISTINCT ?champion ?ability ?selfMechanic ?enemyMechanic
+WHERE {
+  ?champion a lol:Champion ;
+            lol:hasAbility ?ability .
+  ?selfEffect lol:effectOf ?ability ;
+              lol:hasTargetType lol:Self ;
+              lol:hasMechanic ?selfMechanic .
+  ?enemyEffect lol:effectOf ?ability ;
+               lol:hasTargetType lol:Enemy ;
+               lol:hasMechanic ?enemyMechanic .
+}
+ORDER BY ?champion ?ability ?selfMechanic ?enemyMechanic

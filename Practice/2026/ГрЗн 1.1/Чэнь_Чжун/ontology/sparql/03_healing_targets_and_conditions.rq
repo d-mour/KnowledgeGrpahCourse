@@ -1,0 +1,18 @@
+# Какие условия указаны для размеченных эффектов лечения с учётом того, кто является целью каждого эффекта?
+
+PREFIX lol: <https://example.org/lol-ontology#>
+
+SELECT ?champion ?championName ?ability ?slot ?abilityName ?target ?condition
+WHERE {
+  VALUES ?target { lol:Self lol:Ally }
+  ?champion a lol:Champion ;
+            lol:name ?championName ;
+            lol:hasAbility ?ability .
+  ?ability lol:slot ?slot ;
+           lol:name ?abilityName ;
+           lol:hasEffect ?effect .
+  ?effect lol:hasMechanic lol:Heal ;
+          lol:hasTargetType ?target ;
+          lol:conditionText ?condition .
+}
+ORDER BY ?champion ?slot ?target
