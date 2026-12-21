@@ -1,0 +1,21 @@
+# CQ3. Как выглядит цепочка переходов (перепродаж) одного игрока?
+# Цепочка обходится путём tkg:следующийПереход* от первого перехода — длина пути заранее
+# неизвестна. В Protégé то же самое даёт транзитивное свойство tkg:предшествует.
+PREFIX tkg:  <http://example.org/transfer-kg/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?date ?from ?to ?kind ?feeEur
+WHERE {
+  ?player a tkg:Игрок ; rdfs:label "Romelu Lukaku" .
+  ?first tkg:игрокПерехода ?player .
+  FILTER NOT EXISTS { ?earlier tkg:следующийПереход ?first }
+  ?first tkg:следующийПереход* ?move .
+  ?move tkg:датаПерехода ?date ; a ?type .
+  VALUES ?type { tkg:ПлатныйПереход tkg:БесплатныйПереход tkg:ПереходБезСуммы tkg:Аренда tkg:ВозвратИзАренды }
+  ?type rdfs:label ?kind .
+  OPTIONAL { ?move tkg:изКлуба/rdfs:label ?fromClub }
+  ?move tkg:вКлуб/rdfs:label ?to .
+  OPTIONAL { ?move tkg:суммаЕвро ?feeEur }
+  BIND (COALESCE(?fromClub, "без клуба") AS ?from)
+}
+ORDER BY ?date

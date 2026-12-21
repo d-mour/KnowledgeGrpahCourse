@@ -1,0 +1,44 @@
+{
+  "graph_sha256": "fbcde03efc87a81a52a9d3e36145484d1abc90b3eac254e1b126932f8787d167",
+  "date_cutoff": "2023-07-01",
+  "source_snapshot": "2026-07-06",
+  "clean_events": 41320,
+  "early_events": 29037,
+  "late_events": 12283,
+  "excluded": {
+    "ambiguous": 9,
+    "after_snapshot": 3
+  },
+  "seed": 42,
+  "early_triples": 58054,
+  "kge_train": 49346,
+  "kge_validation": 8708,
+  "entities_in_each_kge_partition": 10177,
+  "clustering_players": 5578,
+  "clustering_ari": -0.0013851912124646108,
+  "classification_warm_rows": 10854,
+  "classification_gain_vs_majority_pp": -3.6310347634942675,
+  "classification_gain_vs_one_hot_pp": -7.555157534804202,
+  "link_test": {
+    "period_start": "2023-07-01",
+    "subset": "all_late_events",
+    "candidate_clubs": 4734,
+    "ranks": 12283,
+    "MR": 1677.681022551494,
+    "MRR": 0.16407006131483493,
+    "Hits@1": 0.1225270699340552,
+    "Hits@3": 0.19563624521696654,
+    "Hits@10": 0.2171293657901164
+  },
+  "link_novel_known_pairs": {
+    "period_start": "2023-07-01",
+    "subset": "novel_known_pairs",
+    "candidate_clubs": 4449,
+    "ranks": 7640,
+    "MR": 1823.253664921466,
+    "MRR": 0.02715810972240072,
+    "Hits@1": 0.008246073298429319,
+    "Hits@3": 0.03337696335078534,
+    "Hits@10": 0.05654450261780105
+  }
+}

@@ -1,0 +1,86 @@
+Загружено 568267 триплетов за 51 с
+
+== 1. Какие клубы устойчиво продают игроков конкретной команде? (6 строк, 7.9 с)
+seller | club | transfers | seasons | loans | totalFeeEur
+Brighton_Hove_Albion_1237 | Brighton & Hove Albion | 5 | 3 | 1 | 268000000.000
+Leicester_City_1003 | Leicester City | 4 | 4 | 0 | 201800000.000
+AS_Monaco_162 | AS Monaco | 4 | 4 | 1 | 130000000.000
+Real_Madrid_418 | Real Madrid | 3 | 3 | 1 | 111000000.000
+Atlético_de_Madrid_13 | Atlético de Madrid | 3 | 3 | 2 | 68000000.000
+FC_Barcelona_131 | FC Barcelona | 3 | 3 | 0 | 45000000.000
+
+== 2. Какие клубы выступают донорами для ведущих клубов Европы? (25 строк, 7.8 с)
+donor | club | league | players | topClubs | incomeEur
+Ajax_Amsterdam_610 | Ajax Amsterdam | Eredivisie (Netherlands) | 50 | 36 | 967850000.000
+Fußballclub_Red_Bull_Salzburg_409 | Fußballclub Red Bull Salzburg | Bundesliga (Austria) | 46 | 27 | 504940000.000
+SL_Benfica_294 | SL Benfica | Liga Portugal (Portugal) | 41 | 35 | 1011260000.000
+FC_Porto_720 | FC Porto | Liga Portugal (Portugal) | 40 | 29 | 674750000.000
+PSV_Eindhoven_383 | PSV Eindhoven | Eredivisie (Netherlands) | 37 | 33 | 497700000.000
+Sporting_CP_336 | Sporting CP | Liga Portugal (Portugal) | 35 | 29 | 732990000.000
+Club_Brugge_KV_2282 | Club Brugge KV | Jupiler Pro League (Belgium) | 28 | 24 | 364350000.000
+KRC_Genk_1184 | KRC Genk | Jupiler Pro League (Belgium) | 28 | 25 | 308010000.000
+FC_Basel_1893_26 | FC Basel 1893 | Super League (Switzerland) | 26 | 23 | 272900000.000
+AZ_Alkmaar_1090 | AZ Alkmaar | Eredivisie (Netherlands) | 26 | 24 | 250700000.000
+
+== 3. Как выглядит цепочка переходов (перепродаж) одного игрока? (8 строк, 18.9 с)
+date | from | to | kind | feeEur
+2017-07-10T00:00:00 | Everton FC | Manchester United | Платный переход | 84700000.000
+2019-08-08T00:00:00 | Manchester United | Inter Milan | Платный переход | 74000000.000
+2021-08-12T00:00:00 | Inter Milan | Chelsea FC | Платный переход | 113000000.000
+2022-07-01T00:00:00 | Chelsea FC | Inter Milan | Аренда | 7860000.0
+2023-06-30T00:00:00 | Inter Milan | Chelsea FC | Возврат из аренды | 0.000
+2023-08-30T00:00:00 | Chelsea FC | Associazione Sportiva Roma | Аренда | 5800000.0
+2024-06-30T00:00:00 | Associazione Sportiva Roma | Chelsea FC | Возврат из аренды | 0.000
+2024-08-29T00:00:00 | Chelsea FC | SSC Napoli | Платный переход | 30700000.000
+
+== 4. Через какие клубы идёт путь игрока из периферийной лиги в топ-5? (25 строк, 26.9 с)
+transit | club | league | players | example
+Fußballclub_Red_Bull_Salzburg_409 | Fußballclub Red Bull Salzburg | Bundesliga (Austria) | 27 | Amadou Haidara
+Ajax_Amsterdam_610 | Ajax Amsterdam | Eredivisie (Netherlands) | 10 | Raúl Moro
+FC_Empoli_749 | FC Empoli | Serie B (Italy) | 10 | Alberto Grassi
+FC_Metz_347 | FC Metz | Ligue 2 (France) | 9 | Moussa Niakhaté
+Granada_CF_16795 | Granada CF | LaLiga2 (Spain) | 9 | André Ferreira
+Levante_UD_3368 | Levante UD | LaLiga2 (Spain) | 9 | Dani Cárdenas
+Club_Atlético_River_Plate_209 | Club Atlético River Plate | Professional Football League (Argentina) | 8 | Lucas Alario
+Sheffield_United_350 | Sheffield United | Championship (England) | 8 | Vini Souza
+FC_Crotone_4083 | FC Crotone | Serie B (Italy) | 8 | Ante Budimir
+Burnley_FC_1132 | Burnley FC | Championship (England) | 8 | Anass Zaroury
+
+== 5. Какие клубы больше всего зарабатывают на перепродаже игроков? (20 строк, 4.9 с)
+club | name | resales | profitEur | bestDealEur
+Borussia_Dortmund_16 | Borussia Dortmund | 14 | 316760000.000 | 113000000.000
+RB_Leipzig_23826 | RB Leipzig | 19 | 297870000.000 | 53200000.000
+LOSC_Lille_1082 | LOSC Lille | 18 | 291000000.000 | 62000000.000
+Ajax_Amsterdam_610 | Ajax Amsterdam | 21 | 258070000.000 | 79250000.000
+AFC_Bournemouth_989 | AFC Bournemouth | 10 | 241620000.000 | 61750000.000
+AS_Monaco_162 | AS Monaco | 19 | 227920000.000 | 68000000.000
+Eintracht_Frankfurt_24 | Eintracht Frankfurt | 19 | 216360000.000 | 63500000.000
+SL_Benfica_294 | SL Benfica | 16 | 210850000.000 | 76750000.000
+Brentford_FC_1148 | Brentford FC | 10 | 209490000.000 | 68500000.000
+VfB_Stuttgart_79 | VfB Stuttgart | 21 | 208310000.000 | 30000000.000
+
+== 6. Из каких стран клубы топ-5 покупают больше всего игроков и сколько на это тратят? (20 строк, 8.9 с)
+country | name | players | spentEur | maxFeeEur
+Portugal | Portugal | 178 | 2796909000.000 | 127200000.000
+England | England | 245 | 2434357000.000 | 62100000.000
+Netherlands | Netherlands | 199 | 2201985000.000 | 95000000.000
+Belgium | Belgium | 188 | 1543790000.000 | 37500000.000
+Brazil | Brazil | 117 | 1236480000.000 | 45000000.000
+Austria | Austria | 88 | 653370000.000 | 36000000.000
+Argentina | Argentina | 84 | 592740000.000 | 45000000.000
+Germany | Germany | 180 | 548555000.000 | 35000000.000
+France | France | 196 | 543410000.000 | 25000000.000
+Switzerland | Switzerland | 89 | 512290000.000 | 26500000.000
+
+== 7. Какие клубы топ-5 чаще всего отдают игроков в аренду и куда — в топ-5 или ниже? (20 строк, 5.8 с)
+club | name | loans | players | loansInsideTop5 | loansOutsideTop5 | returnedBack
+Inter_Milan_46 | Inter Milan | 147 | 57 | 68 | 79 | 143
+Chelsea_FC_631 | Chelsea FC | 135 | 66 | 89 | 46 | 135
+Manchester_City_281 | Manchester City | 132 | 53 | 48 | 84 | 132
+Atalanta_BC_800 | Atalanta BC | 121 | 61 | 69 | 52 | 116
+Juventus_FC_506 | Juventus FC | 116 | 57 | 72 | 44 | 114
+ACF_Fiorentina_430 | ACF Fiorentina | 109 | 57 | 45 | 64 | 107
+Associazione_Sportiva_Roma_12 | Associazione Sportiva Roma | 106 | 56 | 59 | 47 | 106
+SSC_Napoli_6195 | SSC Napoli | 103 | 41 | 58 | 45 | 101
+Udinese_Calcio_410 | Udinese Calcio | 102 | 57 | 22 | 80 | 102
+Genoa_CFC_252 | Genoa CFC | 93 | 54 | 17 | 76 | 93

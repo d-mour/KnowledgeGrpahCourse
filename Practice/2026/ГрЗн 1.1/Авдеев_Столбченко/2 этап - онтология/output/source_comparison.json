@@ -1,0 +1,38 @@
+{
+  "stats": {
+    "ambiguous_keys": 974,
+    "tm_transfers": 175165,
+    "matched": 106430,
+    "typed_compared": 68235,
+    "typed_agree": 66311,
+    "fee_added_by_kaggle": 1498,
+    "kaggle_transfers_total": 3469314,
+    "kaggle_rows_for_tm_players": 108746
+  },
+  "match_rate": 0.6076,
+  "heuristic_accuracy_on_typed": 0.9718,
+  "confusion_ours_vs_kaggle": {
+    "ПереходБезСуммы | Unknown": 34239,
+    "БесплатныйПереход | Not loan": 22073,
+    "Аренда | Loan": 21695,
+    "ПлатныйПереход | Not loan": 12791,
+    "ВозвратИзАренды | End of loan": 9657,
+    "не переход | Unknown": 2162,
+    "Аренда | Unknown": 623,
+    "Аренда | Not loan": 563,
+    "БесплатныйПереход | Unknown": 508,
+    "ВозвратИзАренды | Not loan": 458,
+    "ВозвратИзАренды | Unknown": 434,
+    "БесплатныйПереход | Loan": 385,
+    "ПлатныйПереход | Unknown": 229,
+    "ВозвратИзАренды | Loan": 229,
+    "БесплатныйПереход | End of loan": 189,
+    "ПереходБезСуммы | Not loan": 95,
+    "не переход | Not loan": 49,
+    "Аренда | End of loan": 34,
+    "ПереходБезСуммы | Loan": 9,
+    "не переход | Loan": 4,
+    "ПлатныйПереход | Loan": 3,
+    "не переход | End of loan": 1
+  }
+}

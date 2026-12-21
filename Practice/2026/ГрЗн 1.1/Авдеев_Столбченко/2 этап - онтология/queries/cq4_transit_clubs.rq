@@ -1,0 +1,33 @@
+# CQ4. Через какие клубы идёт путь игрока из периферийной лиги в топ-5?
+#  * периферия — клуб, который в сезоне перехода не играл в высшем дивизионе (tkg:ВысшийДивизион)
+#    или про лигу которого ничего не известно;
+#  * транзитный клуб — клуб вне топ-5, из которого игрок перешёл в клуб топ-5, а раньше
+#    (через любое число шагов, tkg:следующийПереход+) пришёл в него из периферии.
+PREFIX tkg:  <http://example.org/transfer-kg/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?transit (SAMPLE(?transitName) AS ?club) (SAMPLE(?leagueName) AS ?league)
+       (COUNT(DISTINCT ?player) AS ?players)
+       (SAMPLE(?playerName) AS ?example)
+WHERE {
+  VALUES ?type { tkg:ПлатныйПереход tkg:БесплатныйПереход tkg:ПереходБезСуммы tkg:Аренда }
+  ?toTop a ?type ;
+         tkg:игрокПерехода ?player ;
+         tkg:изКлуба       ?transit ;
+         tkg:лигаПолучателя/a tkg:ЛигаТоп5 .
+  FILTER NOT EXISTS { ?toTop tkg:лигаИсточника/a tkg:ЛигаТоп5 }
+  FILTER NOT EXISTS { ?transit a tkg:РезервнаяКоманда }
+
+  ?arrival tkg:следующийПереход+ ?toTop ;
+           tkg:вКлуб   ?transit ;
+           tkg:изКлуба ?origin .
+  FILTER NOT EXISTS { ?arrival tkg:лигаИсточника/a tkg:ВысшийДивизион }
+  FILTER NOT EXISTS { ?origin a tkg:РезервнаяКоманда }
+
+  ?transit rdfs:label ?transitName .
+  ?player rdfs:label ?playerName .
+  OPTIONAL { ?toTop tkg:лигаИсточника/rdfs:label ?leagueName }
+}
+GROUP BY ?transit
+ORDER BY DESC(?players)
+LIMIT 25

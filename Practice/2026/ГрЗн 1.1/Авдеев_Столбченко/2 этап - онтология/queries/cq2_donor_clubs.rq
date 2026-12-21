@@ -1,0 +1,28 @@
+# CQ2. Какие клубы выступают донорами для ведущих клубов Европы?
+# Донор: клуб, который продал (постоянный переход, без аренд) не меньше 5 разных игроков
+# в клубы, игравшие в сезоне перехода в лиге топ-5, и сам в том сезоне в топ-5 не играл.
+PREFIX tkg:  <http://example.org/transfer-kg/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?donor (SAMPLE(?donorName) AS ?club) (SAMPLE(?leagueName) AS ?league)
+       (COUNT(DISTINCT ?player) AS ?players)
+       (COUNT(DISTINCT ?buyer) AS ?topClubs)
+       (SUM(?fee) AS ?incomeEur)
+WHERE {
+  VALUES ?type { tkg:ПлатныйПереход tkg:БесплатныйПереход tkg:ПереходБезСуммы }
+  ?move a ?type ;
+        tkg:игрокПерехода ?player ;
+        tkg:изКлуба       ?donor ;
+        tkg:вКлуб         ?buyer ;
+        tkg:лигаПолучателя/a tkg:ЛигаТоп5 .
+  FILTER NOT EXISTS { ?move tkg:лигаИсточника/a tkg:ЛигаТоп5 }
+  FILTER NOT EXISTS { ?donor a tkg:РезервнаяКоманда }
+  ?donor rdfs:label ?donorName .
+  OPTIONAL { ?move tkg:лигаИсточника/rdfs:label ?leagueName }
+  OPTIONAL { ?move tkg:суммаЕвро ?f }
+  BIND (COALESCE(?f, 0) AS ?fee)
+}
+GROUP BY ?donor
+HAVING (COUNT(DISTINCT ?player) >= 5)
+ORDER BY DESC(?players) DESC(?incomeEur)
+LIMIT 25

@@ -1,0 +1,260 @@
+@prefix tkg:  <http://example.org/transfer-kg/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+#  Онтология футбольного трансферного рынка, версия 1.0
+#################################################################
+
+<http://example.org/transfer-kg/ontology>
+    a owl:Ontology ;
+    rdfs:label "Онтология футбольного трансферного рынка"@ru ;
+    owl:versionInfo "1.0" ;
+    rdfs:comment """Игроки, клубы, турниры, страны, сезоны и переходы игроков между клубами.
+Переход — отдельный объект (N-арная связь): игрок, клуб-источник, клуб-получатель, сезон,
+лиги обоих клубов в этом сезоне, дата, сумма. Авторы: Столбченко И. В., Авдеев В. А.
+Источники данных: transfermarkt-datasets (dcaribou) и Soccer Player Transfer Dataset (Kaggle, otaviofbrito)."""@ru .
+
+#################################################################
+#  Классы
+#################################################################
+
+tkg:Игрок a owl:Class ;
+    rdfs:label "Игрок"@ru ;
+    rdfs:comment "Футболист с профилем на Transfermarkt."@ru .
+
+tkg:Клуб a owl:Class ;
+    rdfs:label "Клуб"@ru ;
+    rdfs:comment "Футбольный клуб или его команда."@ru .
+
+tkg:РезервнаяКоманда a owl:Class ;
+    rdfs:subClassOf tkg:Клуб ;
+    rdfs:label "Резервная команда"@ru ;
+    rdfs:comment """Вторая или молодёжная команда клуба (Benfica B, Ajax U21). Переход из неё в основу
+не является сделкой на рынке, поэтому в вопросах проекта такие команды исключаются."""@ru .
+
+tkg:КлубТоп5 a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( tkg:Клуб
+                             [ a owl:Restriction ; owl:onProperty tkg:выступаетВ ; owl:someValuesFrom tkg:ЛигаТоп5 ] )
+    ] ;
+    rdfs:label "Клуб топ-5"@ru ;
+    rdfs:comment "Выводимый класс: клуб, который выступает в одной из лиг топ-5. Вручную не присваивается — его выводит ризонер."@ru .
+
+tkg:Турнир a owl:Class ;
+    rdfs:label "Турнир"@ru ;
+    rdfs:comment "Лига или другой турнир, в котором клуб играет в течение сезона."@ru .
+
+tkg:ВысшийДивизион a owl:Class ;
+    rdfs:subClassOf tkg:Турнир ;
+    rdfs:label "Высший дивизион"@ru ;
+    rdfs:comment "Высшая лига страны (Премьер-лига, Эредивизи, Эллитсериен…). Клуб вне высших дивизионов — «периферия» в вопросе CQ4."@ru .
+
+tkg:ЛигаТоп5 a owl:Class ;
+    rdfs:subClassOf tkg:ВысшийДивизион ;
+    rdfs:label "Лига топ-5"@ru ;
+    rdfs:comment "Премьер-лига, Ла Лига, Серия А, Бундеслига, Лига 1."@ru .
+
+tkg:Страна a owl:Class ;
+    rdfs:label "Страна"@ru .
+
+tkg:Сезон a owl:Class ;
+    rdfs:label "Сезон"@ru ;
+    rdfs:comment "Футбольный сезон, например 2023/24 (с июля по июнь)."@ru .
+
+tkg:Переход a owl:Class ;
+    rdfs:label "Переход"@ru ;
+    rdfs:comment """Переход игрока из клуба в клуб — N-арная связь: игрок, клуб-источник, клуб-получатель,
+сезон, лиги обоих клубов в этом сезоне, дата и сумма. Каждый переход относится ровно к одному из пяти типов."""@ru ;
+    owl:disjointUnionOf ( tkg:ПлатныйПереход tkg:БесплатныйПереход tkg:Аренда tkg:ВозвратИзАренды tkg:ПереходБезСуммы ) .
+
+tkg:ПлатныйПереход a owl:Class ;
+    rdfs:subClassOf tkg:Переход ;
+    rdfs:label "Платный переход"@ru ;
+    rdfs:comment "Постоянный переход с известной суммой больше нуля."@ru .
+
+tkg:БесплатныйПереход a owl:Class ;
+    rdfs:subClassOf tkg:Переход ;
+    rdfs:label "Бесплатный переход"@ru ;
+    rdfs:comment "Постоянный переход без денег, в том числе подписание свободного агента."@ru .
+
+tkg:Аренда a owl:Class ;
+    rdfs:subClassOf tkg:Переход ;
+    rdfs:label "Аренда"@ru .
+
+tkg:ВозвратИзАренды a owl:Class ;
+    rdfs:subClassOf tkg:Переход ;
+    rdfs:label "Возврат из аренды"@ru ;
+    rdfs:comment "Не считается продажей и не учитывается при поиске клубов-доноров."@ru .
+
+tkg:ПереходБезСуммы a owl:Class ;
+    rdfs:subClassOf tkg:Переход ;
+    rdfs:label "Переход без суммы"@ru ;
+    rdfs:comment "Постоянный переход, сумма которого неизвестна."@ru .
+
+tkg:ПереходВТоп5 a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( tkg:Переход
+                             [ a owl:Restriction ; owl:onProperty tkg:лигаПолучателя ; owl:someValuesFrom tkg:ЛигаТоп5 ] )
+    ] ;
+    rdfs:label "Переход в топ-5"@ru ;
+    rdfs:comment "Выводимый класс: переход в клуб, который в этом сезоне играл в лиге топ-5."@ru .
+
+tkg:КрупныйТрансфер a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf ( tkg:ПлатныйПереход
+                             [ a owl:Restriction ; owl:onProperty tkg:суммаЕвро ;
+                               owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:decimal ;
+                                                    owl:withRestrictions ( [ xsd:minInclusive 50000000 ] ) ] ] )
+    ] ;
+    rdfs:label "Крупный трансфер"@ru ;
+    rdfs:comment "Выводимый класс: платный переход на сумму от €50 млн."@ru .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( tkg:Игрок tkg:Клуб tkg:Турнир tkg:Страна tkg:Сезон tkg:Переход ) .
+
+#################################################################
+#  Объектные свойства
+#################################################################
+
+tkg:игрокПерехода a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Переход ;
+    rdfs:range  tkg:Игрок ;
+    owl:inverseOf tkg:переходыИгрока ;
+    rdfs:label "игрок перехода"@ru .
+
+tkg:переходыИгрока a owl:ObjectProperty ;
+    rdfs:domain tkg:Игрок ;
+    rdfs:range  tkg:Переход ;
+    rdfs:label "переходы игрока"@ru .
+
+tkg:изКлуба a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Переход ;
+    rdfs:range  tkg:Клуб ;
+    rdfs:label "из клуба"@ru ;
+    rdfs:comment "Клуб-источник. Отсутствует, если игрок до перехода был без клуба."@ru .
+
+tkg:вКлуб a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Переход ;
+    rdfs:range  tkg:Клуб ;
+    rdfs:label "в клуб"@ru .
+
+tkg:вСезоне a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Переход ;
+    rdfs:range  tkg:Сезон ;
+    rdfs:label "в сезоне"@ru .
+
+tkg:лигаИсточника a owl:ObjectProperty ;
+    rdfs:domain tkg:Переход ;
+    rdfs:range  tkg:Турнир ;
+    rdfs:label "лига источника"@ru ;
+    rdfs:comment "Турнир, в котором клуб-источник играл в сезоне перехода (у клуба может быть несколько турниров)."@ru .
+
+tkg:лигаПолучателя a owl:ObjectProperty ;
+    rdfs:domain tkg:Переход ;
+    rdfs:range  tkg:Турнир ;
+    rdfs:label "лига получателя"@ru ;
+    rdfs:comment "Турнир, в котором клуб-получатель играл в сезоне перехода."@ru .
+
+tkg:следующийПереход a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf tkg:предшествует ;
+    owl:inverseOf tkg:предыдущийПереход ;
+    rdfs:domain tkg:Переход ;
+    rdfs:range  tkg:Переход ;
+    rdfs:label "следующий переход"@ru ;
+    rdfs:comment "Следующий по дате переход того же игрока."@ru .
+
+tkg:предыдущийПереход a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "предыдущий переход"@ru .
+
+tkg:предшествует a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain tkg:Переход ;
+    rdfs:range  tkg:Переход ;
+    rdfs:label "предшествует"@ru ;
+    rdfs:comment "Транзитивное свойство: в данных записан только «следующий переход», всю цепочку карьеры выводит ризонер."@ru .
+
+tkg:отправилИгрокаВ a owl:ObjectProperty ;
+    rdfs:domain tkg:Клуб ;
+    rdfs:range  tkg:Клуб ;
+    owl:propertyChainAxiom ( [ owl:inverseOf tkg:изКлуба ] tkg:вКлуб ) ;
+    rdfs:label "отправил игрока в"@ru ;
+    rdfs:comment "Цепочка свойств: если клуб X — источник перехода, а Y — его получатель, то X отправил игрока в Y."@ru .
+
+tkg:выступаетВ a owl:ObjectProperty ;
+    rdfs:domain tkg:Клуб ;
+    rdfs:range  tkg:Турнир ;
+    rdfs:label "выступает в"@ru ;
+    rdfs:comment "Лига клуба сейчас (на дату снимка данных). Лига в сезоне перехода — у самого перехода."@ru .
+
+tkg:вСтране a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Турнир ;
+    rdfs:range  tkg:Страна ;
+    rdfs:label "в стране"@ru .
+
+tkg:гражданство a owl:ObjectProperty ;
+    rdfs:domain tkg:Игрок ;
+    rdfs:range  tkg:Страна ;
+    rdfs:label "гражданство"@ru .
+
+#################################################################
+#  Свойства данных
+#################################################################
+
+tkg:идентификаторTransfermarkt a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "идентификатор Transfermarkt"@ru ;
+    rdfs:comment "Общий ключ обоих источников данных."@ru .
+
+tkg:датаПерехода a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Переход ; rdfs:range xsd:dateTime ;
+    rdfs:label "дата перехода"@ru .
+
+tkg:суммаЕвро a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Переход ; rdfs:range xsd:decimal ;
+    rdfs:label "сумма, евро"@ru .
+
+tkg:стоимостьИгрокаЕвро a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Переход ; rdfs:range xsd:decimal ;
+    rdfs:label "стоимость игрока на момент перехода, евро"@ru .
+
+tkg:источникТипа a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Переход ; rdfs:range xsd:string ;
+    rdfs:label "источник типа"@ru ;
+    rdfs:comment "Откуда известен тип перехода: из Kaggle или по правилу скрипта (в основном датасете типа нет)."@ru .
+
+tkg:датаРождения a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Игрок ; rdfs:range xsd:dateTime ;
+    rdfs:label "дата рождения"@ru .
+
+tkg:рост a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Игрок ; rdfs:range xsd:integer ;
+    rdfs:label "рост, см"@ru .
+
+tkg:рабочаяНога a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Игрок ; rdfs:range xsd:string ;
+    rdfs:label "рабочая нога"@ru .
+
+tkg:позиция a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Игрок ; rdfs:range xsd:string ;
+    rdfs:label "позиция"@ru .
+
+tkg:рыночнаяСтоимостьЕвро a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Игрок ; rdfs:range xsd:decimal ;
+    rdfs:label "рыночная стоимость, евро"@ru .
+
+tkg:стадион a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Клуб ; rdfs:range xsd:string ;
+    rdfs:label "стадион"@ru .
+
+tkg:вместимостьСтадиона a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Клуб ; rdfs:range xsd:integer ;
+    rdfs:label "вместимость стадиона"@ru .
+
+tkg:годНачала a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain tkg:Сезон ; rdfs:range xsd:integer ;
+    rdfs:label "год начала"@ru .

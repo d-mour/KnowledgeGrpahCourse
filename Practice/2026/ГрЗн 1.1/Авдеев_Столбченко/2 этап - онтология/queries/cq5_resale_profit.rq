@@ -1,0 +1,36 @@
+# CQ5. Какие клубы больше всего зарабатывают на перепродаже игроков?
+# Перепродажа: клуб купил игрока (платный переход в клуб), а потом продал его — первый платный
+# переход из этого клуба после покупки. Между ними могут быть аренды и возвраты.
+# Прибыль = сумма продажи − сумма покупки; убыточные перепродажи тоже считаются.
+PREFIX tkg:  <http://example.org/transfer-kg/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?club (SAMPLE(?clubName) AS ?name)
+       (COUNT(DISTINCT ?buy) AS ?resales)
+       (SUM(?sellFee - ?buyFee) AS ?profitEur)
+       (MAX(?sellFee - ?buyFee) AS ?bestDealEur)
+WHERE {
+  {
+    # для каждой покупки — дата первой продажи этим же клубом
+    SELECT ?buy ?club (MIN(?d) AS ?sellDate) WHERE {
+      ?buy a tkg:ПлатныйПереход ;
+           tkg:вКлуб ?club ;
+           tkg:следующийПереход+ ?sell .
+      ?sell a tkg:ПлатныйПереход ;
+            tkg:изКлуба ?club ;
+            tkg:датаПерехода ?d .
+    }
+    GROUP BY ?buy ?club
+  }
+  ?buy tkg:суммаЕвро ?buyFee ;
+       tkg:следующийПереход+ ?sale .
+  ?sale tkg:изКлуба ?club ;
+        tkg:датаПерехода ?sellDate ;
+        tkg:суммаЕвро ?sellFee .
+  FILTER NOT EXISTS { ?club a tkg:РезервнаяКоманда }
+  ?club rdfs:label ?clubName .
+}
+GROUP BY ?club
+HAVING (COUNT(DISTINCT ?buy) >= 3)
+ORDER BY DESC(?profitEur)
+LIMIT 25
