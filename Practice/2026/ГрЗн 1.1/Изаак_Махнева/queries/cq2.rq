@@ -1,0 +1,9 @@
+PREFIX ufc: <http://ufc-kg.org/ontology#>
+
+SELECT ?боец (COUNT(?чемпион) AS ?чемпионов)
+       (GROUP_CONCAT(STR(?чемпион); separator=" ") AS ?чемпионы) WHERE {
+  ?боец ufc:победил ?чемпион .
+  ?чемпион a ufc:Чемпион .
+}
+GROUP BY ?боец
+ORDER BY DESC(?чемпионов) ?боец
