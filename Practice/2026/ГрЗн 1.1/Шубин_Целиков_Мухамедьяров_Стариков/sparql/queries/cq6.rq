@@ -1,0 +1,17 @@
+# CQ6. Какие здания можно построить в «Кампусе», какое здание требуется построить
+#      перед каждым из них и какой бонус к науке они дают?
+PREFIX civ:  <https://civ6-kg.example/ontology#>
+PREFIX res:  <https://civ6-kg.example/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?building ?requiresBuilding ?unlockedBy ?science ?uniqueTo WHERE {
+  ?b a civ:Building ;
+     civ:requiresDistrict res:DISTRICT_CAMPUS ;
+     rdfs:label ?building .
+  OPTIONAL { ?b civ:requiresBuilding/rdfs:label ?requiresBuilding . FILTER(lang(?requiresBuilding) = "ru") }
+  OPTIONAL { ?b civ:unlockedBy/rdfs:label ?unlockedBy . FILTER(lang(?unlockedBy) = "ru") }
+  OPTIONAL { ?b civ:providesBonus [ civ:bonusYield res:YIELD_SCIENCE ; civ:bonusAmount ?science ] }
+  OPTIONAL { ?b civ:isUniqueTo/rdfs:label ?uniqueTo . FILTER(lang(?uniqueTo) = "ru") }
+  FILTER(lang(?building) = "ru")
+}
+ORDER BY ?science ?building

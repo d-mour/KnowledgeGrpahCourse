@@ -1,0 +1,15 @@
+# CQ1. Какие технологии (включая все предшествующие по дереву) нужно изучить,
+#      чтобы открыть район «Космопорт»?
+PREFIX civ:  <https://civ6-kg.example/ontology#>
+PREFIX res:  <https://civ6-kg.example/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?era ?technology WHERE {
+  res:DISTRICT_SPACEPORT civ:unlockedBy ?direct .
+  ?direct civ:prerequisiteTech* ?tech .
+  ?tech rdfs:label ?technology ;
+        civ:belongsToEra ?e .
+  ?e civ:eraIndex ?idx ; rdfs:label ?era .
+  FILTER(lang(?technology) = "ru" && lang(?era) = "ru")
+}
+ORDER BY ?idx ?technology

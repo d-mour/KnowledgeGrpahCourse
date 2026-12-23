@@ -1,0 +1,23 @@
+# CQ5. Какие слоты даёт правительство «Античная республика» и какие курсы,
+#      повышающие науку, совместимы с ними по типу слота?
+#      Изученные институты и устаревание курсов здесь не проверяются.
+PREFIX civ:  <https://civ6-kg.example/ontology#>
+PREFIX res:  <https://civ6-kg.example/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?slot ?numSlots (GROUP_CONCAT(DISTINCT ?policy; separator=", ") AS ?sciencePolicies) WHERE {
+  res:GOVERNMENT_CLASSICAL_REPUBLIC civ:hasSlotAllocation ?a .
+  ?a civ:allocatedSlotType ?s ; civ:numSlots ?numSlots .
+  ?s rdfs:label ?slot ; civ:allowsAnyPolicy ?any .
+  OPTIONAL {
+    ?p a civ:PolicyCard ;
+       civ:providesBonus/civ:bonusYield res:YIELD_SCIENCE ;
+       civ:slotType ?ps ;
+       rdfs:label ?policy .
+    FILTER(lang(?policy) = "ru")
+    FILTER(?ps = ?s || ?any = true)
+  }
+  FILTER(lang(?slot) = "ru")
+}
+GROUP BY ?slot ?numSlots
+ORDER BY ?slot

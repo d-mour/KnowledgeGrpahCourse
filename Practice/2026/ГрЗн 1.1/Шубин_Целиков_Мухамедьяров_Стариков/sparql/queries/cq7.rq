@@ -1,0 +1,15 @@
+# CQ7. Какие уникальные районы, здания и юниты есть у цивилизации «Аравия»,
+#      какие стандартные объекты они заменяют и какой тип победы они поддерживают?
+PREFIX civ:  <https://civ6-kg.example/ontology#>
+PREFIX res:  <https://civ6-kg.example/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?kind ?unique ?replaces ?victory WHERE {
+  res:CIVILIZATION_ARABIA civ:hasUniqueElement ?u .
+  ?u a ?cls ; rdfs:label ?unique .
+  VALUES ?cls { civ:District civ:Building civ:Unit }
+  ?cls rdfs:label ?kind .
+  OPTIONAL { ?u civ:replaces/rdfs:label ?replaces . FILTER(lang(?replaces) = "ru") }
+  OPTIONAL { ?u civ:supportsVictory/rdfs:label ?victory . FILTER(lang(?victory) = "ru") }
+  FILTER(lang(?unique) = "ru" && lang(?kind) = "ru")
+}
