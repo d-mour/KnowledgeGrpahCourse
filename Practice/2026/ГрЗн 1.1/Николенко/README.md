@@ -102,12 +102,14 @@ python build_graph_and_query.py
 jupyter notebook kg_witcher_embeddings.ipynb
 ```
 
-6. Состав репозитория
-Файл	Описание
-witcher.rdf	Онтология предметной области (TBox) в формате RDF/XML (Protégé)
-witcher_knowledge_graph.ttl	Заполненный граф знаний (ABox + TBox, 329 триплетов)
-build_graph_and_query.py	Скрипт наполнения графа на rdflib и выполнения SPARQL-запросов
-kg_witcher_embeddings.ipynb	Ноутбук с обучением модели TransE, кластеризацией и Link Prediction
-clustering_monsters.png	График семантической кластеризации монстров
-link_prediction_top.png	График ранжирования уязвимостей в Link Prediction
-Презентация.pdf	Презентация защиты концепта и онтологии проекта
+## 6. Состав репозитория
+
+| Файл | Описание |
+| :--- | :--- |
+| `witcher.rdf` | Онтология предметной области (TBox) в формате RDF/XML (Protégé) |
+| `witcher_knowledge_graph.ttl` | Заполненный граф знаний (ABox + TBox, 329 триплетов) |
+| `build_graph_and_query.py` | Скрипт наполнения графа на rdflib и выполнения SPARQL-запросов |
+| `kg_witcher_embeddings.ipynb` | Ноутбук с обучением модели TransE, кластеризацией и Link Prediction |
+| `clustering_monsters.png` | График семантической кластеризации монстров |
+| `link_prediction_top.png` | График ранжирования уязвимостей в Link Prediction |
+| `Презентация.pdf` | Презентация защиты концепта и онтологии проекта |
