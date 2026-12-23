@@ -1,0 +1,97 @@
+@prefix civ:  <https://civ6-kg.example/ontology#> .
+@prefix res:  <https://civ6-kg.example/resource/> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# =====================================================================
+#  SHACL-контуры (лекция 4, «Валидация»): правила, которым обязаны
+#  удовлетворять RDF-данные графа. Проверка: python -X utf8 later/validation/validate_shacl.py
+#  OWL отвечает на вопрос «что из данных следует», SHACL — «полны и корректны ли данные».
+# =====================================================================
+
+# Справочные объекты, процессы и категории имеют игровые ID и метки.
+# Вспомогательные узлы RelationSpecification не имеют собственных игровых ID.
+civ:GameEntityShape a sh:NodeShape ;
+    sh:targetClass civ:GameObjectSpecification , civ:ProcessSpecification , civ:ReferenceCategory ;
+    sh:property [
+        sh:path civ:gameId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "У объекта должен быть ровно один игровой идентификатор" ] ;
+    sh:property [
+        sh:path rdfs:label ; sh:uniqueLang true ;
+        sh:qualifiedValueShape [ sh:languageIn ( "ru" ) ] ; sh:qualifiedMinCount 1 ;
+        sh:message "Нужна русская метка rdfs:label@ru" ] ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:qualifiedValueShape [ sh:languageIn ( "en" ) ] ; sh:qualifiedMinCount 1 ;
+        sh:message "Нужна английская метка rdfs:label@en" ] ;
+    sh:property [
+        sh:path civ:cost ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] .
+
+# Технологии и институты: ровно одна эпоха, стоимость, предшественники — того же вида
+civ:TechnologyShape a sh:NodeShape ;
+    sh:targetClass civ:Technology ;
+    sh:property [ sh:path civ:belongsToEra ; sh:minCount 1 ; sh:maxCount 1 ; sh:class civ:Era ] ;
+    sh:property [ sh:path civ:cost ; sh:minCount 1 ] ;
+    sh:property [ sh:path civ:prerequisiteTech ; sh:class civ:Technology ] .
+
+civ:CivicShape a sh:NodeShape ;
+    sh:targetClass civ:Civic ;
+    sh:property [ sh:path civ:belongsToEra ; sh:minCount 1 ; sh:maxCount 1 ; sh:class civ:Era ] ;
+    sh:property [ sh:path civ:cost ; sh:minCount 1 ] ;
+    sh:property [ sh:path civ:prerequisiteCivic ; sh:class civ:Civic ] .
+
+# Здания: не больше одного района, требования — здания, открытие — технологией или институтом
+civ:BuildingShape a sh:NodeShape ;
+    sh:targetClass civ:Building ;
+    sh:property [ sh:path civ:requiresDistrict ; sh:maxCount 1 ; sh:class civ:District ] ;
+    sh:property [ sh:path civ:requiresBuilding ; sh:class civ:Building ] ;
+    sh:property [ sh:path civ:unlockedBy ; sh:maxCount 1 ; sh:class civ:ResearchItem ] .
+
+# Политический курс: ровно один тип слота и ровно один открывающий институт
+civ:PolicyCardShape a sh:NodeShape ;
+    sh:targetClass civ:PolicyCard ;
+    sh:property [ sh:path civ:slotType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class civ:PolicySlotType ] ;
+    sh:property [ sh:path civ:unlockedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class civ:Civic ] .
+
+# Проект космической гонки: обязателен для научной победы, строится в Космопорте
+civ:SpaceRaceProjectShape a sh:NodeShape ;
+    sh:targetClass civ:SpaceRaceProject ;
+    sh:property [ sh:path civ:contributesTo ; sh:hasValue res:VICTORY_TECHNOLOGY ] ;
+    sh:property [ sh:path civ:requiresDistrict ; sh:hasValue res:DISTRICT_SPACEPORT ] ;
+    sh:property [ sh:path civ:unlockedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class civ:Technology ] .
+
+# N-арный узел «Бонус»: ровно один источник, тип дохода, величина и флаг процента
+civ:BonusShape a sh:NodeShape ;
+    sh:targetClass civ:Bonus ;
+    sh:property [ sh:path [ sh:inversePath civ:providesBonus ] ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "У бонуса должен быть ровно один источник" ] ;
+    sh:property [ sh:path civ:bonusYield ; sh:minCount 1 ; sh:maxCount 1 ; sh:class civ:YieldType ] ;
+    sh:property [ sh:path civ:bonusAmount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path civ:isPercent ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path civ:bonusTarget ; sh:maxCount 1 ; sh:class civ:Infrastructure ] .
+
+# N-арный узел «Набор слотов»: тип слота и положительное число слотов
+civ:SlotAllocationShape a sh:NodeShape ;
+    sh:targetClass civ:SlotAllocation ;
+    sh:property [ sh:path [ sh:inversePath civ:hasSlotAllocation ] ; sh:minCount 1 ; sh:maxCount 1 ; sh:class civ:Government ] ;
+    sh:property [ sh:path civ:allocatedSlotType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class civ:PolicySlotType ] ;
+    sh:property [ sh:path civ:numSlots ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] .
+
+# Юниты: характеристики — целые неотрицательные числа
+civ:UnitShape a sh:NodeShape ;
+    sh:targetClass civ:Unit ;
+    sh:property [ sh:path civ:movement ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path civ:combatStrength ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path civ:rangedStrength ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] .
+
+# Цивилизация: хотя бы один лидер
+civ:CivilizationShape a sh:NodeShape ;
+    sh:targetClass civ:Civilization ;
+    sh:property [ sh:path civ:hasLeader ; sh:minCount 1 ; sh:class civ:Leader ] .
+
+# Уникальный объект заменяет объект того же вида (район — район, здание — здание, юнит — юнит)
+civ:ReplacementShape a sh:NodeShape ;
+    sh:targetSubjectsOf civ:replaces ;
+    sh:property [ sh:path civ:isUniqueTo ; sh:minCount 1 ; sh:class civ:Civilization ;
+                  sh:message "Заменять стандартный объект может только уникальный объект цивилизации" ] .

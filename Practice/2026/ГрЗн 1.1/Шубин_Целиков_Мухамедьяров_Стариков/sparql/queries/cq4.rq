@@ -1,0 +1,19 @@
+# CQ4. Какие политические курсы дают бонус к науке и какой общественный
+#      институт открывает каждый из них?
+PREFIX civ:  <https://civ6-kg.example/ontology#>
+PREFIX res:  <https://civ6-kg.example/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?policy ?civic ?slot ?amount ?percent ?appliesTo WHERE {
+  ?p a civ:PolicyCard ;
+     rdfs:label ?policy ;
+     civ:unlockedBy/rdfs:label ?civic ;
+     civ:slotType/rdfs:label ?slot ;
+     civ:providesBonus ?b .
+  ?b civ:bonusYield res:YIELD_SCIENCE ;
+     civ:bonusAmount ?amount ;
+     civ:isPercent ?percent .
+  OPTIONAL { ?b civ:bonusTarget/rdfs:label ?appliesTo . FILTER(lang(?appliesTo) = "ru") }
+  FILTER(lang(?policy) = "ru" && lang(?civic) = "ru" && lang(?slot) = "ru")
+}
+ORDER BY ?civic ?policy

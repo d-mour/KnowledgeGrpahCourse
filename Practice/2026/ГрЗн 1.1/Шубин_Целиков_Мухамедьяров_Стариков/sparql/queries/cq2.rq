@@ -1,0 +1,19 @@
+# CQ2. Какие технологии, необходимые для научной победы, игроку ещё осталось изучить,
+#      если у него уже изучены «Письменность», «Образование» и «Химия»?
+#      (изученная технология подразумевает, что изучены и все её предшественники)
+PREFIX civ:  <https://civ6-kg.example/ontology#>
+PREFIX res:  <https://civ6-kg.example/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?technology ?cost WHERE {
+  ?project civ:contributesTo res:VICTORY_TECHNOLOGY .
+  ?project civ:requiresProject*/(civ:unlockedBy|civ:requiresDistrict/civ:unlockedBy) ?needed .
+  ?needed civ:prerequisiteTech* ?tech .
+  ?tech a civ:Technology ; rdfs:label ?technology ; civ:cost ?cost .
+  FILTER(lang(?technology) = "ru")
+  FILTER NOT EXISTS {
+    VALUES ?learned { res:TECH_WRITING res:TECH_EDUCATION res:TECH_CHEMISTRY }
+    ?learned civ:prerequisiteTech* ?tech .
+  }
+}
+ORDER BY ?cost ?technology

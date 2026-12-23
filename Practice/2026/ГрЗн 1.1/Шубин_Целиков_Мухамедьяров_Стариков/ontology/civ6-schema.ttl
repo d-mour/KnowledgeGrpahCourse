@@ -1,0 +1,417 @@
+@prefix civ:  <https://civ6-kg.example/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# =====================================================================
+#  Онтология Civilization VI (TBox) — стратегический помощник игрока
+#  Объём: базовая игра без DLC. Экземпляры (ABox) — в civ6-data.ttl,
+#  они генерируются из игровых XML-таблиц скриптом scripts/build_kg.py.
+# =====================================================================
+
+<https://civ6-kg.example/ontology>
+    a owl:Ontology ;
+    rdfs:label "Civilization VI Knowledge Graph Ontology"@en ,
+               "Онтология графа знаний Civilization VI"@ru ;
+    dct:creator "Шубин Егор Вячеславович" , "Целиков Даниил Александрович" ,
+                "Мухамедьяров Артур Альбертович" , "Стариков Арсений Дмитриевич" ;
+    rdfs:comment "Модель игровых сущностей Civilization VI и зависимостей между ними для объяснимых стратегических рекомендаций."@ru ;
+    owl:versionInfo "0.2" ;
+    dct:source <https://github.com/mrobaczyk/civ6> ;
+    dct:title "Civilization VI Knowledge Graph Ontology"@en , "Онтология графа знаний Civilization VI"@ru ;
+    dct:description "Игровые сущности базовой Civilization VI и зависимости между ними: технологии, институты, районы, здания, проекты, курсы, правительства, цивилизации и типы победы."@ru ,
+        "Game entities of base Civilization VI and the dependencies between them: technologies, civics, districts, buildings, projects, policies, governments, civilizations and victory types."@en .
+
+dct:creator a owl:AnnotationProperty .
+dct:title a owl:AnnotationProperty .
+dct:source a owl:AnnotationProperty .
+dct:description a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------
+#  Классы
+# ---------------------------------------------------------------------
+
+civ:GameEntity a owl:Class ;
+    rdfs:label "Game entity"@en , "Игровая сущность"@ru ;
+    rdfs:comment "Корень справочной модели: описания объектов, процессов, категорий и отношений игры. Экземпляры описывают игровые типы, а не объекты и события конкретной партии."@ru .
+
+# Категоризация адаптирует различение объектов и процессов BFO и ресурсов и операций MASON.
+# Это локальная модель описаний, а не импорт или формальное расширение этих онтологий.
+civ:GameObjectSpecification a owl:Class ;
+    rdfs:subClassOf civ:GameEntity ;
+    rdfs:label "Game object specification"@en , "Описание игрового объекта"@ru ;
+    rdfs:comment "Справочное описание объекта игрового мира: материального, социального или информационного. Не экземпляр объекта в городе или партии."@ru .
+
+civ:MaterialObjectSpecification a owl:Class ;
+    rdfs:subClassOf civ:GameObjectSpecification ;
+    rdfs:label "Material object specification"@en , "Описание материального объекта"@ru ;
+    rdfs:comment "Описание того, что имеет материальное воплощение в игровом мире: инфраструктура или действующие лица. Сам справочный узел не является физическим объектом BFO."@ru .
+
+civ:AgentSpecification a owl:Class ;
+    rdfs:subClassOf civ:MaterialObjectSpecification ;
+    rdfs:label "Agent specification"@en , "Описание действующего лица"@ru ;
+    rdfs:comment "Описание действующего лица игрового мира: юнита или лидера. Отделено от инфраструктуры."@ru .
+
+civ:SocialObjectSpecification a owl:Class ;
+    rdfs:subClassOf civ:GameObjectSpecification ;
+    rdfs:label "Social object specification"@en , "Описание социального объекта"@ru ;
+    rdfs:comment "Описание коллективного социального субъекта, например цивилизации. Не территория и не отдельный человек."@ru .
+
+civ:InformationObjectSpecification a owl:Class ;
+    rdfs:subClassOf civ:GameObjectSpecification ;
+    rdfs:label "Information object specification"@en , "Описание информационного объекта"@ru ;
+    rdfs:comment "Описание знаний и правил игрового мира. Нематериальность здесь не означает принадлежность к BFO immaterial entity."@ru .
+
+civ:GovernanceSpecification a owl:Class ;
+    rdfs:subClassOf civ:InformationObjectSpecification ;
+    rdfs:label "Governance specification"@en , "Правило управления"@ru ;
+    rdfs:comment "Описание формы правления или политического курса как правила организации управления. Не физическая карточка и не правительство как группа людей."@ru .
+
+civ:ProcessSpecification a owl:Class ;
+    rdfs:subClassOf civ:GameEntity ;
+    rdfs:label "Process specification"@en , "Описание процесса"@ru ;
+    rdfs:comment "Справочное описание выполняемой деятельности и её требований. Конкретное выполнение с участниками, временем и результатом в текущем графе не моделируется."@ru .
+
+civ:ReferenceCategory a owl:Class ;
+    rdfs:subClassOf civ:GameEntity ;
+    rdfs:label "Reference category"@en , "Справочная категория"@ru ;
+    rdfs:comment "Значение игрового классификатора: эпоха, тип победы, дохода или слота. Не количество дохода, состояние победы или интервал конкретной партии."@ru .
+
+civ:RelationSpecification a owl:Class ;
+    rdfs:subClassOf civ:GameEntity ;
+    rdfs:label "Relation specification"@en , "Описание составного отношения"@ru ;
+    rdfs:comment "Справочное описание отношения с несколькими участниками и параметрами: бонус или распределение слотов. Не самостоятельный объект игрового мира."@ru .
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( civ:GameObjectSpecification civ:ProcessSpecification
+                 civ:ReferenceCategory civ:RelationSpecification ) .
+[] a owl:AllDisjointClasses ;
+   owl:members ( civ:MaterialObjectSpecification civ:SocialObjectSpecification
+                 civ:InformationObjectSpecification ) .
+civ:Infrastructure owl:disjointWith civ:AgentSpecification .
+civ:ResearchItem owl:disjointWith civ:GovernanceSpecification .
+civ:Bonus owl:disjointWith civ:SlotAllocation .
+
+# --- Деревья исследований ---
+civ:ResearchItem a owl:Class ;
+    rdfs:subClassOf civ:InformationObjectSpecification ;
+    rdfs:label "Research item"@en , "Элемент дерева исследований"@ru .
+
+civ:Technology a owl:Class ;
+    rdfs:subClassOf civ:ResearchItem ;
+    rdfs:label "Technology"@en , "Технология"@ru .
+
+civ:Civic a owl:Class ;
+    rdfs:subClassOf civ:ResearchItem ;
+    rdfs:label "Civic"@en , "Общественный институт"@ru .
+
+civ:Era a owl:Class ;
+    rdfs:subClassOf civ:ReferenceCategory ;
+    rdfs:label "Era"@en , "Эпоха"@ru ;
+    rdfs:comment "Категория этапа развития в игровых таблицах; не датированный временной интервал конкретной партии."@ru .
+
+# --- Инфраструктура ---
+civ:Infrastructure a owl:Class ;
+    rdfs:subClassOf civ:MaterialObjectSpecification ;
+    rdfs:label "Infrastructure"@en , "Инфраструктура"@ru .
+
+civ:District a owl:Class ;
+    rdfs:subClassOf civ:Infrastructure ;
+    rdfs:label "District"@en , "Район"@ru .
+
+civ:Building a owl:Class ;
+    rdfs:subClassOf civ:Infrastructure ;
+    rdfs:label "Building"@en , "Здание"@ru .
+
+civ:Wonder a owl:Class ;
+    rdfs:subClassOf civ:Building ;
+    rdfs:label "Wonder"@en , "Чудо света"@ru .
+
+civ:Unit a owl:Class ;
+    rdfs:subClassOf civ:AgentSpecification ;
+    rdfs:label "Unit"@en , "Юнит"@ru .
+
+civ:Project a owl:Class ;
+    rdfs:subClassOf civ:ProcessSpecification ;
+    rdfs:label "Project"@en , "Проект"@ru ;
+    rdfs:comment "Описание типа выполняемого городом проекта с требованиями; не событие его выполнения в партии."@ru .
+
+civ:SpaceRaceProject a owl:Class ;
+    rdfs:subClassOf civ:Project ;
+    rdfs:label "Space race project"@en , "Проект космической гонки"@ru .
+
+# --- Уникальные объекты (определяемые классы: выводятся ризонером) ---
+civ:UniqueElement a owl:Class ;
+    rdfs:subClassOf civ:MaterialObjectSpecification ;
+    rdfs:label "Unique element"@en , "Уникальный объект цивилизации"@ru ;
+    rdfs:comment "Дополнительная классификация по принадлежности цивилизации, пересекающая основную классификацию инфраструктуры и действующих лиц."@ru ;
+    owl:equivalentClass [ a owl:Restriction ;
+        owl:onProperty civ:isUniqueTo ;
+        owl:someValuesFrom civ:Civilization ] .
+
+civ:UniqueDistrict a owl:Class ;
+    rdfs:subClassOf civ:District , civ:UniqueElement ;
+    rdfs:label "Unique district"@en , "Уникальный район"@ru ;
+    owl:equivalentClass [ owl:intersectionOf ( civ:District civ:UniqueElement ) ] .
+
+civ:UniqueBuilding a owl:Class ;
+    rdfs:subClassOf civ:Building , civ:UniqueElement ;
+    rdfs:label "Unique building"@en , "Уникальное здание"@ru ;
+    owl:equivalentClass [ owl:intersectionOf ( civ:Building civ:UniqueElement ) ] .
+
+civ:UniqueUnit a owl:Class ;
+    rdfs:subClassOf civ:Unit , civ:UniqueElement ;
+    rdfs:label "Unique unit"@en , "Уникальный юнит"@ru ;
+    owl:equivalentClass [ owl:intersectionOf ( civ:Unit civ:UniqueElement ) ] .
+
+# --- Политика ---
+civ:Government a owl:Class ;
+    rdfs:subClassOf civ:GovernanceSpecification ;
+    rdfs:label "Government"@en , "Правительство"@ru ;
+    rdfs:comment "Форма правления как набор правил и слотов, а не состав правительства конкретной партии."@ru .
+
+civ:PolicyCard a owl:Class ;
+    rdfs:subClassOf civ:GovernanceSpecification ;
+    rdfs:label "Policy card"@en , "Политический курс"@ru .
+
+civ:PolicySlotType a owl:Class ;
+    rdfs:subClassOf civ:ReferenceCategory ;
+    rdfs:label "Policy slot type"@en , "Тип слота политического курса"@ru .
+
+civ:SlotAllocation a owl:Class ;
+    rdfs:subClassOf civ:RelationSpecification ;
+    rdfs:label "Slot allocation"@en , "Набор слотов правительства"@ru ;
+    rdfs:comment "N-арное отношение: правительство — тип слота — количество слотов."@ru .
+
+# --- Цивилизации ---
+civ:Civilization a owl:Class ;
+    rdfs:subClassOf civ:SocialObjectSpecification ;
+    rdfs:label "Civilization"@en , "Цивилизация"@ru .
+
+civ:Leader a owl:Class ;
+    rdfs:subClassOf civ:AgentSpecification ;
+    rdfs:label "Leader"@en , "Лидер"@ru .
+
+# --- Цели и бонусы ---
+civ:VictoryType a owl:Class ;
+    rdfs:subClassOf civ:ReferenceCategory ;
+    rdfs:label "Victory type"@en , "Тип победы"@ru .
+
+civ:YieldType a owl:Class ;
+    rdfs:subClassOf civ:ReferenceCategory ;
+    rdfs:label "Yield type"@en , "Тип ресурса (доход)"@ru .
+
+civ:Bonus a owl:Class ;
+    rdfs:subClassOf civ:RelationSpecification ;
+    rdfs:label "Bonus"@en , "Бонус"@ru ;
+    rdfs:comment "N-арное отношение: источник бонуса — тип дохода — величина — (необязательно) объект, к которому применяется."@ru .
+
+# Непересекающиеся классы верхнего уровня
+[] a owl:AllDisjointClasses ;
+   owl:members ( civ:ResearchItem civ:Era civ:Infrastructure civ:Unit civ:Project
+                 civ:Government civ:PolicyCard civ:PolicySlotType civ:Civilization
+                 civ:Leader civ:VictoryType civ:YieldType ) .
+
+civ:Technology owl:disjointWith civ:Civic .
+civ:District   owl:disjointWith civ:Building .
+
+# ---------------------------------------------------------------------
+#  Объектные свойства — зависимости
+# ---------------------------------------------------------------------
+
+civ:dependsOn a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "depends on"@en , "зависит от"@ru ;
+    rdfs:comment "Обобщённая (транзитивная) зависимость. Все прямые требования — её подсвойства, поэтому ризонер выводит полные цепочки."@ru ;
+    rdfs:domain civ:GameEntity ;
+    rdfs:range  civ:GameEntity .
+
+civ:prerequisiteTech a owl:ObjectProperty ;
+    rdfs:subPropertyOf civ:dependsOn ;
+    rdfs:label "prerequisite technology"@en , "требует технологию"@ru ;
+    rdfs:comment "Технология, которую нужно изучить перед данной технологией."@ru ;
+    rdfs:domain civ:Technology ;
+    rdfs:range  civ:Technology .
+
+civ:prerequisiteCivic a owl:ObjectProperty ;
+    rdfs:subPropertyOf civ:dependsOn ;
+    rdfs:label "prerequisite civic"@en , "требует институт"@ru ;
+    rdfs:domain civ:Civic ;
+    rdfs:range  civ:Civic .
+
+civ:unlockedBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf civ:dependsOn ;
+    rdfs:label "unlocked by"@en , "открывается"@ru ;
+    rdfs:comment "Технология или институт, открывающие доступ к объекту."@ru ;
+    rdfs:range civ:ResearchItem .
+
+civ:unlocks a owl:ObjectProperty ;
+    owl:inverseOf civ:unlockedBy ;
+    rdfs:label "unlocks"@en , "открывает"@ru ;
+    rdfs:domain civ:ResearchItem .
+
+civ:requiresDistrict a owl:ObjectProperty ;
+    rdfs:subPropertyOf civ:dependsOn ;
+    rdfs:label "requires district"@en , "требует район"@ru ;
+    rdfs:range civ:District .
+
+civ:requiresBuilding a owl:ObjectProperty ;
+    rdfs:subPropertyOf civ:dependsOn ;
+    rdfs:label "requires building"@en , "требует здание"@ru ;
+    rdfs:domain civ:Building ;
+    rdfs:range  civ:Building .
+
+civ:requiresProject a owl:ObjectProperty ;
+    rdfs:subPropertyOf civ:dependsOn ;
+    rdfs:label "requires project"@en , "требует проект"@ru ;
+    rdfs:domain civ:Project ;
+    rdfs:range  civ:Project .
+
+civ:belongsToEra a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "belongs to era"@en , "относится к эпохе"@ru ;
+    rdfs:domain civ:ResearchItem ;
+    rdfs:range  civ:Era .
+
+# ---------------------------------------------------------------------
+#  Объектные свойства — цели
+# ---------------------------------------------------------------------
+
+civ:contributesTo a owl:ObjectProperty ;
+    rdfs:label "contributes to"@en , "необходим для победы"@ru ;
+    rdfs:comment "Объект является обязательным шагом к типу победы."@ru ;
+    rdfs:subPropertyOf civ:supportsVictory ;
+    rdfs:domain civ:Project ;
+    rdfs:range  civ:VictoryType .
+
+civ:supportsVictory a owl:ObjectProperty ;
+    rdfs:label "supports victory"@en , "поддерживает победу"@ru ;
+    rdfs:comment "Объект помогает приблизиться к типу победы (по профилю советника в игровых данных)."@ru ;
+    rdfs:range civ:VictoryType .
+
+# ---------------------------------------------------------------------
+#  Бонусы
+# ---------------------------------------------------------------------
+
+civ:providesBonus a owl:ObjectProperty ;
+    rdfs:label "provides bonus"@en , "даёт бонус"@ru ;
+    rdfs:range civ:Bonus .
+
+civ:bonusYield a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "bonus yield"@en , "тип дохода бонуса"@ru ;
+    rdfs:domain civ:Bonus ;
+    rdfs:range  civ:YieldType .
+
+civ:bonusTarget a owl:ObjectProperty ;
+    rdfs:label "bonus target"@en , "бонус применяется к"@ru ;
+    rdfs:comment "Здание или район, на которые действует бонус курса."@ru ;
+    rdfs:domain civ:Bonus ;
+    rdfs:range  civ:Infrastructure .
+
+civ:bonusAmount a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "bonus amount"@en , "величина бонуса"@ru ;
+    rdfs:domain civ:Bonus ;
+    rdfs:range  xsd:decimal .
+
+civ:isPercent a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "is percent"@en , "в процентах"@ru ;
+    rdfs:domain civ:Bonus ;
+    rdfs:range  xsd:boolean .
+
+# ---------------------------------------------------------------------
+#  Правительства и курсы
+# ---------------------------------------------------------------------
+
+civ:slotType a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "slot type"@en , "тип слота"@ru ;
+    rdfs:comment "В слот какого типа вставляется курс."@ru ;
+    rdfs:domain civ:PolicyCard ;
+    rdfs:range  civ:PolicySlotType .
+
+civ:hasSlotAllocation a owl:ObjectProperty ;
+    rdfs:label "has slot allocation"@en , "имеет слоты"@ru ;
+    rdfs:domain civ:Government ;
+    rdfs:range  civ:SlotAllocation .
+
+civ:allocatedSlotType a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "allocated slot type"@en , "тип выделенного слота"@ru ;
+    rdfs:domain civ:SlotAllocation ;
+    rdfs:range  civ:PolicySlotType .
+
+civ:numSlots a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "number of slots"@en , "количество слотов"@ru ;
+    rdfs:domain civ:SlotAllocation ;
+    rdfs:range  xsd:integer .
+
+civ:allowsAnyPolicy a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "allows any policy"@en , "принимает любой курс"@ru ;
+    rdfs:domain civ:PolicySlotType ;
+    rdfs:range  xsd:boolean .
+
+# ---------------------------------------------------------------------
+#  Цивилизации и уникальные объекты
+# ---------------------------------------------------------------------
+
+civ:hasLeader a owl:ObjectProperty ;
+    rdfs:label "has leader"@en , "имеет лидера"@ru ;
+    rdfs:domain civ:Civilization ;
+    rdfs:range  civ:Leader .
+
+civ:hasUniqueElement a owl:ObjectProperty ;
+    rdfs:label "has unique element"@en , "имеет уникальный объект"@ru ;
+    rdfs:domain civ:Civilization ;
+    rdfs:range  civ:GameEntity .
+
+civ:isUniqueTo a owl:ObjectProperty ;
+    owl:inverseOf civ:hasUniqueElement ;
+    rdfs:label "is unique to"@en , "уникален для"@ru .
+
+civ:replaces a owl:ObjectProperty ;
+    rdfs:label "replaces"@en , "заменяет"@ru ;
+    rdfs:comment "Уникальный объект заменяет стандартный объект того же вида."@ru ;
+    rdfs:domain civ:UniqueElement ;
+    rdfs:range  civ:GameEntity .
+
+# ---------------------------------------------------------------------
+#  Свойства-данные
+# ---------------------------------------------------------------------
+
+civ:gameId a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "game id"@en , "идентификатор в игре"@ru ;
+    rdfs:range xsd:string .
+
+civ:cost a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "cost"@en , "стоимость"@ru ;
+    rdfs:range xsd:integer .
+
+civ:maintenance a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "maintenance"@en , "содержание (золото за ход)"@ru ;
+    rdfs:comment "Сколько золота за ход стоит содержание здания, района или юнита."@ru ;
+    rdfs:domain civ:GameEntity ;
+    rdfs:range  xsd:integer .
+
+civ:housing a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "housing"@en , "жильё"@ru ;
+    rdfs:comment "Сколько жилья (предела роста населения) даёт здание или район."@ru ;
+    rdfs:domain civ:Infrastructure ;
+    rdfs:range  xsd:integer .
+
+civ:combatStrength a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "combat strength"@en , "сила в ближнем бою"@ru ;
+    rdfs:domain civ:Unit ;
+    rdfs:range  xsd:integer .
+
+civ:rangedStrength a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "ranged strength"@en , "сила дальнего боя"@ru ;
+    rdfs:domain civ:Unit ;
+    rdfs:range  xsd:integer .
+
+civ:movement a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "movement"@en , "очки передвижения"@ru ;
+    rdfs:domain civ:Unit ;
+    rdfs:range  xsd:integer .
+
+civ:eraIndex a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "era index"@en , "порядковый номер эпохи"@ru ;
+    rdfs:domain civ:Era ;
+    rdfs:range  xsd:integer .

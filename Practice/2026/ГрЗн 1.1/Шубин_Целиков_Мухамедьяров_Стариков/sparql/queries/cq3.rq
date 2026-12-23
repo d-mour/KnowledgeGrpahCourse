@@ -1,0 +1,18 @@
+# CQ3. Какие проекты нужно завершить для научной победы и какой район
+#      и какая технология требуются для каждого из них?
+PREFIX civ:  <https://civ6-kg.example/ontology#>
+PREFIX res:  <https://civ6-kg.example/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?project ?district ?technology ?previousProject ?cost WHERE {
+  ?p civ:contributesTo res:VICTORY_TECHNOLOGY ;
+     civ:requiresDistrict ?d ;
+     civ:unlockedBy ?t ;
+     civ:cost ?cost ;
+     rdfs:label ?project .
+  ?d rdfs:label ?district .
+  ?t rdfs:label ?technology .
+  OPTIONAL { ?p civ:requiresProject/rdfs:label ?previousProject . FILTER(lang(?previousProject) = "ru") }
+  FILTER(lang(?project) = "ru" && lang(?district) = "ru" && lang(?technology) = "ru")
+}
+ORDER BY ?cost ?project

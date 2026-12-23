@@ -1,0 +1,33 @@
+# CQ8. Через какую цепочку зависимостей (технология → район → проект)
+#      технология «Ракетостроение» связана с научной победой?
+PREFIX civ:  <https://civ6-kg.example/ontology#>
+PREFIX res:  <https://civ6-kg.example/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?technology ?relation1 ?via ?relation2 ?project ?victory WHERE {
+  ?p civ:contributesTo res:VICTORY_TECHNOLOGY .
+  {
+    # технология открывает район, который нужен проекту
+    ?v civ:unlockedBy res:TECH_ROCKETRY .
+    ?p civ:requiresDistrict ?v .
+    ?v rdfs:label ?via . FILTER(lang(?via) = "ru")
+    BIND("открывает" AS ?relation1)
+    BIND("требуется для" AS ?relation2)
+  } UNION {
+    # технология сама открывает проект
+    ?p civ:unlockedBy res:TECH_ROCKETRY .
+    BIND("открывает" AS ?relation1)
+  } UNION {
+    # технология — предшественник технологии, которая открывает проект
+    ?p civ:unlockedBy ?v .
+    ?v civ:prerequisiteTech+ res:TECH_ROCKETRY .
+    ?v rdfs:label ?via . FILTER(lang(?via) = "ru")
+    BIND("нужна для" AS ?relation1)
+    BIND("открывает" AS ?relation2)
+  }
+  res:TECH_ROCKETRY rdfs:label ?technology .
+  res:VICTORY_TECHNOLOGY rdfs:label ?victory .
+  ?p rdfs:label ?project .
+  FILTER(lang(?technology) = "ru" && lang(?project) = "ru" && lang(?victory) = "ru")
+}
+ORDER BY ?project ?via
