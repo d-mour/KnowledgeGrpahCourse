@@ -1,0 +1,380 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7/"
+     xml:base="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:untitled-ontology-7="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#craftedByRecipe -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#craftedByRecipe">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#AlchemicalProduct"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Recipe"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#droppedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#droppedBy">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#MonsterLoot"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#foundInLocation -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#foundInLocation">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Herb"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Location"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#hasVulnerability -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#hasVulnerability">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Vulnerability"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#requiresIngredient -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#requiresIngredient">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Recipe"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Ingredient"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#upgradesRecipe -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#upgradesRecipe">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Recipe"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Recipe"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#dangerRank -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#dangerRank">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#hasLevel -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#hasLevel">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#recipeTier -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#recipeTier">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Recipe"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#AlchemicalBase -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#AlchemicalBase">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Ingredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#AlchemicalProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#AlchemicalProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Vulnerability"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Beast -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Beast">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Bomb -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Bomb">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#AlchemicalProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#CraftingItem -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#CraftingItem"/>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Creature -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Creature"/>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#CursedOne -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#CursedOne">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Draconid -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Draconid">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Elementa -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Elementa">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Herb -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Herb">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Ingredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Hybrid -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Hybrid">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Ingredient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Ingredient">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#CraftingItem"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Insectoid -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Insectoid">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Location -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Location"/>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Creature"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#MonsterLoot -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#MonsterLoot">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Ingredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Necrophage -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Necrophage">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Ogroid -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Ogroid">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Oil -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Oil">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#AlchemicalProduct"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#craftedByRecipe"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Recipe"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Potion -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Potion">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#AlchemicalProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Recipe -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Recipe">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#CraftingItem"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#requiresIngredient"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Ingredient"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Relict -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Relict">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Specter -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Specter">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Vampire -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Vampire">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Monster"/>
+        <rdfs:label xml:lang="ru">Вампир</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Vulnerability -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Vulnerability"/>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#WitcherSign -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#WitcherSign">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Vulnerability"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Igni -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Igni">
+        <rdf:type rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#WitcherSign"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Katakan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Katakan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Vampire"/>
+        <untitled-ontology-7:hasVulnerability rdf:resource="http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#Igni"/>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

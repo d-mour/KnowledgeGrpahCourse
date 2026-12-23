@@ -1,0 +1,426 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix witcher: <http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.semanticweb.org/максим/ontologies/2026/9/untitled-ontology-7> a owl:Ontology .
+
+witcher:Arachas_Venom a witcher:MonsterLoot ;
+    rdfs:label "Яд главоглаза"@ru ;
+    witcher:droppedBy witcher:Arachas .
+
+witcher:Chort a witcher:Relict ;
+    rdfs:label "Чёрт"@ru ;
+    witcher:dangerRank "Boss"^^xsd:string ;
+    witcher:foundInLocation witcher:White_Orchard ;
+    witcher:hasLevel 25 ;
+    witcher:hasVulnerability witcher:Dimeritium_Bomb,
+        witcher:Relict_Oil .
+
+witcher:Drowner a witcher:Necrophage ;
+    rdfs:label "Утопец"@ru ;
+    witcher:dangerRank "Low"^^xsd:string ;
+    witcher:foundInLocation witcher:White_Orchard ;
+    witcher:hasLevel 4 ;
+    witcher:hasVulnerability witcher:Igni,
+        witcher:Necrophage_Oil .
+
+witcher:Earth_Elemental a witcher:Elementa ;
+    rdfs:label "Земляной элементаль"@ru ;
+    witcher:dangerRank "Boss"^^xsd:string ;
+    witcher:foundInLocation witcher:Skellige ;
+    witcher:hasLevel 24 ;
+    witcher:hasVulnerability witcher:Dimeritium_Bomb,
+        witcher:Elementa_Oil .
+
+witcher:Forktail a witcher:Draconid ;
+    rdfs:label "Вилохвост"@ru ;
+    witcher:dangerRank "Medium"^^xsd:string ;
+    witcher:foundInLocation witcher:Velen ;
+    witcher:hasLevel 18 ;
+    witcher:hasVulnerability witcher:Aard,
+        witcher:Draconid_Oil,
+        witcher:Grapeshot .
+
+witcher:Ice_Giant a witcher:Ogroid ;
+    rdfs:label "Ледяной великан"@ru ;
+    witcher:dangerRank "Boss"^^xsd:string ;
+    witcher:foundInLocation witcher:Skellige ;
+    witcher:hasLevel 30 ;
+    witcher:hasVulnerability witcher:Igni,
+        witcher:Northern_Wind,
+        witcher:Ogroid_Oil .
+
+witcher:Katakan a witcher:Vampire,
+        owl:NamedIndividual ;
+    rdfs:label "Катакан"@ru ;
+    witcher:dangerRank "High"^^xsd:string ;
+    witcher:foundInLocation witcher:Novigrad ;
+    witcher:hasLevel 20 ;
+    witcher:hasVulnerability witcher:Igni,
+        witcher:Moon_Dust,
+        witcher:Vampire_Oil .
+
+witcher:Leshen a witcher:Relict ;
+    rdfs:label "Леший"@ru ;
+    witcher:dangerRank "Boss"^^xsd:string ;
+    witcher:foundInLocation witcher:Velen ;
+    witcher:hasLevel 22 ;
+    witcher:hasVulnerability witcher:Dimeritium_Bomb,
+        witcher:Igni,
+        witcher:Relict_Oil .
+
+witcher:Noonwraith a witcher:Specter ;
+    rdfs:label "Полуденница"@ru ;
+    witcher:dangerRank "Medium"^^xsd:string ;
+    witcher:foundInLocation witcher:White_Orchard ;
+    witcher:hasLevel 15 ;
+    witcher:hasVulnerability witcher:Moon_Dust,
+        witcher:Specter_Oil,
+        witcher:Yrden .
+
+witcher:Potion a owl:Class ;
+    rdfs:subClassOf witcher:AlchemicalProduct .
+
+witcher:Quen a witcher:WitcherSign ;
+    rdfs:label "Знак Quen"@ru .
+
+witcher:Royal_Griffin a witcher:Hybrid ;
+    rdfs:label "Королевский грифон"@ru ;
+    witcher:dangerRank "Boss"^^xsd:string ;
+    witcher:foundInLocation witcher:Velen ;
+    witcher:hasLevel 24 ;
+    witcher:hasVulnerability witcher:Aard,
+        witcher:Grapeshot,
+        witcher:Hybrid_Oil .
+
+witcher:Samum a witcher:Bomb ;
+    rdfs:label "Самум"@ru .
+
+witcher:Toussaint a witcher:Location ;
+    rdfs:label "Toussaint"@en .
+
+witcher:Werewolf a witcher:CursedOne ;
+    rdfs:label "Волколак"@ru ;
+    witcher:dangerRank "Medium"^^xsd:string ;
+    witcher:foundInLocation witcher:Velen ;
+    witcher:hasLevel 12 ;
+    witcher:hasVulnerability witcher:Cursed_Oil,
+        witcher:Igni,
+        witcher:Moon_Dust .
+
+witcher:Wolf a witcher:Beast ;
+    rdfs:label "Волк"@ru ;
+    witcher:dangerRank "Low"^^xsd:string ;
+    witcher:foundInLocation witcher:White_Orchard ;
+    witcher:hasLevel 2 ;
+    witcher:hasVulnerability witcher:Beast_Oil,
+        witcher:Igni .
+
+witcher:Wolfsbane a witcher:Herb ;
+    rdfs:label "Волчий корень"@ru ;
+    witcher:foundInLocation witcher:Skellige .
+
+witcher:dangerRank a owl:DatatypeProperty ;
+    rdfs:domain witcher:Monster ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+witcher:droppedBy a owl:ObjectProperty ;
+    rdfs:domain witcher:MonsterLoot ;
+    rdfs:range witcher:Monster ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+witcher:foundInLocation a owl:ObjectProperty ;
+    rdfs:domain witcher:Herb ;
+    rdfs:range witcher:Location ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+witcher:hasLevel a owl:DatatypeProperty ;
+    rdfs:domain witcher:Monster ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+witcher:hasVulnerability a owl:ObjectProperty ;
+    rdfs:domain witcher:Monster ;
+    rdfs:range witcher:Vulnerability ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+witcher:recipeTier a owl:DatatypeProperty ;
+    rdfs:domain witcher:Recipe ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf owl:topDataProperty .
+
+witcher:upgradesRecipe a owl:ObjectProperty ;
+    rdfs:domain witcher:Recipe ;
+    rdfs:range witcher:Recipe ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+witcher:Alchemists_Powder a witcher:AlchemicalBase ;
+    rdfs:label "Алхимический порошок"@ru .
+
+witcher:Alghoul a witcher:Necrophage ;
+    rdfs:label "Альгуль"@ru ;
+    witcher:dangerRank "Medium"^^xsd:string ;
+    witcher:foundInLocation witcher:Velen ;
+    witcher:hasLevel 14 ;
+    witcher:hasVulnerability witcher:Axii,
+        witcher:Necrophage_Oil .
+
+witcher:Arachas a witcher:Insectoid ;
+    rdfs:label "Главоглаз"@ru ;
+    witcher:dangerRank "Medium"^^xsd:string ;
+    witcher:foundInLocation witcher:Velen ;
+    witcher:hasLevel 11 ;
+    witcher:hasVulnerability witcher:Insectoid_Oil,
+        witcher:Northern_Wind .
+
+witcher:Arenaria a witcher:Herb ;
+    rdfs:label "Аренария"@ru ;
+    witcher:foundInLocation witcher:Velen,
+        witcher:White_Orchard .
+
+witcher:Axii a witcher:WitcherSign ;
+    rdfs:label "Знак Axii"@ru .
+
+witcher:Beast a owl:Class ;
+    rdfs:subClassOf witcher:Monster .
+
+witcher:Beast_Oil a witcher:Oil ;
+    rdfs:label "Масло против зверей"@ru .
+
+witcher:Creature a owl:Class .
+
+witcher:CursedOne a owl:Class ;
+    rdfs:subClassOf witcher:Monster .
+
+witcher:Cursed_Oil a witcher:Oil ;
+    rdfs:label "Масло против проклятых"@ru .
+
+witcher:Draconid a owl:Class ;
+    rdfs:subClassOf witcher:Monster .
+
+witcher:Draconid_Oil a witcher:Oil ;
+    rdfs:label "Масло против драконидов"@ru .
+
+witcher:Ekimma a witcher:Vampire ;
+    rdfs:label "Экимма"@ru ;
+    witcher:dangerRank "Medium"^^xsd:string ;
+    witcher:foundInLocation witcher:Velen ;
+    witcher:hasLevel 15 ;
+    witcher:hasVulnerability witcher:Igni,
+        witcher:Moon_Dust,
+        witcher:Vampire_Oil .
+
+witcher:Ekimma_Hide a witcher:MonsterLoot ;
+    rdfs:label "Шкура экиммы"@ru ;
+    witcher:droppedBy witcher:Ekimma .
+
+witcher:Elementa a owl:Class ;
+    rdfs:subClassOf witcher:Monster .
+
+witcher:Elementa_Oil a witcher:Oil ;
+    rdfs:label "Масло против магических тварей"@ru .
+
+witcher:Ghoul a witcher:Necrophage ;
+    rdfs:label "Гуль"@ru ;
+    witcher:dangerRank "Low"^^xsd:string ;
+    witcher:foundInLocation witcher:White_Orchard ;
+    witcher:hasLevel 3 ;
+    witcher:hasVulnerability witcher:Igni,
+        witcher:Necrophage_Oil .
+
+witcher:Ghoul_Blood a witcher:MonsterLoot ;
+    rdfs:label "Кровь гуля"@ru ;
+    witcher:droppedBy witcher:Alghoul,
+        witcher:Ghoul .
+
+witcher:Hybrid a owl:Class ;
+    rdfs:subClassOf witcher:Monster .
+
+witcher:Hybrid_Oil a witcher:Oil ;
+    rdfs:label "Масло против гибридов"@ru .
+
+witcher:Insectoid a owl:Class ;
+    rdfs:subClassOf witcher:Monster .
+
+witcher:Insectoid_Oil a witcher:Oil ;
+    rdfs:label "Масло против инсектоидов"@ru .
+
+witcher:Manoff_Root a witcher:Herb ;
+    rdfs:label "Корень мандрагоры"@ru ;
+    witcher:foundInLocation witcher:Velen .
+
+witcher:Nekker a witcher:Ogroid ;
+    rdfs:label "Накер"@ru ;
+    witcher:dangerRank "Low"^^xsd:string ;
+    witcher:foundInLocation witcher:Velen ;
+    witcher:hasLevel 6 ;
+    witcher:hasVulnerability witcher:Northern_Wind,
+        witcher:Ogroid_Oil .
+
+witcher:Nekker_Eye a witcher:MonsterLoot ;
+    rdfs:label "Глаз накера"@ru ;
+    witcher:droppedBy witcher:Nekker .
+
+witcher:Novigrad a witcher:Location ;
+    rdfs:label "Novigrad"@en .
+
+witcher:Recipe_Grapeshot_Standard a witcher:Recipe ;
+    witcher:recipeTier "Standard"^^xsd:string ;
+    witcher:requiresIngredient witcher:Alchemists_Powder,
+        witcher:Blowball .
+
+witcher:Recipe_Necrophage_Oil_Superior a witcher:Recipe ;
+    witcher:recipeTier "Superior"^^xsd:string ;
+    witcher:requiresIngredient witcher:Manoff_Root,
+        witcher:Nekker_Eye ;
+    witcher:upgradesRecipe witcher:Recipe_Necrophage_Oil_Enhanced .
+
+witcher:Recipe_Vampire_Oil_Enhanced a witcher:Recipe ;
+    witcher:recipeTier "Enhanced"^^xsd:string ;
+    witcher:requiresIngredient witcher:Ekimma_Hide ;
+    witcher:upgradesRecipe witcher:Recipe_Vampire_Oil_Standard .
+
+witcher:Specter a owl:Class ;
+    rdfs:subClassOf witcher:Monster .
+
+witcher:Specter_Oil a witcher:Oil ;
+    rdfs:label "Масло против призраков"@ru .
+
+witcher:Yrden a witcher:WitcherSign ;
+    rdfs:label "Знак Yrden"@ru .
+
+witcher:craftedByRecipe a owl:ObjectProperty ;
+    rdfs:domain witcher:AlchemicalProduct ;
+    rdfs:range witcher:Recipe ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+witcher:requiresIngredient a owl:ObjectProperty ;
+    rdfs:domain witcher:Recipe ;
+    rdfs:range witcher:Ingredient ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+witcher:Aard a witcher:WitcherSign ;
+    rdfs:label "Знак Aard"@ru .
+
+witcher:AlchemicalBase a owl:Class ;
+    rdfs:subClassOf witcher:Ingredient .
+
+witcher:Blowball a witcher:Herb ;
+    rdfs:label "Одуванчик"@ru ;
+    witcher:foundInLocation witcher:White_Orchard .
+
+witcher:CraftingItem a owl:Class .
+
+witcher:Dog_Tallow a witcher:AlchemicalBase ;
+    rdfs:label "Собачье сало"@ru .
+
+witcher:Grapeshot a witcher:Bomb ;
+    rdfs:label "Картечь"@ru ;
+    witcher:craftedByRecipe witcher:Recipe_Grapeshot_Standard .
+
+witcher:Ogroid a owl:Class ;
+    rdfs:subClassOf witcher:Monster .
+
+witcher:Ogroid_Oil a witcher:Oil ;
+    rdfs:label "Масло против огроидов"@ru .
+
+witcher:Recipe_Necrophage_Oil_Enhanced a witcher:Recipe ;
+    witcher:recipeTier "Enhanced"^^xsd:string ;
+    witcher:requiresIngredient witcher:Arenaria,
+        witcher:Ghoul_Blood ;
+    witcher:upgradesRecipe witcher:Recipe_Necrophage_Oil_Standard .
+
+witcher:Recipe_Necrophage_Oil_Standard a witcher:Recipe ;
+    witcher:recipeTier "Standard"^^xsd:string ;
+    witcher:requiresIngredient witcher:Blowball,
+        witcher:Dog_Tallow .
+
+witcher:Recipe_Vampire_Oil_Standard a witcher:Recipe ;
+    witcher:recipeTier "Standard"^^xsd:string ;
+    witcher:requiresIngredient witcher:Dog_Tallow .
+
+witcher:Relict a owl:Class ;
+    rdfs:subClassOf witcher:Monster .
+
+witcher:Relict_Oil a witcher:Oil ;
+    rdfs:label "Масло против реликтов"@ru .
+
+witcher:Vampire a owl:Class ;
+    rdfs:label "Вампир"@ru ;
+    rdfs:subClassOf witcher:Monster .
+
+witcher:Vampire_Oil a witcher:Oil ;
+    rdfs:label "Масло против вампиров"@ru ;
+    witcher:craftedByRecipe witcher:Recipe_Vampire_Oil_Enhanced,
+        witcher:Recipe_Vampire_Oil_Standard .
+
+witcher:Dimeritium_Bomb a witcher:Bomb ;
+    rdfs:label "Двимеритовая бомба"@ru .
+
+witcher:Necrophage a owl:Class ;
+    rdfs:subClassOf witcher:Monster .
+
+witcher:Necrophage_Oil a witcher:Oil ;
+    rdfs:label "Масло против трупоедов"@ru ;
+    witcher:craftedByRecipe witcher:Recipe_Necrophage_Oil_Enhanced,
+        witcher:Recipe_Necrophage_Oil_Standard,
+        witcher:Recipe_Necrophage_Oil_Superior .
+
+witcher:Northern_Wind a witcher:Bomb ;
+    rdfs:label "Северный ветер"@ru .
+
+witcher:Skellige a witcher:Location ;
+    rdfs:label "Skellige"@en .
+
+witcher:Vulnerability a owl:Class .
+
+witcher:AlchemicalProduct a owl:Class ;
+    rdfs:subClassOf witcher:Vulnerability .
+
+witcher:Moon_Dust a witcher:Bomb ;
+    rdfs:label "Лунная пыль"@ru .
+
+witcher:Bomb a owl:Class ;
+    rdfs:subClassOf witcher:AlchemicalProduct .
+
+witcher:Herb a owl:Class ;
+    rdfs:subClassOf witcher:Ingredient .
+
+witcher:Ingredient a owl:Class ;
+    rdfs:subClassOf witcher:CraftingItem .
+
+witcher:MonsterLoot a owl:Class ;
+    rdfs:subClassOf witcher:Ingredient .
+
+witcher:WitcherSign a owl:Class ;
+    rdfs:subClassOf witcher:Vulnerability .
+
+witcher:Location a owl:Class .
+
+witcher:White_Orchard a witcher:Location ;
+    rdfs:label "White Orchard"@en .
+
+witcher:Igni a witcher:WitcherSign,
+        owl:NamedIndividual ;
+    rdfs:label "Знак Igni"@ru .
+
+witcher:Velen a witcher:Location ;
+    rdfs:label "Velen"@en .
+
+witcher:Oil a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty witcher:craftedByRecipe ;
+            owl:someValuesFrom witcher:Recipe ],
+        witcher:AlchemicalProduct .
+
+witcher:Recipe a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty witcher:requiresIngredient ;
+            owl:someValuesFrom witcher:Ingredient ],
+        witcher:CraftingItem .
+
+witcher:Monster a owl:Class ;
+    rdfs:subClassOf witcher:Creature .
+
