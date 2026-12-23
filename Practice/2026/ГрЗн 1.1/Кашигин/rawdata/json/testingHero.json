@@ -1,0 +1,131 @@
+[
+  {
+    "heroName": "Hulk",
+    "role": "Vanguard",
+    "health": 650,
+    "shield": 0,
+    "maxBonusHealth": 500,
+    "movementSpeed": 6.5,
+    "ammo": 0,
+    "reloadTime": 0,
+    "attackInterval": 0.5,
+    "projectileSpeed": 0,
+    "headshotMultiplier": 1.0,
+    "ultimateEnergyCost": 3400,
+    "movementType": "GroundMovement",
+    "attackType": "melee",
+    "playstyle": "Dive",
+    "difficulty": 4,
+    "abilities": [
+      {
+        "name": "Heavy Blow",
+        "abilityKey": "LMB",
+        "isUltimate": false,
+        "charges": 1,
+        "cooldown": 0,
+        "castTime": 0,
+        "duration": 0,
+        "ccDuration": 0,
+        "distance": 4,
+        "radius": 2,
+        "damage": 40,
+        "heal": 0,
+        "shieldHealth": 0,
+        "targetType": "TargetEnemy",
+        "abilityMechanics": []
+      },
+      {
+        "name": "Radioactive Lockdown",
+        "abilityKey": "RMB",
+        "isUltimate": false,
+        "charges": 1,
+        "cooldown": 15,
+        "castTime": 0.2,
+        "duration": 3.0,
+        "ccDuration": 3.0,
+        "distance": 20,
+        "radius": 0,
+        "damage": 5,
+        "heal": 0,
+        "shieldHealth": 0,
+        "targetType": "TargetEnemy",
+        "abilityMechanics": ["Immobilize"]
+      },
+      {
+        "name": "Indestructible Guard",
+        "abilityKey": "LShift",
+        "isUltimate": false,
+        "charges": 1,
+        "cooldown": 12,
+        "castTime": 0,
+        "duration": 2.5,
+        "ccDuration": 0,
+        "distance": 0,
+        "radius": 5,
+        "damage": 0,
+        "heal": 0,
+        "shieldHealth": 200,
+        "targetType": "TargetAlly",
+        "abilityMechanics": ["ShieldBarrier", "BonusHealth", "Cleanse", "Unstoppable"]
+      },
+      {
+        "name": "Gamma Burst",
+        "abilityKey": "E",
+        "isUltimate": false,
+        "charges": 1,
+        "cooldown": 8,
+        "castTime": 0.2,
+        "duration": 0,
+        "ccDuration": 0,
+        "distance": 20,
+        "radius": 2,
+        "damage": 70,
+        "heal": 0,
+        "shieldHealth": 0,
+        "targetType": "TargetEnemy",
+        "abilityMechanics": []
+      },
+      {
+        "name": "Hulk Smash!",
+        "abilityKey": "Q",
+        "isUltimate": true,
+        "charges": 1,
+        "cooldown": 0,
+        "castTime": 0.8,
+        "duration": 12.0,
+        "ccDuration": 0.8,
+        "distance": 5,
+        "radius": 5,
+        "damage": 200,
+        "heal": 0,
+        "shieldHealth": 500,
+        "targetType": "TargetSelf",
+        "abilityMechanics": ["FormChange", "BonusHealth", "Knockback"]
+      }
+    ],
+    "teamups": [
+      {
+        "name": "Gamma Fastball",
+        "withHero": "Wolverine",
+        "teamupEffects": ["grants_active_ability", "grants_mobility_dash"],
+        "activationEffect": {
+          "abilityName": "Gamma Fastball",
+          "cooldown": 18,
+          "bonusValue": "launch + knockback",
+          "description": "active_fastball_launch"
+        }
+      },
+      {
+        "name": "Savage Slam",
+        "withHero": "Captain America",
+        "teamupEffects": ["grants_active_ability", "applies_slow_cc"],
+        "activationEffect": {
+          "abilityName": "Savage Slam",
+          "cooldown": 20,
+          "bonusValue": "aoe shockwave",
+          "description": "active_slam_cc_burst"
+        }
+      }
+    ]
+  }
+]
