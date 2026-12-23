@@ -100,8 +100,9 @@ python build_graph_and_query.py
 
 # 3. Запуск ноутбука с эмбеддингами
 jupyter notebook kg_witcher_embeddings.ipynb
+```
 
-
+6. Состав репозитория
 Файл	Описание
 witcher.rdf	Онтология предметной области (TBox) в формате RDF/XML (Protégé)
 witcher_knowledge_graph.ttl	Заполненный граф знаний (ABox + TBox, 329 триплетов)
