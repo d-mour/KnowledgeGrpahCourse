@@ -1,0 +1,433 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph/"
+     xml:base="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:ClashRoyaleKnowledgeGraph="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#applicableTo -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#applicableTo">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardSynergy"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#GameMode"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#contains -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#contains">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Deck"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Card"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#describedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#describedBy">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Archetype"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardRole"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardStatistic"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardSynergy"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#DeckStatistic"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#DataSourse"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#hasArchetype -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#hasArchetype">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Deck"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Archetype"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#hasCardStatistic -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#hasCardStatistic">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Card"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardStatistic"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#hasDeckStatistic -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#hasDeckStatistic">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Deck"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#DeckStatistic"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#hasRole -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#hasRole">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Card"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardRole"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#involvesCard -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#involvesCard">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardSynergy"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Card"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#suitableFor -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#suitableFor">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Deck"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#GameMode"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#cardRating -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#cardRating">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardStatistic"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#cardUsageRate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#cardUsageRate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardStatistic"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#cardWinRate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#cardWinRate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardStatistic"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#deckRating -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#deckRating">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#DeckStatistic"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#deckUsageRate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#deckUsageRate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#DeckStatistic"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#deckWinRate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#deckWinRate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#DeckStatistic"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#description -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#description">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Archetype"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardRole"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#GameMode"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#elixirCost -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#elixirCost">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Card"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#name -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#name">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Card"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#synergyScore -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#synergyScore">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardSynergy"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#url -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#url">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#DataSourse"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Archetype -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Archetype">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Classification"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Card -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Card">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#GameObject"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#hasCardStatistic"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardStatistic"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardRole -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardRole">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Classification"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardStatistic -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardStatistic">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Statistic"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardSynergy -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardSynergy">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#involvesCard"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Card"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Classification -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Classification"/>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#DataSourse -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#DataSourse"/>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Deck -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Deck">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#GameObject"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#contains"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">8</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Card"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#hasDeckStatistic"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#DeckStatistic"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#DeckStatistic -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#DeckStatistic">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Statistic"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#GameMode -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#GameMode">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#GameObject"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#GameObject -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#GameObject"/>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Statistic -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Statistic"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Deck001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Deck001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Deck"/>
+        <ClashRoyaleKnowledgeGraph:contains rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Earthquake"/>
+        <ClashRoyaleKnowledgeGraph:contains rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#HogRider"/>
+        <ClashRoyaleKnowledgeGraph:hasArchetype rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Hog_Cycle"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Earthquake -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Earthquake">
+        <rdf:type rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Card"/>
+        <ClashRoyaleKnowledgeGraph:elixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</ClashRoyaleKnowledgeGraph:elixirCost>
+        <ClashRoyaleKnowledgeGraph:name rdf:datatype="http://www.w3.org/1999/02/22-rdf-syntax-ns#langString">Earthquake</ClashRoyaleKnowledgeGraph:name>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#HogEarthquakeSynergy -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#HogEarthquakeSynergy">
+        <rdf:type rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#CardSynergy"/>
+        <ClashRoyaleKnowledgeGraph:involvesCard rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Earthquake"/>
+        <ClashRoyaleKnowledgeGraph:involvesCard rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#HogRider"/>
+        <ClashRoyaleKnowledgeGraph:synergyScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.85</ClashRoyaleKnowledgeGraph:synergyScore>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#HogRider -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#HogRider">
+        <rdf:type rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Card"/>
+        <ClashRoyaleKnowledgeGraph:elixirCost rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</ClashRoyaleKnowledgeGraph:elixirCost>
+        <ClashRoyaleKnowledgeGraph:name>HogRider</ClashRoyaleKnowledgeGraph:name>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Hog_Cycle -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Hog_Cycle">
+        <rdf:type rdf:resource="http://www.semanticweb.org/алексей/ontologies/2026/9/ClashRoyaleKnowledgeGraph#Archetype"/>
+        <ClashRoyaleKnowledgeGraph:description>Колода с быстрым циклом карт вокруг Hog Rider</ClashRoyaleKnowledgeGraph:description>
+        <ClashRoyaleKnowledgeGraph:name>Hog_Cycle</ClashRoyaleKnowledgeGraph:name>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
