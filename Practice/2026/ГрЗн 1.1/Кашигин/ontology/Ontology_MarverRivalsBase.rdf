@@ -1,0 +1,1218 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16/"
+     xml:base="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#counteredBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#counteredBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#empowers -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#empowers">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamUp"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Ability"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#gainAbilityAccessTo -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#gainAbilityAccessTo">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamUp"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Ability"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasAbility -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasAbility">
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Ability"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasAbilityMechanics -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasAbilityMechanics">
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasAdvantageOn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasAdvantageOn">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Environment"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasAttackType -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasAttackType">
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageDeliveryType"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasDisadvantageOn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasDisadvantageOn">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Environment"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasEnvironment -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasEnvironment">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MapStage"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Environment"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasGameType -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasGameType">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Map"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMode"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasHero -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasHero">
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Character"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasMapStage -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasMapStage">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Map"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MapStage"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasMovementType -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasMovementType">
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MovementType"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasPlaystyle -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasPlaystyle">
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Playstyle"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasTargeting -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasTargeting">
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Target"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasTeamUpWith -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasTeamUpWith">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Character"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Character"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#isTeamUpAnchorTo -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#isTeamUpAnchorTo">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Character"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamUp"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#partOfComposition -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#partOfComposition">
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamComposition"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#partOfMap -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#partOfMap">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MapStage"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Map"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#partOfTeamUp -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#partOfTeamUp">
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamUp"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasAmmo -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasAmmo">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasCheckpointCount -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasCheckpointCount">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#int"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasCooldown -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasCooldown">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasCritDamage -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasCritDamage">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasDamage -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasDamage">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasDifficulty -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasDifficulty">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasDuratiuon -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasDuratiuon">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasEnergyCost -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasEnergyCost">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasFiringInterval -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasFiringInterval">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasHeadshotMultiplier -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasHeadshotMultiplier">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasHeal -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasHeal">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Heal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasHealReduction -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasHealReduction">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasHealth -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasHealth">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasMaxBonusHealth -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasMaxBonusHealth">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasPalletCount -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasPalletCount">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasProjectileSpeed -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasProjectileSpeed">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasRadius -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasRadius">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasRange -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasRange">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasReloadTime -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasReloadTime">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasShieldHealth -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasShieldHealth">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasSpeed -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasSpeed">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasTimeEffect -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasTimeEffect">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasUltimateEnergyCost -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#hasUltimateEnergyCost">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#isPassiveAbility -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#isPassiveAbility">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#ATK -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#ATK">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamSide"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Ability -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Ability">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameEntity"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Accelerate -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Accelerate">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Buff"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AutoAim -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AutoAim">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Ranged"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Ban -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Ban">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameRule"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Blind -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Blind">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Debuff"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#BlockingSummon -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#BlockingSummon">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Summon"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#BonusHealth -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#BonusHealth">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Heal"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Bruiser -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Bruiser">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Playstyle"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Buff -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Buff">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Buffer -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Buffer">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Playstyle"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#BurstHeal -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#BurstHeal">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Heal"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Character -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Character">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameEntity"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Cleanse -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Cleanse">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Buff"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Clone -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Clone">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Summon"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Control -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Control">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DEF -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DEF">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamSide"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageDealer -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageDealer">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Playstyle"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageDealtReduction -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageDealtReduction">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Debuff"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageDeliveryModifier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageDeliveryModifier">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageDeliveryType -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageDeliveryType">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageOverTime -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageOverTime">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageReceiveReduction -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageReceiveReduction">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Buff"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageSummon -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageSummon">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Summon"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Dash -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Dash">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Escape"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Debuff -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Debuff">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Dive -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Dive">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Playstyle"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DuelistCharacter -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DuelistCharacter">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Character"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Environment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Environment">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#BlindSpots"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Chokepoint"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#CoverDense"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#CrossfireAngles"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DynamicGeometry"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#FlankRoutes"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#HighGround"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#LongSightlines"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MapScanMechanic"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#OpenArea"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Pit"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#SteepIncline"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Teleporters"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TightCorners"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MapStage"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Escape -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Escape">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Flight -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Flight">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Escape"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#FlyMovement -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#FlyMovement">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MovementType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#FormChange -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#FormChange">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameConcept -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameConcept"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameEntity -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameEntity">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameConcept"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameConcept"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMode -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMode">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameModeConvergence"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameModeConvoy"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameModeDomination"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameRule"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameRule -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameRule">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameConcept"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GroundMovement -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GroundMovement">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MovementType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Heal -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Heal">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#HealReduction -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#HealReduction">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Debuff"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Healer -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Healer">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Playstyle"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Hitscan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Hitscan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Ranged"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Immobilize -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Immobilize">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Control"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Knockback -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Knockback">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Control"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Knockdown -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Knockdown">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Control"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Launch -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Launch">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Control"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Map -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Map">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameEntity"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MapStage -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MapStage">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Map"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Melee -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Melee">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageDeliveryType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MovementType -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MovementType">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#NoTarget -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#NoTarget">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Target"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Offtank -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Offtank">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Playstyle"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#PeriodicHeal -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#PeriodicHeal">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Heal"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Pick -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Pick">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameRule"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Playstyle -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Playstyle">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Poke -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Poke">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Playstyle"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Projectile -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Projectile">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Ranged"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Pull -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Pull">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Control"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Push -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Push">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Control"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Ranged -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Ranged">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageDeliveryType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Revive -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Revive">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Heal"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#ShieldBarrier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#ShieldBarrier">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Slow -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Slow">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Debuff"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Sniper -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Sniper">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Playstyle"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#SplashModifier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#SplashModifier">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DamageDeliveryModifier"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#StrategistCharacter -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#StrategistCharacter">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Character"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Summon -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Summon">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#AbilityMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Tank -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Tank">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Playstyle"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Target -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Target">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TargetAlly -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TargetAlly">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Target"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TargetEnemy -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TargetEnemy">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Target"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TargetGround -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TargetGround">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Target"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TargetSelf -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TargetSelf">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Target"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamComposition -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamComposition">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameRule"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamSide -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamSide">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameRule"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamUp -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TeamUp">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameMechanics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Teleport -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Teleport">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Escape"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Throw -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Throw">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Control"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Unstoppable -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Unstoppable">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Buff"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Untargetable -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Untargetable">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Escape"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#VanguardCharacter -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#VanguardCharacter">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Character"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#BlindSpots -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#BlindSpots"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Chokepoint -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Chokepoint"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#CoverDense -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#CoverDense"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#CrossfireAngles -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#CrossfireAngles"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DynamicGeometry -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#DynamicGeometry"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#FlankRoutes -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#FlankRoutes"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameModeConvergence -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameModeConvergence"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameModeConvoy -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameModeConvoy"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameModeDomination -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#GameModeDomination"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#HighGround -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#HighGround"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#LongSightlines -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#LongSightlines">
+        <rdf:type rdf:resource="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Environment"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MapScanMechanic -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#MapScanMechanic"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#OpenArea -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#OpenArea"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Pit -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Pit"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#SteepIncline -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#SteepIncline"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Teleporters -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#Teleporters"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TightCorners -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#TightCorners"/>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

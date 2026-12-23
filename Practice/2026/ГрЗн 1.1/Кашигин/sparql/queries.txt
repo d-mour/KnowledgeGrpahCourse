@@ -1,0 +1,204 @@
+вопросы:
+1. Какие персонажи являются контрпиком героя X
+2. Какой герой подойдёт в команду из героев [X]x5 против команды [Y]x6 на карте Z на стадии N
+3. Топ героев по гибкости (кол-ство тимапов и контрпиков)
+4. Какую команду собрать, в которой будет механика X и закроет наибольшее число тимапов
+5. Какой герой контрит больше всего персонажей
+6. Топ персонажей по участию в тимапах
+7. Топ персонажей по разнообразию механик
+8. Топ ролей по контр способностям
+
+#1
+PREFIX : <http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+    ?label
+(STR(COUNT(DISTINCT ?counterMechanic)) AS ?counterCount)
+WHERE {
+    BIND(:Char_Iron_Man AS ?targetHero)
+    ?targetHero :hasAbility/:hasAbilityMechanics ?targetFeature .
+    ?targetFeature :counterBy ?counterMechanic .
+    ?counterHero rdf:type/rdfs:subClassOf* :Character .
+    ?counterHero :hasAbility/:hasAbilityMechanics ?counterMechanic .
+    FILTER(?counterHero != ?targetHero)
+    ?counterHero rdfs:label ?label .
+}
+GROUP BY ?counterHero ?label
+ORDER BY DESC(COUNT(DISTINCT ?counterMechanic)) ?counterCount
+
+#2
+PREFIX : <http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+     ?candidate
+       (SUM(?score) AS ?totalScore)
+WHERE {
+  ?candidate a :Character .
+  FILTER (?candidate NOT IN (:Char_Emma_Frost, :Char_Punisher, :Char_The_Hood, :Char_Luna_Snow, :Char_White_Fox))
+
+  OPTIONAL {
+    VALUES ?ally { :Char_Emma_Frost :Char_Punisher :Char_The_Hood :Char_Luna_Snow :Char_White_Fox }
+    {?ally :partOfTeamUp ?teamup}
+    .
+    { ?candidate :partOfTeamUp ?teamup . }
+    BIND(1 AS ?synergyScore)
+  }
+
+  OPTIONAL {
+    VALUES ?enemy { :Char_Iron_Man :Char_Angela :Char_Ultron :Char_Human_Torch :Char_Jubilee :Char_Thor }
+    {
+    ?candidate :hasAbility/:hasAbilityMechanics ?characterFeature .
+    ?counter :counterBy ?characterFeature .
+    }
+    .
+    {
+     ?enemy :hasAbility/:hasAbilityMechanics ?toCounter
+    }
+    BIND(1 AS ?counterScore)
+  }
+
+  OPTIONAL {
+    SELECT ?role (COUNT(?ally) AS ?roleCount)
+    WHERE {
+      ?ally :rdfs:subClassOf ?role .
+    }
+    GROUP BY ?role
+  }
+  BIND(IF(COALESCE(?roleCount, 0) >= 2, -500, 0) AS ?rolePenalty)
+
+  OPTIONAL {
+    :MapStage1_Arakko :hasEnvironment ?environment .
+    ?candidate :playstyle ?style .
+    ?style :hasAdvantegeOn ?environment .
+    BIND(2 AS ?mapScore)
+  }
+
+  BIND(COALESCE(?synergyScore, 0) + COALESCE(?counterScore, 0) + COALESCE(?mapScore, 0)  + ?rolePenalty  AS ?score)
+}
+GROUP BY ?candidate
+ORDER BY DESC(?totalScore)
+
+#3
+PREFIX : <http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+   ?label
+    (STR(COUNT(DISTINCT ?counter)) AS ?counterCount)
+    (STR(COUNT(DISTINCT ?teamup)) AS ?uniqueTeamup)
+WHERE {
+    ?character rdf:type/rdfs:subClassOf* :Character .
+    ?character :partOfTeamUp ?teamup .
+
+    ?character :hasAbility/:hasAbilityMechanics ?characterFeature .
+    ?counter :counterBy ?characterFeature .
+    ?character rdfs:label ?label .
+
+}
+GROUP BY ?label
+ORDER BY DESC(COUNT(DISTINCT ?counter)) DESC(COUNT(DISTINCT ?teamup))
+
+#4
+PREFIX : <http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+    ?l1
+    ?l2
+    ?l3
+    (STR(COUNT(DISTINCT ?teamup)) AS ?teamupsCount)
+WHERE {
+    BIND(:Cleanse AS ?targetAbility)
+    ?c1 rdf:type/rdfs:subClassOf* :Character .
+    ?c2 rdf:type/rdfs:subClassOf* :Character .
+    ?c3 rdf:type/rdfs:subClassOf* :Character .
+
+    FILTER(STR(?c1) < STR(?c2) && STR(?c2) < STR(?c3))
+
+    ?member :hasAbility/:hasAbilityMechanics ?targetAbility .
+    FILTER(?member IN (?c1, ?c2, ?c3))
+
+    OPTIONAL {
+        ?teamup a :TeamUp .
+
+        FILTER NOT EXISTS {
+            ?teamup :hasHero ?reqHero .
+            FILTER(?reqHero NOT IN (?c1, ?c2, ?c3))
+        }
+    }
+
+    OPTIONAL { ?c1 rdfs:label ?l1 . }
+    OPTIONAL { ?c2 rdfs:label ?l2 . }
+    OPTIONAL { ?c3 rdfs:label ?l3 . }
+}
+GROUP BY ?c1 ?l1 ?c2 ?l2 ?c3 ?l3
+ORDER BY DESC(COUNT(DISTINCT ?teamup))
+LIMIT 5
+
+#6
+PREFIX : <http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+   ?label
+    (STR(COUNT(DISTINCT ?teamup)) AS ?uniqueTeamup)
+WHERE {
+    ?character rdf:type/rdfs:subClassOf* :Character .
+    ?character rdfs:label ?label .
+    ?character :partOfTeamUp ?teamup .
+}
+GROUP BY ?label
+ORDER BY DESC(COUNT(DISTINCT ?teamup))
+LIMIT 5
+
+#7
+PREFIX : <http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+   ?label
+    (STR(COUNT(DISTINCT ?mechanic)) AS ?uniqueMechanicsCount)
+WHERE {
+    ?character rdf:type/rdfs:subClassOf* :Character .
+    ?character rdfs:label ?label .
+    ?character :hasAbility/:hasAbilityMechanics ?mechanic .
+}
+GROUP BY ?character ?label
+ORDER BY DESC(COUNT(DISTINCT ?mechanic))
+
+#8
+PREFIX : <http://www.semanticweb.org/eviljellyfish/ontologies/2026/11/untitled-ontology-16#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT
+    ?playstyle
+    (STR(COUNT(DISTINCT ?ability)) AS ?counterAbilitiesCount)
+WHERE {
+?playstyle rdfs:subClassOf :Playstyle .
+?playstyle :counterBy ?counterMechanic .
+?ability :hasAbilityMechanics ?counterMechanic .
+}
+GROUP BY ?playstyle
+ORDER BY DESC(COUNT(DISTINCT ?ability))
