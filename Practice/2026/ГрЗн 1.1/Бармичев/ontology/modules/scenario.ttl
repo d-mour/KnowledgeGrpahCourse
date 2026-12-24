@@ -1,0 +1,48 @@
+@prefix scn: <https://example.org/xcom-wotc/scenario#> .
+@prefix x: <https://example.org/xcom-wotc/readiness#> .
+@prefix imp: <https://example.org/xcom-wotc/import#> .
+@prefix item: <https://example.org/xcom-wotc/data/ref/wotc/item-type/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix view: <urn:xcom:view:> .
+
+<https://example.org/xcom-wotc/scenario> a owl:Ontology ;
+    rdfs:label "Область действия и тактические допущения"@ru ;
+    rdfs:comment "Факты пользовательского сценария хранятся отдельно от сохранения. Отсутствие свидетельства оставляет условие непроверенным."@ru .
+
+x:TargetScope a owl:Class .
+x:hasTargetScope a owl:ObjectProperty ; rdfs:domain x:Countermeasure ; rdfs:range x:TargetScope ;
+    rdfs:comment "Область действия способа. Если не указана, слой запросов использует OtherAlly для снятия эффектов, SelfOrAlly для остальных способов."@ru .
+x:Self a x:TargetScope ; rdfs:label "только сам носитель"@ru .
+x:OtherAlly a x:TargetScope ; rdfs:label "другой союзник"@ru .
+x:SelfOrAlly a x:TargetScope ; rdfs:label "носитель или союзник"@ru .
+x:Enemy a x:TargetScope ; rdfs:label "противник"@ru ;
+    rdfs:comment "Импорт не содержит состояний вражеских целей; сейчас этот тип оценивается только без явной цели."@ru .
+
+x:HaywireAttempt x:hasTargetScope x:Enemy .
+x:MindShieldProtection x:hasTargetScope x:Self .
+x:RevivalProtocolRemoval x:hasTargetScope x:OtherAlly .
+x:RevivalProtocolDisorientationRemoval x:hasTargetScope x:OtherAlly .
+x:SolaceAuraProtection x:hasTargetScope x:SelfOrAlly .
+x:SolaceMovementRemoval x:hasTargetScope x:OtherAlly .
+x:BluescreenBonusDamage x:hasTargetScope x:Enemy .
+
+scn:StaticEvidenceMechanism a owl:Class .
+scn:establishedBy a owl:ObjectProperty ; rdfs:domain x:BattleCondition ; rdfs:range scn:StaticEvidenceMechanism .
+scn:requiredItem a owl:ObjectProperty ; rdfs:domain x:BattleCondition ; rdfs:range x:ItemType .
+scn:ActorIsTarget a scn:StaticEvidenceMechanism ; rdfs:comment "Известно, если исполнитель и явно заданная цель совпадают."@ru .
+scn:TargetEquipped a scn:StaticEvidenceMechanism ; rdfs:comment "Известно, если у явно заданной цели есть выданный предмет scn:requiredItem с положительным количеством."@ru .
+x:WithinSolaceAura scn:establishedBy scn:ActorIsTarget .
+x:TargetWearsMindShield scn:establishedBy scn:TargetEquipped ; scn:requiredItem item:MindShield .
+
+scn:TacticalScenario a owl:Class .
+scn:ConditionEvidence a owl:Class .
+scn:forSnapshot a owl:ObjectProperty ; rdfs:domain scn:TacticalScenario ; rdfs:range imp:CampaignSnapshot .
+scn:hasEvidence a owl:ObjectProperty ; rdfs:domain scn:TacticalScenario ; rdfs:range scn:ConditionEvidence .
+scn:actor a owl:ObjectProperty ; rdfs:domain scn:ConditionEvidence ; rdfs:range x:SoldierState .
+scn:target a owl:ObjectProperty ; rdfs:domain scn:ConditionEvidence ;
+    rdfs:comment "Цель — боец снимка либо view:UnspecifiedTarget, если условие задано без цели."@ru .
+scn:condition a owl:ObjectProperty ; rdfs:domain scn:ConditionEvidence ; rdfs:range x:BattleCondition .
+scn:value a owl:DatatypeProperty ; rdfs:domain scn:ConditionEvidence ; rdfs:range xsd:boolean .
+view:UnspecifiedTarget a owl:NamedIndividual ; rdfs:label "цель не задана"@ru .

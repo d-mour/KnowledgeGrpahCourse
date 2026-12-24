@@ -1,0 +1,55 @@
+# Проверяет способы и условия для пары «боец — цель».
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX scn: <https://example.org/xcom-wotc/scenario#>
+PREFIX view: <urn:xcom:view:>
+
+CONSTRUCT {
+  ?match view:actor ?actor ; view:rule ?rule ; view:target ?target ; view:scope ?scope .
+  ?match ?evidenceType ?condition .
+}
+WHERE {
+  {
+    SELECT ?actor ?rule ?scope WHERE {
+      GRAPH view:carriers { ?actor view:carries ?rule }
+      OPTIONAL { ?rule x:hasTargetScope ?recordedScope }
+      BIND(COALESCE(?recordedScope,
+           IF(EXISTS { ?rule x:removesEffect ?effect }, x:OtherAlly, x:SelfOrAlly)) AS ?scope)
+    }
+  }
+  { ?snapshot imp:hasSoldierState ?target }
+  UNION
+  { VALUES ?target { view:UnspecifiedTarget } }
+  FILTER(?target = view:UnspecifiedTarget || ?scope = x:SelfOrAlly ||
+         (?actor = ?target && ?scope = x:Self) || (?actor != ?target && ?scope = x:OtherAlly))
+  FILTER(!IF(COALESCE(?hasScenario, true), EXISTS {
+    ?rule x:requiresBattleCondition ?denied .
+    GRAPH <urn:xcom:scenario> {
+      ?scenario scn:forSnapshot ?snapshot ; scn:hasEvidence ?negative .
+      ?negative scn:actor ?actor ; scn:target ?target ; scn:condition ?denied ; scn:value ?negativeValue .
+      FILTER(?negativeValue = false)
+    }
+  }, false))
+
+  BIND(BNODE() AS ?match)
+  OPTIONAL { ?rule x:requiresBattleCondition ?condition }
+  BIND(IF(BOUND(?condition) && COALESCE(?hasScenario, true), EXISTS {
+    GRAPH <urn:xcom:scenario> {
+      ?scenario scn:forSnapshot ?snapshot ; scn:hasEvidence ?positive .
+      ?positive scn:actor ?actor ; scn:target ?target ; scn:condition ?condition ; scn:value ?positiveValue .
+      FILTER(?positiveValue = true)
+    }
+  }, false) AS ?given)
+  BIND(IF(BOUND(?condition) && !?given && ?target != view:UnspecifiedTarget, EXISTS {
+    ?condition scn:establishedBy ?mechanism .
+    FILTER(IF(?mechanism = scn:ActorIsTarget, ?actor = ?target,
+      ?mechanism = scn:TargetEquipped && EXISTS {
+        ?condition scn:requiredItem ?item .
+        ?target x:hasLoadoutEntry ?loadout .
+        ?loadout x:ofItemType ?item ; x:quantity ?quantity .
+        FILTER(?quantity > 0)
+      }))
+  }, false) AS ?known)
+
+  BIND(IF(?given, view:assumed, IF(?known, view:established, view:missing)) AS ?evidenceType)
+}

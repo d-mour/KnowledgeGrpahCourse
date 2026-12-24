@@ -1,0 +1,86 @@
+@prefix prog: <https://example.org/xcom-wotc/progression#> .
+@prefix x: <https://example.org/xcom-wotc/readiness#> .
+@prefix imp: <https://example.org/xcom-wotc/import#> .
+@prefix tech: <https://example.org/xcom-wotc/data/ref/wotc/tech/> .
+@prefix item: <https://example.org/xcom-wotc/data/ref/wotc/item-type/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/xcom-wotc/progression> a owl:Ontology ;
+    rdfs:label "Развитие кампании: два проверенных пути получения предметов"@ru ;
+    rdfs:comment "Справочные правила игры, не утверждения о текущем запасе, ресурсах или возможности немедленного обучения."@ru .
+
+prog:Technology a owl:Class ; rdfs:subClassOf x:GameConcept ;
+    rdfs:label "Исследование или проект испытательного полигона"@ru .
+prog:Research a owl:Class ; rdfs:subClassOf prog:Technology ; rdfs:label "Исследование"@ru .
+prog:ProvingGroundProject a owl:Class ; rdfs:subClassOf prog:Technology ; rdfs:label "Проект испытательного полигона"@ru .
+
+# Это справочные этапы, а не утверждения о выполнении в текущей кампании.
+prog:AcquisitionPhase a owl:Class ; rdfs:subClassOf x:GameConcept ; rdfs:label "Этап получения средства"@ru .
+prog:hasAcquisitionPhase a owl:ObjectProperty ; rdfs:range prog:AcquisitionPhase .
+prog:precedesAcquisitionPhase a owl:ObjectProperty ; rdfs:domain prog:AcquisitionPhase ; rdfs:range prog:AcquisitionPhase .
+prog:phaseCode a owl:DatatypeProperty ; rdfs:domain prog:AcquisitionPhase .
+prog:CompleteResearch a prog:AcquisitionPhase ; prog:phaseCode "research" ;
+    rdfs:label "Завершить исследование"@ru ; prog:precedesAcquisitionPhase prog:UnlockManufacture .
+prog:CompleteProject a prog:AcquisitionPhase ; prog:phaseCode "project" ;
+    rdfs:label "Завершить проект"@ru ; prog:precedesAcquisitionPhase prog:UnlockManufacture .
+prog:UnlockManufacture a prog:AcquisitionPhase ; prog:phaseCode "unlock" ;
+    rdfs:label "Открыть изготовление"@ru ; prog:precedesAcquisitionPhase prog:ManufactureItem .
+prog:ManufactureItem a prog:AcquisitionPhase ; prog:phaseCode "manufacture" ;
+    rdfs:label "Изготовить предмет"@ru ; prog:precedesAcquisitionPhase prog:InWarehouse .
+prog:InWarehouse a prog:AcquisitionPhase ; prog:phaseCode "stock" ;
+    rdfs:label "Предмет на складе"@ru ; prog:precedesAcquisitionPhase prog:EquippedBySoldier .
+prog:EquippedBySoldier a prog:AcquisitionPhase ; prog:phaseCode "equipped" ; rdfs:label "Предмет выдан бойцу"@ru .
+prog:InAbilityTree a prog:AcquisitionPhase ; prog:phaseCode "training_option" ;
+    rdfs:label "Навык в дереве развития"@ru ; prog:precedesAcquisitionPhase prog:LearnedAbility .
+prog:LearnedAbility a prog:AcquisitionPhase ; prog:phaseCode "learned" ; rdfs:label "Навык изучен"@ru .
+prog:completedTech a owl:ObjectProperty ; rdfs:domain imp:CampaignSnapshot ; rdfs:range prog:Technology ;
+    rdfs:label "имеет подтверждённое завершение исследования или проекта"@ru ;
+    rdfs:comment "На записи XComGameState_Tech явно установлено TimesResearched > 0. Отсутствие связи не означает, что технология не изучена."@ru .
+prog:hasTrainingOption a owl:ObjectProperty ; rdfs:domain x:SoldierState ; rdfs:range x:Ability ;
+    rdfs:label "имеет способность в дереве развития"@ru ;
+    rdfs:comment "Наблюдение по AbilityTree, не утверждение о выборе навыка, достаточности ранга или очков."@ru .
+prog:unlocksItem a owl:ObjectProperty ; rdfs:domain prog:Technology ; rdfs:range x:ItemType ;
+    rdfs:label "открывает получение предмета"@ru ;
+    rdfs:comment "Открывает путь к изготовлению; не утверждает наличие предмета, ресурсов или свободной ячейки."@ru .
+
+tech:AutopsySectoid a prog:Technology, prog:Research ; rdfs:label "Вскрытие сектоида"@ru ;
+    prog:hasAcquisitionPhase prog:CompleteResearch ; prog:unlocksItem item:MindShield ; x:hasEvidenceSource prog:UtilityReference .
+item:MindShield prog:hasAcquisitionPhase prog:UnlockManufacture, prog:ManufactureItem, prog:InWarehouse, prog:EquippedBySoldier ;
+    x:hasEvidenceSource prog:UtilityReference .
+x:MindShieldProtection x:hasEvidenceSource prog:UtilityReference .
+prog:UtilityReference a x:EvidenceSource ; rdfs:label "UFOpaedia: Equipment, Utility — Mindshield"@ru ;
+    x:sourceRef "https://www.ufopaedia.org/index.php?title=Equipment_(XCOM2)&oldid=88884#Utility" .
+
+tech:Bluescreen a prog:Technology, prog:ProvingGroundProject ; rdfs:label "Протокол «Синий экран» (проект полигона)"@ru ;
+    prog:hasAcquisitionPhase prog:CompleteProject ; prog:unlocksItem item:BluescreenRounds ; x:hasEvidenceSource prog:AmmunitionReference .
+item:BluescreenRounds a x:ItemType ; rdfs:label "Патроны «Синий экран»"@ru ;
+    prog:hasAcquisitionPhase prog:UnlockManufacture, prog:ManufactureItem, prog:InWarehouse, prog:EquippedBySoldier ;
+    x:gameId "BluescreenRounds" ; x:hasEvidenceSource prog:AmmunitionReference .
+prog:TrainingRankRequirement a owl:Class ; rdfs:subClassOf x:GameConcept ;
+    rdfs:label "Требуемый ранг для способности конкретного класса"@ru .
+prog:hasTrainingRankRequirement a owl:ObjectProperty ; rdfs:domain x:Ability ; rdfs:range prog:TrainingRankRequirement .
+prog:forSoldierClass a owl:ObjectProperty ; rdfs:domain prog:TrainingRankRequirement ; rdfs:range x:SoldierClass .
+prog:requiredSoldierRank a owl:DatatypeProperty ; rdfs:domain prog:TrainingRankRequirement ; rdfs:range xsd:nonNegativeInteger .
+prog:HaywireSpecialistRank a prog:TrainingRankRequirement ; rdfs:label "Sergeant"@en ;
+    prog:forSoldierClass x:SpecialistClass ; prog:requiredSoldierRank "3"^^xsd:nonNegativeInteger ;
+    rdfs:comment "Обычное дерево Specialist: Haywire Protocol находится в строке 2, а экран обучения сравнивает индекс строки < GetRank(). Проверка ранга не подтверждает возможность покупки."@ru ;
+    x:hasEvidenceSource prog:SpecialistRanksReference, prog:RankIndexReference, prog:TrainingRankCheckReference .
+x:HaywireProtocol prog:hasAcquisitionPhase prog:InAbilityTree, prog:LearnedAbility ;
+    prog:hasTrainingRankRequirement prog:HaywireSpecialistRank .
+prog:SpecialistRanksReference a x:EvidenceSource ; rdfs:label "UFOpaedia: Specialist, Abilities — Haywire Protocol (Sergeant)"@en ;
+    x:sourceRef "https://www.ufopaedia.org/index.php?title=Specialist_(XCOM2)&oldid=85377#Abilities" .
+prog:RankIndexReference a x:EvidenceSource ; rdfs:label "WotC Highlander: UIArmory_Promotion.PopulateData — привязка индексов дерева к рангам"@ru ;
+    x:sourceRef "https://github.com/X2CommunityCore/X2WOTCCommunityHighlander/blob/23922dcab76dca71261c93a1abdec5a4efc8acfd/X2WOTCCommunityHighlander/Src/XComGame/Classes/UIArmory_Promotion.uc" .
+prog:TrainingRankCheckReference a x:EvidenceSource ; rdfs:label "WotC Highlander: UIArmory_PromotionHero.CanPurchaseAbility — ранг и покупка"@ru ;
+    x:sourceRef "https://github.com/X2CommunityCore/X2WOTCCommunityHighlander/blob/23922dcab76dca71261c93a1abdec5a4efc8acfd/X2WOTCCommunityHighlander/Src/XComGame/Classes/UIArmory_PromotionHero.uc" .
+x:BluescreenBonusDamage a x:Countermeasure ; rdfs:label "Дополнительный урон по ADVENT MEC патронами «Синий экран»"@ru ;
+    x:addressesEnemyType x:AdventMec ; x:requiresItem item:BluescreenRounds ;
+    x:requiresBattleCondition x:HitWithBluescreenRounds ;
+    x:hasEvidenceSource prog:AmmunitionReference, prog:MecTacticsReference .
+x:HitWithBluescreenRounds a x:BattleCondition ; rdfs:label "Выданные патроны применяются атакой, попавшей по роботизированной цели"@ru .
+prog:AmmunitionReference a x:EvidenceSource ; rdfs:label "UFOpaedia: Equipment, Ammunition — Bluescreen Rounds"@ru ;
+    x:sourceRef "https://www.ufopaedia.org/index.php?title=Equipment_(XCOM2)&oldid=88884#Ammunition" .
+prog:MecTacticsReference a x:EvidenceSource ; rdfs:label "UFOpaedia: ADVENT MEC, Tactics — уязвимость к Bluescreen Rounds"@ru ;
+    x:sourceRef "https://www.ufopaedia.org/index.php?title=ADVENT_MEC_(XCOM2)&oldid=91611#Tactics" .

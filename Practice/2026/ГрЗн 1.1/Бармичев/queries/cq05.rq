@@ -1,0 +1,45 @@
+# Кто и как может снять уже возникший негативный эффект с союзника?
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX view: <urn:xcom:view:>
+
+SELECT DISTINCT ?victim ?unit ?label ?targetStatus ?rule ?ruleStatus
+                ?actor ?actorUnit ?actorLabel ?matchStatus ?missing ?assumed ?established
+WHERE {
+  ?snapshot imp:selectedSquad ?squad ; imp:hasSoldierState ?victim .
+  ?squad x:hasMember ?victim .
+  ?victim imp:unitId ?unit .
+  FILTER(?victim = ?target)
+  OPTIONAL { ?victim rdfs:label ?label }
+
+  OPTIONAL {
+    GRAPH view:applicability {
+      ?summary view:forTarget ?victim ; view:relation x:removesEffect ; view:effect ?effect ;
+               view:enemy view:AnyEnemy ; view:forRule view:AllRules ; view:bestStatus ?best .
+    }
+  }
+  BIND(COALESCE(?best, "catalogue_gap") AS ?targetStatus)
+
+  OPTIONAL {
+    ?rule a x:Countermeasure ; x:removesEffect ?effect .
+    OPTIONAL {
+      ?squad x:hasMember ?actor .
+      ?actor imp:unitId ?actorUnit .
+      GRAPH view:applicability {
+        ?match view:rule ?rule ; view:actor ?actor ; view:target ?victim ; view:status ?matchStatus .
+        OPTIONAL { ?match view:missing ?missing }
+        OPTIONAL { ?match view:assumed ?assumed }
+        OPTIONAL { ?match view:established ?established }
+        FILTER(?actor != ?victim)
+      }
+      OPTIONAL { ?actor rdfs:label ?actorLabel }
+    }
+    GRAPH view:applicability {
+      ?report view:forTarget ?victim ; view:relation x:removesEffect ; view:effect ?effect ;
+              view:enemy view:AnyEnemy ; view:forRule ?rule ; view:bestStatus ?bestRule .
+    }
+  }
+  BIND(COALESCE(?bestRule, "catalogue_gap") AS ?ruleStatus)
+}
+ORDER BY ?unit ?rule ?actorUnit ?missing ?assumed ?established

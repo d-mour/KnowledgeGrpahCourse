@@ -1,0 +1,49 @@
+# У каких способов в отряде нет носителей, есть один или есть подстраховка?
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX view: <urn:xcom:view:>
+
+SELECT DISTINCT ?rule ?carrierCount ?confirmedCount ?conditionalCount ?backup ?status
+                ?actor ?unit ?name ?methodStatus ?kind ?effect ?enemy ?means
+WHERE {
+  {
+    SELECT ?rule ?squad (COUNT(DISTINCT ?person) AS ?carrierCount)
+                 (SUM(IF(?state = "confirmed", 1, 0)) AS ?confirmedCount)
+                 (SUM(IF(?state = "conditional", 1, 0)) AS ?conditionalCount)
+    WHERE {
+      ?snapshot imp:selectedSquad ?squad .
+      ?rule a x:Countermeasure .
+      OPTIONAL {
+        ?squad x:hasMember ?person .
+        GRAPH view:applicability {
+          ?match view:actor ?person ; view:rule ?rule ; view:target ?target ; view:status ?personStatus .
+        }
+      }
+      BIND(COALESCE(?personStatus, "not_found") AS ?state)
+    }
+    GROUP BY ?rule ?squad
+  }
+  BIND(IF(?carrierCount = 0, "none", IF(?carrierCount = 1, "single", "multiple")) AS ?backup)
+  BIND(IF(?confirmedCount > 0, "confirmed", IF(?conditionalCount > 0, "conditional", "not_found")) AS ?status)
+  OPTIONAL {
+    ?squad x:hasMember ?actor .
+    ?actor imp:unitId ?unit .
+    OPTIONAL { ?actor rdfs:label ?label }
+    BIND(COALESCE(?label, STR(?actor)) AS ?name)
+    GRAPH view:applicability {
+      ?evidence view:actor ?actor ; view:rule ?rule ; view:target ?target ; view:status ?methodStatus .
+    }
+  }
+  OPTIONAL {
+    VALUES (?relation ?statusPhase) { (x:preventsEffect "prevent") (x:removesEffect "remove") }
+    ?rule ?relation ?effect .
+  }
+  OPTIONAL { ?rule x:hasCountermeasurePhase/x:phaseCode ?phaseCode }
+  BIND(COALESCE(?statusPhase, ?phaseCode, "direct") AS ?kind)
+  OPTIONAL { ?rule x:addressesEnemyType ?enemy }
+  OPTIONAL { ?rule (x:requiresAbility|x:requiresItem) ?requirement }
+  OPTIONAL { ?rule x:requiresSoldierClass ?class }
+  BIND(COALESCE(?requirement, ?class) AS ?means)
+}
+ORDER BY ?rule ?unit

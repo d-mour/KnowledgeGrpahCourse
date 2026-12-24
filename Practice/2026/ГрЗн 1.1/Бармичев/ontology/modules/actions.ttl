@@ -1,0 +1,51 @@
+@prefix x: <https://example.org/xcom-wotc/readiness#> .
+@prefix ability: <https://example.org/xcom-wotc/data/ref/wotc/ability/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/xcom-wotc/actions> a owl:Ontology ;
+    rdfs:label "Ограниченный каталог действий противников"@ru ;
+    rdfs:comment "Выборка действий Sectoid и обычного ADVENT MEC, не полный список действий, не прогноз попадания и не состав миссии."@ru .
+
+x:ActionOutcome a owl:Class ; rdfs:subClassOf x:GameConcept ; rdfs:label "Исход действия"@ru .
+x:DirectDamageOutcome a owl:Class ; rdfs:subClassOf x:ActionOutcome ; owl:disjointWith x:StatusEffect ;
+    rdfs:label "Прямой урон"@ru .
+x:ActionTargetMode a owl:Class ; rdfs:subClassOf x:GameConcept ; rdfs:label "Тип цели действия"@ru .
+x:hasDirectOutcome a owl:ObjectProperty ; rdfs:range x:DirectDamageOutcome ;
+    rdfs:comment "Описывает возможный прямой урон, не статус и не гарантию попадания."@ru .
+x:hasActionTarget a owl:ObjectProperty ; rdfs:range x:ActionTargetMode .
+x:SingleUnitTarget a x:ActionTargetMode ; rdfs:label "Одна цель"@ru .
+x:AreaTarget a x:ActionTargetMode ; rdfs:label "Целевая область"@ru .
+
+ability:Mindspin x:hasActionTarget x:SingleUnitTarget ;
+    x:mayCauseEffect x:Disorientation, x:MindControl ; x:hasEvidenceSource x:SectoidReference .
+x:Disorientation a x:StatusEffect ; rdfs:label "Дезориентация"@ru ; x:hasEvidenceSource x:SectoidReference .
+x:MindControl a x:StatusEffect ; rdfs:label "Контроль разума"@ru ; x:hasEvidenceSource x:SectoidReference .
+
+# Узлы действий относятся к обычному ADVENT MEC без модификаций. Это
+# описания игровых шаблонов, а не события боя или величины урона.
+x:AdventMec x:hasAction x:MecMagCannonShot, x:MecMicroMissilesAction .
+x:MecMagCannonShot a x:Ability ; rdfs:label "ADVENT Mag Cannon"@en ;
+    x:hasActionTarget x:SingleUnitTarget ; x:hasDirectOutcome x:MecMagCannonDamage ; x:hasEvidenceSource x:MecActionsReference .
+x:MecMicroMissilesAction a x:Ability ; rdfs:label "Micro Missiles"@en ;
+    x:hasActionTarget x:AreaTarget ; x:hasDirectOutcome x:MecMicroMissilesDamage ; x:hasEvidenceSource x:MecActionsReference .
+x:MecMagCannonDamage a x:DirectDamageOutcome ; rdfs:label "Урон одной цели при попадании"@ru ;
+    x:hasEvidenceSource x:MecActionsReference .
+x:MecMicroMissilesDamage a x:DirectDamageOutcome ; rdfs:label "Урон целям в области"@ru ;
+    x:hasEvidenceSource x:MecActionsReference .
+x:MecActionsReference a x:EvidenceSource ; rdfs:label "UFOpaedia: ADVENT MEC, Attributes и Description"@ru ;
+    x:sourceRef "https://www.ufopaedia.org/index.php?title=ADVENT_MEC_(XCOM2)&oldid=91611#Description" .
+
+x:CountermeasurePhase a owl:Class ; rdfs:subClassOf x:GameConcept .
+x:hasCountermeasurePhase a owl:ObjectProperty ; rdfs:domain x:Countermeasure ; rdfs:range x:CountermeasurePhase .
+x:phaseCode a owl:DatatypeProperty ; rdfs:domain x:CountermeasurePhase .
+x:PreventStatus a x:CountermeasurePhase ; x:phaseCode "prevent" .
+x:RemoveStatus a x:CountermeasurePhase ; x:phaseCode "remove" .
+x:AttemptRobotDisable a x:CountermeasurePhase ; x:phaseCode "disable_attempt" .
+x:DealBonusDamage a x:CountermeasurePhase ; x:phaseCode "bonus_damage" .
+x:MindShieldProtection x:hasCountermeasurePhase x:PreventStatus .
+x:SolaceAuraProtection x:hasCountermeasurePhase x:PreventStatus .
+x:RevivalProtocolRemoval x:hasCountermeasurePhase x:RemoveStatus .
+x:SolaceMovementRemoval x:hasCountermeasurePhase x:RemoveStatus .
+x:HaywireAttempt x:hasCountermeasurePhase x:AttemptRobotDisable .
+x:BluescreenBonusDamage x:hasCountermeasurePhase x:DealBonusDamage .

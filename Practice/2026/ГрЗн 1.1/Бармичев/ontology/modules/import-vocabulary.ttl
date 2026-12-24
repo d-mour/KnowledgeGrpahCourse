@@ -1,0 +1,124 @@
+@prefix imp: <https://example.org/xcom-wotc/import#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/xcom-wotc/import> a owl:Ontology ;
+    rdfs:label "Словарь импорта снимков кампании"@ru ;
+    rdfs:comment "Термины, которыми импортёр описывает данные из нормализованного представления кампании XCOM 2: War of the Chosen."@ru .
+
+imp:CampaignSnapshot a owl:Class ;
+    rdfs:label "Снимок кампании"@ru ;
+    rdfs:comment "Состояние кампании, представленное одним импортированным документом; источником может быть сохранение игры или синтетический пример."@ru .
+
+imp:saveSHA256 a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Хеш SHA-256 сохранения"@ru ;
+    rdfs:comment "Хеш файла игрового сохранения, указанный в сведениях об источнике. Для синтетического примера это свойство не записывается."@ru .
+
+imp:schemaVersion a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Версия схемы входных данных"@ru ;
+    rdfs:comment "Версия схемы нормализованного документа кампании, из которого получен снимок."@ru .
+
+imp:gameVersion a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Версия игры"@ru ;
+    rdfs:comment "Обозначение версии игры из поля game_version входного документа."@ru .
+
+imp:tacticalSave a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "Признак тактического сохранения"@ru ;
+    rdfs:comment "Указывает, является ли сохранение тактическим. Если значение в источнике неизвестно, импортёр не записывает это свойство."@ru .
+
+imp:synthetic a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "Признак синтетического источника"@ru ;
+    rdfs:comment "Отмечает источник, подготовленный как синтетический пример, а не полученный из игрового сохранения. Импортёр записывает только значение «истина»."@ru .
+
+imp:filename a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Имя исходного файла"@ru ;
+    rdfs:comment "Имя файла, указанное в сведениях об источнике, а не имя выходного RDF-файла."@ru .
+
+imp:parserName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Название парсера"@ru ;
+    rdfs:comment "Название парсера, указанное во входном документе в сведениях о подготовке данных."@ru .
+
+imp:parserVersion a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Версия парсера"@ru ;
+    rdfs:comment "Версия парсера, указанная во входном документе в сведениях о подготовке данных."@ru .
+
+imp:hasSoldierState a owl:ObjectProperty ;
+    rdfs:label "Содержит состояние солдата"@ru ;
+    rdfs:comment "Связывает снимок кампании с состоянием солдата из списка солдат, независимо от его включения в выбранный отряд."@ru .
+
+imp:unitId a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:label "Идентификатор объекта солдата"@ru ;
+    rdfs:comment "Числовой object_id солдата во входных данных этого снимка; не является сквозным идентификатором между кампаниями."@ru .
+
+imp:nickname a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Позывной солдата"@ru ;
+    rdfs:comment "Позывной из поля nickname в записи солдата, отдельный от его имени и фамилии."@ru .
+
+imp:currentRank a owl:DatatypeProperty ; rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "Текущий ранг бойца"@ru ;
+    rdfs:comment "Значение m_SoldierRank с происхождением. Не индекс строки дерева способностей."@ru .
+imp:rankOrigin a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Происхождение текущего ранга"@ru ;
+    rdfs:comment "serialized — поле присутствует в сохранении; known_game_default — значение по умолчанию в проекции; legacy_unspecified — происхождение не записано в старом JSON."@ru .
+imp:personalAbilityPoints a owl:DatatypeProperty ; rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "Личные очки способностей"@ru ;
+    rdfs:comment "Поле AbilityPoints бойца, только если явно сериализовано. Не общие очки XCOM и не очки действий в бою."@ru .
+imp:personalAbilityPointsOrigin a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Происхождение личных очков способностей"@ru .
+
+imp:hasSkillRecord a owl:ObjectProperty ;
+    rdfs:label "Имеет запись об изученной способности"@ru ;
+    rdfs:comment "Связывает состояние солдата с отдельной записью из списка изученных способностей, а не непосредственно с шаблоном способности."@ru .
+
+imp:ability a owl:ObjectProperty ;
+    rdfs:label "Способность в записи"@ru ;
+    rdfs:comment "Связывает запись об изученной способности с ресурсом способности, найденным или созданным по имени игрового шаблона."@ru .
+
+imp:origin a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Происхождение изученной способности"@ru ;
+    rdfs:comment "Значение поля origin в записи об изученной способности солдата."@ru .
+
+imp:weaponSlot a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Ячейка оружия для способности"@ru ;
+    rdfs:comment "Обозначение ячейки оружия, указанное в записи об изученной способности; не обозначает конкретный предмет снаряжения."@ru .
+
+imp:rankIndex a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:label "Индекс ранга способности"@ru ;
+    rdfs:comment "Числовой индекс ранга из поля rank_index записи об изученной способности, а не текущий ранг солдата."@ru .
+
+imp:branchIndex a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:label "Индекс ветви способности"@ru ;
+    rdfs:comment "Числовой индекс ветви из поля branch_index записи об изученной способности."@ru .
+
+imp:requiredRank a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:label "Требуемый ранг для способности"@ru ;
+    rdfs:comment "Требуемый ранг, указанный в поле required_rank записи об изученной способности."@ru .
+
+imp:stockSnapshot a owl:ObjectProperty ;
+    rdfs:label "Имеет снимок склада"@ru ;
+    rdfs:comment "Связывает снимок кампании со снимком склада, если во входных данных есть список складских предметов, в том числе пустой."@ru .
+
+imp:quantityOrigin a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Источник значения количества"@ru ;
+    rdfs:comment "Указывает, записано ли количество предметов в сохранении (serialized) или взято из известного игрового значения по умолчанию (known_game_default). Применяется как к снаряжению солдата, так и к складской записи."@ru .
+
+imp:inventorySlot a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Ячейка снаряжения солдата"@ru ;
+    rdfs:comment "Обозначение ячейки инвентаря из записи о предмете, выданном солдату."@ru .
+
+imp:selectedSquad a owl:ObjectProperty ;
+    rdfs:label "Имеет выбранный отряд"@ru ;
+    rdfs:comment "Связывает снимок кампании со снимком выбранного отряда, если во входных данных есть хотя бы одна занятая позиция."@ru .
+
+imp:hasSlot a owl:ObjectProperty ;
+    rdfs:label "Имеет занятую позицию"@ru ;
+    rdfs:comment "Связывает снимок выбранного отряда с отдельной занятой позицией; пустые позиции импортёр не переносит."@ru .
+
+imp:slotIndex a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:label "Индекс позиции в отряде"@ru ;
+    rdfs:comment "Неотрицательный индекс занятой позиции из поля slot_index; сохраняется без перенумерации пустых или занятых позиций."@ru .
+
+imp:occupant a owl:ObjectProperty ;
+    rdfs:label "Солдат на позиции"@ru ;
+    rdfs:comment "Связывает занятую позицию выбранного отряда с состоянием солдата, который её занимает в этом снимке."@ru .

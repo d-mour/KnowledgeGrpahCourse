@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:xcom="https://example.org/xcom-wotc/readiness#"
+>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#preventsEffect">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">предотвращает наложение эффекта при выполнении условий</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#StatusEffect"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#HaywireTrainedSpecialist">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Специалист с Haywire Protocol</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#SoldierState"/>
+    <owl:equivalentClass rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#RevivalProtocolRemoval">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:label xml:lang="ru">Адресное снятие паники протоколом восстановления</rdfs:label>
+    <xcom:addressesEnemyType rdf:resource="https://example.org/xcom-wotc/readiness#Sectoid"/>
+    <xcom:hasEvidenceSource rdf:resource="https://example.org/xcom-wotc/readiness#RevivalReference"/>
+    <xcom:removesEffect rdf:resource="https://example.org/xcom-wotc/readiness#Panic"/>
+    <xcom:requiresAbility rdf:resource="https://example.org/xcom-wotc/data/ref/wotc/ability/RevivalProtocol"/>
+    <xcom:requiresBattleCondition rdf:resource="https://example.org/xcom-wotc/readiness#RevivalEligibleTarget"/>
+    <xcom:requiresBattleCondition rdf:resource="https://example.org/xcom-wotc/readiness#RevivalReadyUser"/>
+    <xcom:requiresSoldierClass rdf:resource="https://example.org/xcom-wotc/readiness#SpecialistClass"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#RevivalProtocolDisorientationRemoval">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:label xml:lang="ru">Снятие дезориентации через Revival Protocol</rdfs:label>
+    <xcom:addressesEnemyType rdf:resource="https://example.org/xcom-wotc/readiness#Sectoid"/>
+    <xcom:hasEvidenceSource rdf:resource="https://example.org/xcom-wotc/readiness#RevivalDisorientationReference"/>
+    <xcom:removesEffect rdf:resource="https://example.org/xcom-wotc/readiness#Disorientation"/>
+    <xcom:requiresAbility rdf:resource="https://example.org/xcom-wotc/data/ref/wotc/ability/RevivalProtocol"/>
+    <xcom:requiresBattleCondition rdf:resource="https://example.org/xcom-wotc/readiness#RevivalDisorientedEligibleTarget"/>
+    <xcom:requiresBattleCondition rdf:resource="https://example.org/xcom-wotc/readiness#RevivalReadyUser"/>
+    <xcom:requiresSoldierClass rdf:resource="https://example.org/xcom-wotc/readiness#SpecialistClass"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#SolaceMovementRemoval">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:label xml:lang="ru">Снятие паники аурой Solace при завершении движения</rdfs:label>
+    <xcom:addressesEnemyType rdf:resource="https://example.org/xcom-wotc/readiness#Sectoid"/>
+    <xcom:hasEvidenceSource rdf:resource="https://example.org/xcom-wotc/readiness#SolaceMovementReference"/>
+    <xcom:removesEffect rdf:resource="https://example.org/xcom-wotc/readiness#Panic"/>
+    <xcom:requiresAbility rdf:resource="https://example.org/xcom-wotc/data/ref/wotc/ability/Solace"/>
+    <xcom:requiresBattleCondition rdf:resource="https://example.org/xcom-wotc/readiness#FriendlyInRangeAtMoveEnd"/>
+    <xcom:requiresSoldierClass rdf:resource="https://example.org/xcom-wotc/data/ref/wotc/class/PsiOperative"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#HaywireProtocol">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#Ability"/>
+    <rdfs:label xml:lang="ru">Haywire Protocol</rdfs:label>
+    <xcom:gameId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">HaywireProtocol</xcom:gameId>
+    <xcom:hasEvidenceSource rdf:resource="https://example.org/xcom-wotc/readiness#HaywireReference"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/data/ref/wotc/ability/RevivalProtocol">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#Ability"/>
+    <rdfs:label xml:lang="ru">Протокол восстановления</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb9">
+    <rdf:first rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb6"/>
+    <rdf:rest rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb10"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#rosterComplete">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">полон состав снимка</rdfs:label>
+    <rdfs:comment xml:lang="ru">Все позиции выбранного отряда представлены в графе. Полнота состава не означает полноту сведений о навыках, предметах или складе.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#SquadSnapshot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#TargetWearsMindShield">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#BattleCondition"/>
+    <rdfs:label xml:lang="ru">До атаки щит надет на выбранного бойца</rdfs:label>
+    <rdfs:comment xml:lang="ru">Щит не мешает выбрать носителя целью. Предмет у союзника или на складе не защищает выбранного бойца.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#assumedEffect">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">предполагает эффект в учебном условии</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#EffectAssumption"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#StatusEffect"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#EffectAssumption">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Учебное допущение о состоянии бойца</rdfs:label>
+    <rdfs:comment xml:lang="ru">Связывает бойца и предполагаемый эффект только в контексте упражнения, не приписывая эффект бойцу в снимке.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#PreparationElement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#hasSoldierClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">имеет класс</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#SoldierState"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#SoldierClass"/>
+    <owl:propertyDisjointWith rdf:resource="https://example.org/xcom-wotc/readiness#knownNotInClass"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#ItemRecord">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Запись о предмете</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#CampaignData"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#CampaignData">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Campaign data</rdfs:label>
+    <rdfs:label xml:lang="ru">Данные кампании</rdfs:label>
+    <rdfs:comment xml:lang="ru">Снимки и записи, описывающие состав отряда, состояние бойцов, выданную экипировку и складские остатки. Группа включает записи учебных конфигураций; её имя не подтверждает происхождение данных из реального сохранения.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#CampaignBasedScenario">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Сценарий по сведениям кампании</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#Scenario"/>
+    <owl:disjointWith rdf:resource="https://example.org/xcom-wotc/readiness#WhatIfScenario"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#SolaceAuraReference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#EvidenceSource"/>
+    <rdfs:label xml:lang="ru">Описание Solace и шаблон ауры WotC</rdfs:label>
+    <rdfs:comment xml:lang="ru">Описание называет панику, шаблон подтверждает союзные цели. Точный радиус не моделируется.</rdfs:comment>
+    <xcom:sourceRef>https://github.com/X2CommunityCore/X2WOTCCommunityHighlander/blob/584cdf6dc4336b3e28566c812d9a516038ace9b3/X2WOTCCommunityHighlander/Src/XComGame/Classes/X2Ability_PsiOperativeAbilitySet.uc#L297-L308</xcom:sourceRef>
+    <xcom:sourceRef>https://www.ufopaedia.org/index.php?title=Psi_Operative_%28XCOM2%29&amp;oldid=90872#Abilities</xcom:sourceRef>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#SpecialistClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#SoldierClass"/>
+    <rdfs:label xml:lang="en">Specialist</rdfs:label>
+    <rdfs:label xml:lang="ru">Специалист</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#WhatIfScenario">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Учебный вариант</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#Scenario"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#RevivalEligibleTarget">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#BattleCondition"/>
+    <rdfs:label xml:lang="ru">Выбрана одна допустимая паникующая цель</rdfs:label>
+    <rdfs:comment xml:lang="ru">Бойца можно восстановить, его не переносят, и им управляет тот же игрок, что и исполнителем. Активная паника удовлетворяет проверке статуса; контроль разума — иной эффект.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#RevivalDisorientedEligibleTarget">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#BattleCondition"/>
+    <rdfs:label xml:lang="ru">Дезориентированного союзника можно восстановить: его не переносят и им управляет тот же игрок</rdfs:label>
+    <rdfs:comment xml:lang="ru">Цель — боевая единица с действующей дезориентацией, для шаблона которой разрешено восстановление (bCanBeRevived). Её не переносят, и ею управляет тот же игрок, что и исполнителем.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#MindShieldProtection">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:label xml:lang="ru">Личная защита от паники ментальным щитом</rdfs:label>
+    <xcom:addressesEnemyType rdf:resource="https://example.org/xcom-wotc/readiness#Sectoid"/>
+    <xcom:hasEvidenceSource rdf:resource="https://example.org/xcom-wotc/readiness#SectoidReference"/>
+    <xcom:preventsEffect rdf:resource="https://example.org/xcom-wotc/readiness#Panic"/>
+    <xcom:requiresBattleCondition rdf:resource="https://example.org/xcom-wotc/readiness#TargetWearsMindShield"/>
+    <xcom:requiresItem rdf:resource="https://example.org/xcom-wotc/data/ref/wotc/item-type/MindShield"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#requiresSoldierClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">требует класс бойца</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#SoldierClass"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/data/ref/wotc/ability/Mindspin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#Ability"/>
+    <rdfs:label xml:lang="ru">Псионическая атака сектоида (Mindspin)</rdfs:label>
+    <rdfs:comment xml:lang="ru">Паника у выбранного бойца — один из исходов, отличный от дезориентации и контроля разума.</rdfs:comment>
+    <xcom:hasEvidenceSource rdf:resource="https://example.org/xcom-wotc/readiness#SectoidReference"/>
+    <xcom:mayCauseEffect rdf:resource="https://example.org/xcom-wotc/readiness#Panic"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#FlashbangGrenade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#ItemType"/>
+    <rdfs:label xml:lang="en">Flashbang Grenade</rdfs:label>
+    <rdfs:label xml:lang="ru">Светошумовая граната</rdfs:label>
+    <xcom:gameId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">FlashbangGrenade</xcom:gameId>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:hasValue rdf:resource="https://example.org/xcom-wotc/readiness#HaywireProtocol"/>
+    <owl:onProperty rdf:resource="https://example.org/xcom-wotc/readiness#learnedAbility"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#SquadWithHaywireCarrier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Отряд с исполнителем Haywire Protocol</rdfs:label>
+    <rdfs:comment xml:lang="ru">Положительный вывод OWL о наличии исполнителя. Условия конкретного хода и шанс успеха здесь не проверяются.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#SquadSnapshot"/>
+    <owl:equivalentClass rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#TacticalConditions">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#BattleCondition"/>
+    <rdfs:label xml:lang="ru">Условия применения в конкретном ходу</rdfs:label>
+    <rdfs:comment xml:lang="ru">Проверяются в игре. Модель оценивает готовность отряда к попытке и не вычисляет исход взлома.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#SolaceAuraProtection">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:label xml:lang="ru">Предотвращение паники в ауре Solace</rdfs:label>
+    <xcom:addressesEnemyType rdf:resource="https://example.org/xcom-wotc/readiness#Sectoid"/>
+    <xcom:hasEvidenceSource rdf:resource="https://example.org/xcom-wotc/readiness#SolaceAuraReference"/>
+    <xcom:preventsEffect rdf:resource="https://example.org/xcom-wotc/readiness#Panic"/>
+    <xcom:requiresAbility rdf:resource="https://example.org/xcom-wotc/data/ref/wotc/ability/Solace"/>
+    <xcom:requiresBattleCondition rdf:resource="https://example.org/xcom-wotc/readiness#WithinSolaceAura"/>
+    <xcom:requiresSoldierClass rdf:resource="https://example.org/xcom-wotc/data/ref/wotc/class/PsiOperative"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#SoldierState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Состояние бойца</rdfs:label>
+    <rdfs:comment xml:lang="ru">Состояние бойца в рассматриваемом снимке. Варианты могут ссылаться на один узел, если его состояние совпадает. При изменении навыков или экипировки создаётся новый узел состояния.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#CampaignData"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#removesEffect">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">снимает действующий эффект при выполнении условий</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#StatusEffect"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:hasValue rdf:resource="https://example.org/xcom-wotc/readiness#SpecialistClass"/>
+    <owl:onProperty rdf:resource="https://example.org/xcom-wotc/readiness#hasSoldierClass"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="modules/actions.ttl"/>
+    <owl:imports rdf:resource="modules/progression.ttl"/>
+    <owl:imports rdf:resource="modules/scenario.ttl"/>
+    <owl:imports rdf:resource="modules/import-vocabulary.ttl"/>
+    <rdfs:label xml:lang="ru">Подготовка отряда к угрозам в XCOM 2: War of the Chosen</rdfs:label>
+    <dcterms:language>ru</dcterms:language>
+    <rdfs:comment xml:lang="ru">Учебный прототип. Описывает подтверждённые факты о навыках, выданных предметах и правилах противодействия. Тактическая доступность и шанс успеха зависят от состояния боя.</rdfs:comment>
+    <owl:versionInfo>0.3.0</owl:versionInfo>
+  </rdf:Description>
+  <owl:ObjectProperty rdf:about="https://example.org/xcom-wotc/bundle#memberOfSquad">
+    <rdfs:label xml:lang="ru">входит в отряд</rdfs:label>
+    <owl:inverseOf rdf:resource="https://example.org/xcom-wotc/readiness#hasMember"/>
+  </owl:ObjectProperty>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#StockEntry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Запись складского остатка</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#ItemRecord"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#LoadoutEntry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Предмет у бойца</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#ItemRecord"/>
+    <owl:disjointWith rdf:resource="https://example.org/xcom-wotc/readiness#StockEntry"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#SoldierClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Игровой класс бойца</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#GameConcept"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb8">
+    <rdf:first rdf:resource="https://example.org/xcom-wotc/readiness#SoldierState"/>
+    <rdf:rest rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#Countermeasure">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Способ противодействия</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#PreparationElement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#requiresAbility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">требует изученную способность</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#Ability"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#GrenadierClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#SoldierClass"/>
+    <rdfs:label xml:lang="en">Grenadier</rdfs:label>
+    <rdfs:label xml:lang="ru">Гренадер</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#SectoidReference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#EvidenceSource"/>
+    <rdfs:label xml:lang="ru">UFOpaedia: сектоид, разделы Info и Strategy</rdfs:label>
+    <rdfs:comment xml:lang="ru">Общая статья XCOM 2; для WotC рассматриваются только обычный сектоид, исход паники и личный щит, без вероятностей и изменений модов.</rdfs:comment>
+    <xcom:sourceRef>https://www.ufopaedia.org/index.php?title=Sectoid_%28XCOM2%29&amp;oldid=91632</xcom:sourceRef>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#RevivalReference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#EvidenceSource"/>
+    <rdfs:label xml:lang="ru">WotC: шаблон Revival Protocol, удаление PanickedName и проверка цели</rdfs:label>
+    <rdfs:comment xml:lang="ru">Исторические ревизии опубликованных определений WotC, а не проверка зарядов или состояния бойцов в кампании.</rdfs:comment>
+    <xcom:sourceRef>https://github.com/X2CommunityCore/X2WOTCCommunityHighlander/blob/5851c9cb5907707b78eb273ec2e1bd38bcbe13a1/X2WOTCCommunityHighlander/Src/XComGame/Classes/X2Ability_SpecialistAbilitySet.uc#L2096-L2108</xcom:sourceRef>
+    <xcom:sourceRef>https://github.com/X2CommunityCore/X2WOTCCommunityHighlander/blob/5851c9cb5907707b78eb273ec2e1bd38bcbe13a1/X2WOTCCommunityHighlander/Src/XComGame/Classes/X2Ability_SpecialistAbilitySet.uc#L716-L739</xcom:sourceRef>
+    <xcom:sourceRef>https://github.com/X2CommunityCore/X2WOTCCommunityHighlander/blob/9d9481ead4130ac7843acd20d6b03fd0f62b6067/X2WOTCCommunityHighlander/Src/XComGame/Classes/X2Condition_RevivalProtocol.uc#L14-L40</xcom:sourceRef>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#RevivalDisorientationReference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#EvidenceSource"/>
+    <rdfs:label xml:lang="ru">WotC: Revival Protocol снимает DisorientedName у допустимой цели</rdfs:label>
+    <rdfs:comment xml:lang="ru">Шаблон способности подключает снятие DisorientedName. Проверка цели допускает IsDisoriented при соблюдении ограничений восстановления и принадлежности одному игроку. UFOpaedia подтверждает снятие дезориентации с союзника.</rdfs:comment>
+    <xcom:sourceRef>https://github.com/X2CommunityCore/X2WOTCCommunityHighlander/blob/5851c9cb5907707b78eb273ec2e1bd38bcbe13a1/X2WOTCCommunityHighlander/Src/XComGame/Classes/X2Ability_SpecialistAbilitySet.uc#L716-L739</xcom:sourceRef>
+    <xcom:sourceRef>https://github.com/X2CommunityCore/X2WOTCCommunityHighlander/blob/5851c9cb5907707b78eb273ec2e1bd38bcbe13a1/X2WOTCCommunityHighlander/Src/XComGame/Classes/X2Ability_SpecialistAbilitySet.uc#L2096-L2108</xcom:sourceRef>
+    <xcom:sourceRef>https://github.com/X2CommunityCore/X2WOTCCommunityHighlander/blob/9d9481ead4130ac7843acd20d6b03fd0f62b6067/X2WOTCCommunityHighlander/Src/XComGame/Classes/X2Condition_RevivalProtocol.uc#L14-L40</xcom:sourceRef>
+    <xcom:sourceRef>https://www.ufopaedia.org/index.php?title=Specialist_(XCOM2)&amp;oldid=85377#Abilities</xcom:sourceRef>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#HaywireAttempt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:label xml:lang="ru">Попытка взлома через Haywire Protocol</rdfs:label>
+    <xcom:addressesEnemyType rdf:resource="https://example.org/xcom-wotc/readiness#AdventMec"/>
+    <xcom:hasEvidenceSource rdf:resource="https://example.org/xcom-wotc/readiness#HaywireReference"/>
+    <xcom:hasEvidenceSource rdf:resource="https://example.org/xcom-wotc/readiness#MecReference"/>
+    <xcom:requiresAbility rdf:resource="https://example.org/xcom-wotc/readiness#HaywireProtocol"/>
+    <xcom:requiresBattleCondition rdf:resource="https://example.org/xcom-wotc/readiness#TacticalConditions"/>
+    <xcom:requiresSoldierClass rdf:resource="https://example.org/xcom-wotc/readiness#SpecialistClass"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#affectedSoldier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">указывает бойца в учебном допущении</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#EffectAssumption"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#SoldierState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#hasStockEntry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">имеет запись склада</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#StockSnapshot"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#StockEntry"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#HaywireReference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#EvidenceSource"/>
+    <rdfs:label xml:lang="ru">XCOM Wiki: Specialist Class</rdfs:label>
+    <xcom:sourceRef rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://xcom.fandom.com/wiki/Specialist_Class_(XCOM_2)</xcom:sourceRef>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#FriendlyInRangeAtMoveEnd">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#BattleCondition"/>
+    <rdfs:label xml:lang="ru">При завершении движения паникующая дружественная цель находится в радиусе Solace</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#ItemType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Тип предмета</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#GameConcept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#hasEffectAssumption">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">задаёт учебное допущение об эффекте</rdfs:label>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#EffectAssumption"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#Scenario">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Сценарий проверки</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#hasLoadoutEntry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">имеет запись экипировки</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#SoldierState"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#LoadoutEntry"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#expectsThreat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">учитывает угрозу</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#Scenario"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#ExpectedThreat"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#ofEnemyType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">относится к типу противника</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#ExpectedThreat"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#EnemyType"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#requiresItem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">требует выданный предмет</rdfs:label>
+    <rdfs:comment xml:lang="ru">Предмет должен быть выдан исполнителю. Запись на складе описывает доступный запас отдельно.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#ItemType"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#learnedAbility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">изучил способность</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#SoldierState"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#Ability"/>
+    <owl:propertyDisjointWith rdf:resource="https://example.org/xcom-wotc/readiness#knownUnlearnedAbility"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#gameId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">идентификатор в игре</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#SquadSnapshot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Снимок состава отряда</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#CampaignData"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#mayCauseEffect">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">может наложить эффект</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#Ability"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#StatusEffect"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#variantOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">является вариантом сценария</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#WhatIfScenario"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#Scenario"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#PreparationElement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Preparation element</rdfs:label>
+    <rdfs:label xml:lang="ru">Подготовка к угрозам</rdfs:label>
+    <rdfs:comment xml:lang="ru">Элементы описания проверки подготовки: ожидаемые угрозы, способы противодействия и условия применения в бою. Принадлежность к этой группе не означает, что требования способа выполнены.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#MecReference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#EvidenceSource"/>
+    <rdfs:label xml:lang="ru">UFOpaedia: ADVENT MEC</rdfs:label>
+    <xcom:sourceRef rdf:datatype="http://www.w3.org/2001/XMLSchema#string">https://www.ufopaedia.org/ADVENT_MEC_(XCOM2)</xcom:sourceRef>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#knownUnlearnedAbility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">подтверждённо не изучил способность</rdfs:label>
+    <rdfs:comment xml:lang="ru">Явное отрицательное наблюдение из источника. Отсутствие связи learnedAbility само по себе не образует такое наблюдение.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#SoldierState"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#Ability"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#WithinSolaceAura">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#BattleCondition"/>
+    <rdfs:label xml:lang="ru">Цель — носитель Solace либо союзник в радиусе его ауры</rdfs:label>
+    <rdfs:comment xml:lang="ru">Условие проверяется до наложения паники. Членства в одном отряде недостаточно.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#StockSnapshot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Снимок склада</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#CampaignData"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#EvidenceSource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Источник сведений</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/xcom-wotc/readiness#hasMember"/>
+    <owl:someValuesFrom rdf:resource="https://example.org/xcom-wotc/readiness#HaywireTrainedSpecialist"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#addressesEnemyType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">подходит против типа противника</rdfs:label>
+    <rdfs:comment xml:lang="ru">Подтверждённая применимость способа к типу цели. Для других типов цели требуются отдельные сведения.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#EnemyType"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#hasAction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">может применять способность</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#EnemyType"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#Ability"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#sourceRef">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">ссылка на исходный материал</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#EvidenceSource"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#Panic">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#StatusEffect"/>
+    <rdfs:label xml:lang="ru">Паника</rdfs:label>
+    <rdfs:comment xml:lang="ru">Тип состояния бойца, а не утверждение о состоянии члена отряда.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#requiresBattleCondition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">зависит от условия в бою</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#Countermeasure"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#BattleCondition"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#basedOnSnapshot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">опирается на снимок кампании</rdfs:label>
+    <rdfs:comment xml:lang="ru">Снимок служит источником исходных данных; учебные допущения не становятся фактами снимка.</rdfs:comment>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/import#CampaignSnapshot"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#hasMember">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">включает бойца</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#SquadSnapshot"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#SoldierState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#Ability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Способность</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#GameConcept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#quantity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">количество</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#ItemRecord"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/data/ref/wotc/item-type/MindShield">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#ItemType"/>
+    <rdfs:label xml:lang="ru">Ментальный щит</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#replacesSoldier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">заменяет бойца</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#WhatIfScenario"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#SoldierState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#SolaceMovementReference">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#EvidenceSource"/>
+    <rdfs:label xml:lang="ru">WotC: обработчик перемещения, проверка дистанции и список очищаемых эффектов Solace</rdfs:label>
+    <xcom:sourceRef>https://github.com/X2CommunityCore/X2WOTCCommunityHighlander/blob/23922dcab76dca71261c93a1abdec5a4efc8acfd/X2WOTCCommunityHighlander/Src/XComGame/Classes/X2StatusEffects.uc#L941-L955</xcom:sourceRef>
+    <xcom:sourceRef>https://github.com/X2CommunityCore/X2WOTCCommunityHighlander/blob/584cdf6dc4336b3e28566c812d9a516038ace9b3/X2WOTCCommunityHighlander/Src/XComGame/Classes/X2Ability_PsiOperativeAbilitySet.uc#L346-L362</xcom:sourceRef>
+    <xcom:sourceRef>https://github.com/X2CommunityCore/X2WOTCCommunityHighlander/blob/584cdf6dc4336b3e28566c812d9a516038ace9b3/X2WOTCCommunityHighlander/Src/XComGame/Classes/X2Ability_PsiOperativeAbilitySet.uc#L373-L378</xcom:sourceRef>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#ExpectedThreat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Ожидаемая угроза</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#PreparationElement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#hasSquad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">имеет отряд</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#Scenario"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#SquadSnapshot"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/data/ref/wotc/class/PsiOperative">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#SoldierClass"/>
+    <rdfs:label xml:lang="ru">Пси-оперативник</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb3">
+    <rdf:first rdf:resource="https://example.org/xcom-wotc/readiness#SquadSnapshot"/>
+    <rdf:rest rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#GameConcept">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Game concept</rdfs:label>
+    <rdfs:label xml:lang="ru">Игровые понятия</rdfs:label>
+    <rdfs:comment xml:lang="ru">Справочные описания игровых классов бойцов, способностей, типов предметов и типов противников. Отличаются от записей о конкретном состоянии кампании.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#sourceObjectId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="ru">идентификатор объекта в сохранении</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#ItemRecord"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#hasStock">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">имеет снимок склада</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#Scenario"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#StockSnapshot"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#EnemyType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Тип противника</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#GameConcept"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#AdventMec">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#RoboticEnemyType"/>
+    <rdfs:label xml:lang="ru">ADVENT MEC</rdfs:label>
+    <xcom:hasEvidenceSource rdf:resource="https://example.org/xcom-wotc/readiness#MecReference"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#BattleCondition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Условие в бою</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#PreparationElement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#hasEvidenceSource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">опирается на источник</rdfs:label>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#EvidenceSource"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#RevivalReadyUser">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#BattleCondition"/>
+    <rdfs:label xml:lang="ru">Живой исполнитель может действовать; есть очко действия и заряд Revival Protocol</rdfs:label>
+    <rdfs:comment xml:lang="ru">Соблюдены стандартные условия применения способности; нужны одно очко действия и один заряд протокола. Изученная способность сама по себе этого не гарантирует.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#RoboticEnemyType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Тип роботизированного противника</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#EnemyType"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#ofItemType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">относится к типу предмета</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#ItemRecord"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#ItemType"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/data/ref/wotc/ability/Solace">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#Ability"/>
+    <rdfs:label xml:lang="ru">Утешение (Solace)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#addsSoldier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">добавляет бойца</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#WhatIfScenario"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#SoldierState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#knownNotInClass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="ru">подтверждённо вне класса</rdfs:label>
+    <rdfs:comment xml:lang="ru">Явно подтверждённое исключение из проверяемого класса. Точный игровой класс при этом может оставаться неизвестным.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://example.org/xcom-wotc/readiness#SoldierState"/>
+    <rdfs:range rdf:resource="https://example.org/xcom-wotc/readiness#SoldierClass"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#StatusEffect">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="ru">Тип эффекта состояния</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/xcom-wotc/readiness#GameConcept"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb10">
+    <rdf:first rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb7"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/xcom-wotc/readiness#Sectoid">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/xcom-wotc/readiness#EnemyType"/>
+    <rdfs:label xml:lang="ru">Обычный сектоид</rdfs:label>
+    <xcom:hasAction rdf:resource="https://example.org/xcom-wotc/data/ref/wotc/ability/Mindspin"/>
+    <xcom:hasEvidenceSource rdf:resource="https://example.org/xcom-wotc/readiness#SectoidReference"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb4">
+    <rdf:first rdf:nodeID="n8dbb8bf54283464c8587c806b07758ceb2"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+</rdf:RDF>
