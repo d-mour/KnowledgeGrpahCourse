@@ -1,0 +1,32 @@
+# Как изменится число носителей каждого способа при замене бойца?
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX view: <urn:xcom:view:>
+
+SELECT ?rule ?before ?after
+       (IF(?before = ?after, "unchanged",
+        IF(?before = 0, "gained",
+        IF(?after = 0, "lost",
+        IF(?after < ?before, "reduced", "increased")))) AS ?change)
+WHERE {
+  SELECT ?rule (SUM(IF(COALESCE(?member, false), 1, 0)) AS ?before)
+               (SUM(IF(COALESCE(?retained, false), 1, 0)) AS ?after)
+  WHERE {
+    ?snapshot imp:selectedSquad ?squad ; imp:hasSoldierState ?outgoing, ?incoming .
+    ?squad x:hasMember ?outgoing .
+    FILTER NOT EXISTS { ?squad x:hasMember ?incoming }
+
+    OPTIONAL {
+      ?rule a x:Countermeasure .
+      OPTIONAL {
+        GRAPH view:carriers { ?person view:carries ?rule }
+        BIND(EXISTS { ?squad x:hasMember ?person } AS ?member)
+        FILTER(?member || ?person = ?incoming)
+        BIND(?person != ?outgoing AS ?retained)
+      }
+    }
+  }
+  GROUP BY ?rule
+  HAVING (COUNT(*) > 0)
+}
+ORDER BY ?rule

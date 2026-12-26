@@ -1,0 +1,42 @@
+# Находит бойцов с нужным классом, навыками и экипировкой.
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX view: <urn:xcom:view:>
+
+CONSTRUCT { ?actor view:carries ?rule }
+WHERE {
+  {
+    SELECT DISTINCT ?actor ?rule WHERE {
+      ?snapshot imp:hasSoldierState ?actor .
+      ?rule a x:Countermeasure .
+      {
+        ?rule x:requiresAbility ?seedAbility .
+        ?actor x:learnedAbility ?seedAbility .
+      } UNION {
+        ?rule x:requiresSoldierClass ?seedClass .
+        ?actor x:hasSoldierClass ?seedClass .
+      } UNION {
+        ?rule x:requiresItem ?seedItem .
+        ?actor x:hasLoadoutEntry ?seedEntry .
+        ?seedEntry x:ofItemType ?seedItem ; x:quantity ?seedQuantity .
+        FILTER(?seedQuantity > 0)
+      }
+    }
+  }
+  FILTER NOT EXISTS {
+    ?rule x:requiresAbility ?ability .
+    FILTER NOT EXISTS { ?actor x:learnedAbility ?ability }
+  }
+  FILTER NOT EXISTS {
+    ?rule x:requiresSoldierClass ?class .
+    FILTER NOT EXISTS { ?actor x:hasSoldierClass ?class }
+  }
+  FILTER NOT EXISTS {
+    ?rule x:requiresItem ?item .
+    FILTER NOT EXISTS {
+      ?actor x:hasLoadoutEntry ?entry .
+      ?entry x:ofItemType ?item ; x:quantity ?quantity .
+      FILTER(?quantity > 0)
+    }
+  }
+}

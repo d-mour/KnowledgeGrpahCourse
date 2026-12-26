@@ -1,0 +1,75 @@
+@prefix imp: <https://example.org/xcom-wotc/import#> .
+@prefix x:   <https://example.org/xcom-wotc/readiness#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+imp:CampaignSnapshotShape a sh:NodeShape ;
+    sh:targetClass imp:CampaignSnapshot ;
+    sh:property [ sh:path x:hasEvidenceSource ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class x:EvidenceSource ] ;
+    sh:property [ sh:path imp:selectedSquad ; sh:maxCount 1 ; sh:class x:SquadSnapshot ] ;
+    sh:property [ sh:path imp:stockSnapshot ; sh:maxCount 1 ; sh:class x:StockSnapshot ] .
+
+imp:EvidenceSourceShape a sh:NodeShape ;
+    sh:targetClass x:EvidenceSource ;
+    sh:property [ sh:path x:sourceRef ; sh:minCount 1 ;
+                  sh:datatype xsd:string ; sh:minLength 1 ] .
+
+imp:SoldierStateShape a sh:NodeShape ;
+    sh:targetObjectsOf imp:hasSoldierState, x:hasMember ;
+    sh:class x:SoldierState ;
+    sh:property [ sh:path x:hasSoldierClass ; sh:class x:SoldierClass ] ;
+    sh:property [ sh:path x:learnedAbility ; sh:class x:Ability ] .
+
+imp:CurrentRankShape a sh:NodeShape ;
+    sh:targetSubjectsOf imp:currentRank, imp:rankOrigin ; sh:class x:SoldierState ;
+    sh:property [ sh:path imp:currentRank ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:nonNegativeInteger ] ;
+    sh:property [ sh:path imp:rankOrigin ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                  sh:in ( "serialized"^^xsd:string "known_game_default"^^xsd:string "legacy_unspecified"^^xsd:string ) ] .
+
+imp:PersonalAbilityPointsShape a sh:NodeShape ;
+    sh:targetSubjectsOf imp:personalAbilityPoints, imp:personalAbilityPointsOrigin ; sh:class x:SoldierState ;
+    sh:property [ sh:path imp:personalAbilityPoints ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:nonNegativeInteger ] ;
+    sh:property [ sh:path imp:personalAbilityPointsOrigin ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                  sh:hasValue "serialized"^^xsd:string ] .
+
+imp:SkillAbilityShape a sh:NodeShape ;
+    sh:targetObjectsOf imp:ability ; sh:class x:Ability .
+
+imp:ItemTypeProperty a sh:PropertyShape ;
+    sh:path x:ofItemType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class x:ItemType .
+
+imp:QuantityOriginProperty a sh:PropertyShape ;
+    sh:path imp:quantityOrigin ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+    sh:in ( "serialized" "serialized"^^xsd:string
+            "known_game_default" "known_game_default"^^xsd:string ) .
+
+imp:QuantifiedRecordShape a sh:NodeShape ;
+    sh:targetSubjectsOf x:quantity ; sh:property imp:QuantityOriginProperty .
+
+imp:LoadoutEntryShape a sh:NodeShape ;
+    sh:targetClass x:LoadoutEntry ; sh:targetObjectsOf x:hasLoadoutEntry ;
+    sh:class x:LoadoutEntry ; sh:not [ sh:class x:StockEntry ] ;
+    sh:property imp:ItemTypeProperty ;
+    sh:property [ sh:path x:quantity ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:nonNegativeInteger ; sh:minInclusive 1 ] .
+
+imp:StockEntryShape a sh:NodeShape ;
+    sh:targetClass x:StockEntry ; sh:targetObjectsOf x:hasStockEntry ;
+    sh:class x:StockEntry ; sh:not [ sh:class x:LoadoutEntry ] ;
+    sh:property imp:ItemTypeProperty ;
+    sh:property [ sh:path x:quantity ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:nonNegativeInteger ; sh:minInclusive 0 ] .
+
+imp:SelectedSquadMembershipShape a sh:NodeShape ;
+    sh:targetObjectsOf imp:selectedSquad ;
+    sh:targetSubjectsOf imp:hasSlot ;
+    sh:property [ sh:path ( imp:hasSlot imp:occupant ) ; sh:equals x:hasMember ;
+                  sh:message "Занятые слоты и список участников отряда должны указывать на одних и тех же бойцов."@ru ] .
+
+imp:OccupiedSlotShape a sh:NodeShape ;
+    sh:targetObjectsOf imp:hasSlot ;
+    sh:property [ sh:path imp:occupant ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class x:SoldierState ] ;
+    sh:property [ sh:path imp:slotIndex ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:integer ; sh:minInclusive 0 ] .

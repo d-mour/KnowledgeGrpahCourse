@@ -1,0 +1,29 @@
+# Какие бойцы обладают наибольшим количеством уникальных для отряда способностей?
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?unit ?name (COUNT(?ability) AS ?uniqueCount)
+       (SUM(IF(BOUND(?ability) && !?hasBackup, 1, 0)) AS ?withoutBackup)
+WHERE {
+  ?snapshot imp:selectedSquad ?squad ; imp:hasSoldierState ?soldier .
+  ?squad x:hasMember ?soldier .
+  ?soldier imp:unitId ?unit .
+  OPTIONAL { ?soldier rdfs:label ?name }
+
+  OPTIONAL {
+    ?soldier x:learnedAbility ?ability .
+    FILTER NOT EXISTS {
+      ?squad x:hasMember ?other .
+      ?other x:learnedAbility ?ability .
+      FILTER(?other != ?soldier)
+    }
+    BIND(EXISTS {
+      ?snapshot imp:hasSoldierState ?reserve .
+      ?reserve x:learnedAbility ?ability .
+      FILTER NOT EXISTS { ?squad x:hasMember ?reserve }
+    } AS ?hasBackup)
+  }
+}
+GROUP BY ?unit ?name
+ORDER BY DESC(?uniqueCount) DESC(?withoutBackup) ?unit

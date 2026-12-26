@@ -1,0 +1,64 @@
+# Кто из резервистов позволяет достичь того же эффекта, что и у заменяемого бойца?
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX view: <urn:xcom:view:>
+
+SELECT DISTINCT ?answerStatus ?candidateCount ?confirmedCount ?conditionalCount
+                ?requestedPhase ?requestedOutcome ?actor ?unit ?name ?role ?actorStatus
+                ?rule ?methodStatus ?methodScope ?missing ?assumed ?established
+WHERE {
+  ?snapshot imp:selectedSquad ?squad .
+  {
+    SELECT ?relation (COUNT(?outgoing) AS ?eligible)
+           (COUNT(DISTINCT ?reserve) AS ?total) (COUNT(DISTINCT ?confirmed) AS ?confirmedTotal)
+    WHERE {
+      BIND(IF(?requestedPhase = "remove", x:removesEffect,
+           IF(?requestedPhase = "prevent", x:preventsEffect, view:DirectOutcome)) AS ?relation)
+      ?method a x:Countermeasure .
+      FILTER(IF(?requestedPhase = "direct", ?method = ?requestedOutcome,
+                EXISTS { ?method ?relation ?requestedOutcome }))
+      OPTIONAL {
+        GRAPH view:applicability {
+          ?match view:rule ?method ; view:target ?target ; view:actor ?person ; view:status ?state .
+        }
+        ?snapshot imp:selectedSquad ?squad .
+        FILTER(?person = ?departing || NOT EXISTS { ?squad x:hasMember ?person })
+        BIND(IF(?person = ?departing, ?person, ?unbound) AS ?outgoing)
+        BIND(IF(?person != ?departing, ?person, ?unbound) AS ?reserve)
+        BIND(IF(?state = "confirmed", ?reserve, ?unbound) AS ?confirmed)
+      }
+    }
+    GROUP BY ?relation
+  }
+  BIND(IF(?eligible > 0, "ok", "outgoing_inapplicable") AS ?answerStatus)
+  BIND(?eligible > 0 || ?target = view:UnspecifiedTarget AS ?showReserves)
+  BIND(IF(?showReserves, ?total, 0) AS ?candidateCount)
+  BIND(IF(?showReserves, ?confirmedTotal, 0) AS ?confirmedCount)
+  BIND(?candidateCount - ?confirmedCount AS ?conditionalCount)
+
+  OPTIONAL {
+    FILTER(?showReserves && (?actor = ?departing || NOT EXISTS { ?squad x:hasMember ?actor }))
+    ?actor imp:unitId ?unit .
+    OPTIONAL { ?actor rdfs:label ?label }
+    BIND(COALESCE(?label, STR(?actor)) AS ?name)
+    BIND(IF(?actor = ?departing, "outgoing", "reserve") AS ?role)
+    GRAPH view:applicability {
+      ?match view:actor ?actor ; view:rule ?rule ; view:target ?target ;
+             view:status ?methodStatus ; view:scope ?methodScope .
+      OPTIONAL { ?match view:missing ?missing }
+      OPTIONAL { ?match view:assumed ?assumed }
+      OPTIONAL { ?match view:established ?established }
+    }
+    FILTER(IF(?requestedPhase = "direct", ?rule = ?requestedOutcome,
+              EXISTS { ?rule ?relation ?requestedOutcome }))
+    BIND(IF(EXISTS {
+      GRAPH view:applicability {
+        ?other view:actor ?actor ; view:rule ?alternative ; view:target ?target ; view:status "confirmed" .
+      }
+      FILTER(IF(?requestedPhase = "direct", ?alternative = ?requestedOutcome,
+                EXISTS { ?alternative ?relation ?requestedOutcome }))
+    }, "confirmed", "conditional") AS ?actorStatus)
+  }
+}
+ORDER BY ?role ?unit ?rule

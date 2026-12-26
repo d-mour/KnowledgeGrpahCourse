@@ -1,0 +1,46 @@
+# Кто защищён от выбранного эффекта и при каких условиях?
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX view: <urn:xcom:view:>
+
+SELECT DISTINCT ?relation ?victim ?unit ?label ?targetStatus ?rule ?ruleStatus
+                ?actor ?actorUnit ?actorLabel ?matchStatus ?missing ?assumed ?established
+WHERE {
+  { SELECT ?relation WHERE { VALUES ?relation { x:preventsEffect x:removesEffect } } }
+  ?snapshot imp:selectedSquad ?squad ; imp:hasSoldierState ?victim .
+  ?squad x:hasMember ?victim .
+  ?victim imp:unitId ?unit .
+  OPTIONAL { ?victim rdfs:label ?label }
+
+  OPTIONAL {
+    GRAPH view:applicability {
+      ?summary view:forTarget ?victim ; view:relation ?relation ; view:effect ?effect ;
+               view:enemy view:AnyEnemy ; view:forRule view:AllRules ; view:bestStatus ?best .
+    }
+  }
+  BIND(COALESCE(?best, "catalogue_gap") AS ?targetStatus)
+
+  OPTIONAL {
+    ?rule a x:Countermeasure ; ?relation ?effect .
+    OPTIONAL {
+      ?squad x:hasMember ?actor .
+      ?actor imp:unitId ?actorUnit .
+      GRAPH view:applicability {
+        ?match view:rule ?rule ; view:actor ?actor ; view:target ?victim ; view:status ?matchStatus .
+        { SELECT ?relation WHERE { VALUES ?relation { x:preventsEffect x:removesEffect } } }
+        FILTER(?relation = x:preventsEffect || ?actor != ?victim)
+        OPTIONAL { ?match view:missing ?missing }
+        OPTIONAL { ?match view:assumed ?assumed }
+        OPTIONAL { ?match view:established ?established }
+      }
+      OPTIONAL { ?actor rdfs:label ?actorLabel }
+    }
+    GRAPH view:applicability {
+      ?report view:forTarget ?victim ; view:relation ?relation ; view:effect ?effect ;
+              view:enemy view:AnyEnemy ; view:forRule ?rule ; view:bestStatus ?bestRule .
+    }
+  }
+  BIND(COALESCE(?bestRule, "catalogue_gap") AS ?ruleStatus)
+}
+ORDER BY ?relation ?unit ?rule ?actorUnit ?missing ?assumed ?established

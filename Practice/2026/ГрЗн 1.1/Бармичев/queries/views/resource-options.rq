@@ -1,0 +1,41 @@
+# Находит кандидатов на обучение или выдачу предмета без проверки стоимости и совместимости слотов.
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX prog: <https://example.org/xcom-wotc/progression#>
+PREFIX view: <urn:xcom:view:>
+
+CONSTRUCT { ?person ?option ?rule }
+WHERE {
+  ?snapshot imp:hasSoldierState ?person .
+  ?rule a x:Countermeasure .
+  FILTER NOT EXISTS {
+    ?rule x:requiresSoldierClass ?class .
+    FILTER NOT EXISTS { ?person x:hasSoldierClass ?class }
+  }
+  BIND(EXISTS {
+    ?rule x:requiresAbility ?skill .
+    FILTER NOT EXISTS { ?person x:learnedAbility ?skill }
+  } AS ?needsTraining)
+
+  FILTER(!?needsTraining || NOT EXISTS {
+    ?rule x:requiresAbility ?skill .
+    FILTER NOT EXISTS { ?person (x:learnedAbility|prog:hasTrainingOption) ?skill }
+  })
+  FILTER(?needsTraining || EXISTS {
+    ?rule x:requiresItem ?item .
+    FILTER NOT EXISTS {
+      ?person x:hasLoadoutEntry ?entry .
+      ?entry x:ofItemType ?item ; x:quantity ?qty .
+      FILTER(?qty > 0)
+    }
+  })
+  FILTER(?needsTraining || NOT EXISTS {
+    ?rule x:requiresItem ?item .
+    FILTER NOT EXISTS {
+      { ?person x:hasLoadoutEntry ?entry } UNION { ?snapshot imp:stockSnapshot/x:hasStockEntry ?entry }
+      ?entry x:ofItemType ?item ; x:quantity ?qty .
+      FILTER(?qty > 0)
+    }
+  })
+  BIND(IF(?needsTraining, view:train, view:issue) AS ?option)
+}

@@ -1,0 +1,60 @@
+@prefix scn: <https://example.org/xcom-wotc/scenario#> .
+@prefix x: <https://example.org/xcom-wotc/readiness#> .
+@prefix imp: <https://example.org/xcom-wotc/import#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix view: <urn:xcom:view:> .
+
+scn:TargetScopeShape a sh:NodeShape ;
+    sh:targetSubjectsOf x:hasTargetScope ;
+    sh:property [ sh:path x:hasTargetScope ; sh:maxCount 1 ;
+                  sh:in ( x:Self x:OtherAlly x:SelfOrAlly x:Enemy ) ] .
+
+scn:StaticEvidenceShape a sh:NodeShape ;
+    sh:targetSubjectsOf scn:establishedBy ;
+    sh:property [ sh:path scn:establishedBy ; sh:in ( scn:ActorIsTarget scn:TargetEquipped ) ] ;
+    sh:or ( [ sh:not [ sh:property [ sh:path scn:establishedBy ; sh:hasValue scn:TargetEquipped ] ] ]
+            [ sh:property [ sh:path scn:requiredItem ; sh:minCount 1 ; sh:maxCount 1 ; sh:class x:ItemType ] ] ) .
+
+scn:TacticalScenarioShape a sh:NodeShape ;
+    sh:targetClass scn:TacticalScenario ;
+    sh:targetSubjectsOf scn:hasEvidence, scn:forSnapshot ;
+    sh:property [ sh:path scn:forSnapshot ; sh:minCount 1 ; sh:maxCount 1 ; sh:class imp:CampaignSnapshot ] ;
+    sh:property [ sh:path scn:hasEvidence ; sh:class scn:ConditionEvidence ] ;
+    sh:sparql [
+        sh:message "Исполнитель и заданная цель должны принадлежать снимку сценария."@ru ;
+        sh:select """
+          PREFIX scn: <https://example.org/xcom-wotc/scenario#>
+          PREFIX imp: <https://example.org/xcom-wotc/import#>
+          PREFIX view: <urn:xcom:view:>
+          SELECT $this WHERE {
+              $this scn:forSnapshot ?snapshot ; scn:hasEvidence ?evidence .
+              ?evidence scn:actor ?actor ; scn:target ?target .
+              FILTER(!EXISTS { ?snapshot imp:hasSoldierState ?actor } ||
+                     (?target != view:UnspecifiedTarget && !EXISTS { ?snapshot imp:hasSoldierState ?target }))
+          }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "Для одной пары и условия нельзя одновременно утверждать true и false в одном снимке."@ru ;
+        sh:select """
+          PREFIX scn: <https://example.org/xcom-wotc/scenario#>
+          SELECT $this WHERE {
+              $this scn:forSnapshot ?snapshot ; scn:hasEvidence ?left .
+              ?other scn:forSnapshot ?snapshot ; scn:hasEvidence ?right .
+              ?left scn:actor ?actor ; scn:target ?target ; scn:condition ?condition ; scn:value ?a .
+              ?right scn:actor ?actor ; scn:target ?target ; scn:condition ?condition ; scn:value ?b .
+              FILTER(?a != ?b)
+          }
+        """
+    ] .
+
+scn:ConditionEvidenceShape a sh:NodeShape ;
+    sh:targetClass scn:ConditionEvidence ; sh:targetObjectsOf scn:hasEvidence ;
+    sh:property [ sh:path [ sh:inversePath scn:hasEvidence ] ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class scn:TacticalScenario ] ;
+    sh:property [ sh:path scn:actor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class x:SoldierState ] ;
+    sh:property [ sh:path scn:target ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:or ( [ sh:class x:SoldierState ] [ sh:in ( view:UnspecifiedTarget ) ] ) ] ;
+    sh:property [ sh:path scn:condition ; sh:minCount 1 ; sh:maxCount 1 ; sh:class x:BattleCondition ] ;
+    sh:property [ sh:path scn:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .

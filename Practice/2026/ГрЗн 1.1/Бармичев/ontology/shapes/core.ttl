@@ -1,0 +1,64 @@
+@prefix x:    <https://example.org/xcom-wotc/readiness#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+x:ScenarioShape a sh:NodeShape ;
+    sh:targetClass x:Scenario ;
+    sh:property [ sh:path x:hasSquad ; sh:minCount 1 ; sh:maxCount 1 ; sh:class x:SquadSnapshot ] ;
+    sh:property [ sh:path x:expectsThreat ; sh:class x:ExpectedThreat ] ;
+    sh:property [ sh:path x:hasStock ; sh:maxCount 1 ; sh:class x:StockSnapshot ] ;
+    sh:property [ sh:path x:hasEvidenceSource ; sh:minCount 1 ; sh:class x:EvidenceSource ] .
+
+x:WhatIfShape a sh:NodeShape ;
+    sh:targetClass x:WhatIfScenario ;
+    sh:property [ sh:path x:variantOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class x:Scenario ] ;
+    sh:property [ sh:path x:replacesSoldier ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class x:SoldierState ; sh:disjoint x:addsSoldier ] ;
+    sh:property [ sh:path x:addsSoldier ; sh:minCount 1 ; sh:maxCount 1 ; sh:class x:SoldierState ] .
+
+x:SquadShape a sh:NodeShape ;
+    sh:targetClass x:SquadSnapshot ;
+    sh:property [ sh:path x:hasMember ; sh:minCount 1 ; sh:class x:SoldierState ] ;
+    sh:property [ sh:path x:rosterComplete ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .
+
+x:SoldierStateShape a sh:NodeShape ;
+    sh:targetClass x:SoldierState ;
+    sh:property [ sh:path x:hasSoldierClass ; sh:maxCount 1 ; sh:class x:SoldierClass ;
+                  sh:disjoint x:knownNotInClass ] ;
+    sh:property [ sh:path x:knownNotInClass ; sh:class x:SoldierClass ] ;
+    sh:property [ sh:path x:learnedAbility ; sh:class x:Ability ; sh:disjoint x:knownUnlearnedAbility ] ;
+    sh:property [ sh:path x:knownUnlearnedAbility ; sh:class x:Ability ] ;
+    sh:property [ sh:path x:hasLoadoutEntry ; sh:class x:LoadoutEntry ] .
+
+x:ExpectedThreatShape a sh:NodeShape ;
+    sh:targetClass x:ExpectedThreat ;
+    sh:property [ sh:path x:ofEnemyType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class x:EnemyType ] .
+
+x:CountermeasureShape a sh:NodeShape ;
+    sh:targetClass x:Countermeasure ;
+    sh:property [ sh:path x:addressesEnemyType ; sh:minCount 1 ; sh:class x:EnemyType ] ;
+    sh:property [ sh:path x:requiresSoldierClass ; sh:maxCount 1 ; sh:class x:SoldierClass ] ;
+    sh:property [ sh:path x:requiresAbility ; sh:maxCount 1 ; sh:class x:Ability ] ;
+    sh:property [ sh:path x:requiresItem ; sh:class x:ItemType ] ;
+    sh:property [ sh:path x:requiresBattleCondition ; sh:class x:BattleCondition ] ;
+    sh:property [ sh:path x:hasEvidenceSource ; sh:minCount 1 ; sh:class x:EvidenceSource ] .
+
+x:HaywireAttemptShape a sh:NodeShape ;
+    sh:targetNode x:HaywireAttempt ;
+    sh:property [ sh:path x:requiresSoldierClass ; sh:minCount 1 ] ;
+    sh:property [ sh:path x:requiresAbility ; sh:minCount 1 ] ;
+    sh:property [ sh:path x:requiresBattleCondition ; sh:minCount 1 ] .
+
+x:ItemRecordShape a sh:NodeShape ;
+    sh:targetClass x:ItemRecord ;
+    sh:property [ sh:path x:ofItemType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class x:ItemType ] ;
+    sh:property [ sh:path x:quantity ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:nonNegativeInteger ; sh:minInclusive 0 ] .
+
+x:LoadoutEntryShape a sh:NodeShape ;
+    sh:targetClass x:LoadoutEntry ;
+    sh:property [ sh:path x:quantity ; sh:minInclusive 1 ] .
+
+x:StockSnapshotShape a sh:NodeShape ;
+    sh:targetClass x:StockSnapshot ;
+    sh:property [ sh:path x:hasStockEntry ; sh:class x:StockEntry ] .

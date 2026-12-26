@@ -1,0 +1,174 @@
+# Чего не хватает для выбранного способа и как его получить?
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX prog: <https://example.org/xcom-wotc/progression#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX view: <urn:xcom:view:>
+
+SELECT DISTINCT ?rule ?route ?status ?selectedSquadKnown ?stockKnown ?hasRequirements ?kind ?outcome
+                ?soldier ?unit ?name ?scope ?ability ?class ?condition
+                ?item ?equipped ?equippedQuantity ?stockEntry ?stockQuantity ?abilityMissing ?itemMissing
+                ?tech ?nextStep ?technologyPhase ?unlockStatus ?manufactureStatus ?stockTotal ?equippedTotal
+                ?bucket ?total ?confirmed ?conditional ?squadCount ?reserveCount ?unknownCount
+                ?currentRank ?rankOrigin ?rankStatus ?requiredRank ?requiredRankLabel
+                ?personalAbilityPoints ?personalAPOrigin ?apStatus
+WHERE {
+  {
+    ?snapshot a imp:CampaignSnapshot .
+    BIND("snapshot" AS ?route)
+    BIND(EXISTS { ?snapshot imp:selectedSquad ?selected } AS ?selectedSquadKnown)
+    BIND(EXISTS { ?snapshot imp:stockSnapshot [] } AS ?stockKnown)
+  } UNION {
+    ?task a x:Countermeasure .
+    ?rule a x:Countermeasure .
+    FILTER(?rule = ?task || EXISTS {
+      VALUES ?phase { x:preventsEffect x:removesEffect }
+      ?rule ?phase ?sameEffect .
+      ?task ?phase ?sameEffect .
+    })
+
+    {
+      ?rule a x:Countermeasure .
+      BIND("catalogue" AS ?route)
+      BIND(EXISTS {
+        ?rule (x:requiresAbility|x:requiresItem|x:requiresSoldierClass) ?prereq
+      } AS ?hasRequirements)
+      BIND(EXISTS { GRAPH view:carriers { ?actor view:carries ?rule } } AS ?hasCarrier)
+      BIND(IF(!?hasCarrier, "not_found", IF(EXISTS { ?rule x:requiresBattleCondition ?need },
+              "conditional", "confirmed")) AS ?status)
+      OPTIONAL {
+        VALUES (?relation ?effectKind) { (x:preventsEffect "prevent") (x:removesEffect "remove") }
+        ?rule ?relation ?effect .
+      }
+      OPTIONAL { ?rule x:hasCountermeasurePhase/x:phaseCode ?phaseCode }
+      BIND(COALESCE(?effectKind, ?phaseCode, "direct") AS ?kind)
+      BIND(COALESCE(?effect, ?rule) AS ?outcome)
+    } UNION {
+      {
+        SELECT ?rule ?bucket ?projection ?personOrRule
+               (COUNT(?person) AS ?total)
+               (SUM(IF(?personStatus = "confirmed", 1, 0)) AS ?confirmed)
+               (SUM(IF(?personStatus = "conditional", 1, 0)) AS ?conditional)
+               (SUM(IF(?personScope = "squad", 1, 0)) AS ?squadCount)
+               (SUM(IF(?personScope = "reserve", 1, 0)) AS ?reserveCount)
+               (SUM(IF(?personScope = "selection_unknown", 1, 0)) AS ?unknownCount)
+                (SAMPLE(?personStatus) AS ?sampleStatus)
+                (SAMPLE(?personScope) AS ?sampleScope)
+        WHERE {
+          ?snapshot imp:hasSoldierState ?person .
+          FILTER EXISTS { ?person imp:unitId ?id }
+          {
+            GRAPH view:carriers { ?person view:carries ?rule }
+            BIND("carrier" AS ?bucket)
+            BIND(IF(EXISTS { ?rule x:requiresBattleCondition ?need },
+                    "conditional", "confirmed") AS ?personStatus)
+          } UNION {
+            VALUES (?option ?bucket ?personStatus) {
+              (view:train "train" "in_tree_purchase_unverified")
+              (view:issue "issue" "in_stock_slot_and_compatibility_unverified")
+            }
+            GRAPH view:resources { ?person ?option ?rule }
+          }
+          OPTIONAL { ?snapshot imp:selectedSquad ?squad }
+          BIND(IF(!BOUND(?squad), "selection_unknown",
+               IF(EXISTS { ?squad x:hasMember ?person }, "squad", "reserve")) AS ?personScope)
+          VALUES ?projection { "detail" "summary" }
+          BIND(IF(?projection = "summary", ?rule, ?person) AS ?personOrRule)
+        }
+        GROUP BY ?rule ?bucket ?projection ?personOrRule
+      }
+      FILTER(BOUND(?projection))
+      BIND(?projection = "detail" AS ?detail)
+      BIND(IF(?detail, ?bucket, "summary") AS ?route)
+      OPTIONAL { ?personOrRule imp:unitId ?unit }
+      BIND(IF(?detail, ?personOrRule, ?unbound) AS ?soldier)
+      BIND(IF(?detail, ?sampleStatus, ?unbound) AS ?status)
+      BIND(IF(?detail, ?sampleScope, ?unbound) AS ?scope)
+      OPTIONAL { ?personOrRule rdfs:label ?label }
+      BIND(IF(?detail, COALESCE(?label, STR(?personOrRule)), ?unbound) AS ?name)
+
+      OPTIONAL { ?personOrRule imp:currentRank ?currentRank ; imp:rankOrigin ?rankOrigin }
+      OPTIONAL {
+        ?personOrRule imp:personalAbilityPoints ?personalAbilityPoints ;
+                      imp:personalAbilityPointsOrigin ?personalAPOrigin .
+      }
+      BIND(IF(?route = "train", IF(BOUND(?personalAbilityPoints), "personal_ap_observed_cost_unverified",
+        "personal_ap_not_observed"), ?unbound) AS ?apStatus)
+      BIND(IF(?route = "train", IF(!BOUND(?currentRank) || ?rankOrigin != "serialized", "rank_not_observed",
+        IF(EXISTS {
+          ?rule x:requiresAbility ?requiredSkill .
+          FILTER NOT EXISTS { ?personOrRule x:learnedAbility ?requiredSkill }
+          ?requiredSkill prog:hasTrainingRankRequirement ?rankCheck .
+          ?rankCheck prog:forSoldierClass ?rankClass ; prog:requiredSoldierRank ?rankThreshold .
+          ?personOrRule x:hasSoldierClass ?rankClass .
+          FILTER(?currentRank < ?rankThreshold)
+        }, "rank_too_low", IF(EXISTS {
+          ?rule x:requiresAbility ?requiredSkill .
+          FILTER NOT EXISTS { ?personOrRule x:learnedAbility ?requiredSkill }
+          FILTER NOT EXISTS {
+            ?requiredSkill prog:hasTrainingRankRequirement ?rankCheck .
+            ?rankCheck prog:forSoldierClass ?rankClass ; prog:requiredSoldierRank ?rankThreshold .
+            ?personOrRule x:hasSoldierClass ?rankClass .
+          }
+        }, "requirements_unverified", "meets_rank_requirement"))), ?unbound) AS ?rankStatus)
+
+      OPTIONAL {
+        ?rule x:requiresAbility ?ability .
+        OPTIONAL {
+          ?ability prog:hasTrainingRankRequirement ?rankRequirement .
+          ?rankRequirement prog:forSoldierClass ?abilityClass ; prog:requiredSoldierRank ?requiredRank .
+          ?personOrRule x:hasSoldierClass ?abilityClass .
+          OPTIONAL { ?rankRequirement rdfs:label ?requiredRankLabel }
+        }
+      }
+      OPTIONAL { ?rule x:requiresSoldierClass ?class }
+      OPTIONAL { ?rule x:requiresBattleCondition ?condition }
+      OPTIONAL {
+        ?rule x:requiresItem ?item .
+        OPTIONAL {
+          ?personOrRule x:hasLoadoutEntry ?equipped .
+          ?equipped x:ofItemType ?item ; x:quantity ?equippedQuantity .
+          FILTER(?equippedQuantity > 0)
+        }
+        OPTIONAL {
+          ?snapshot imp:stockSnapshot/x:hasStockEntry ?stockEntry .
+          ?stockEntry x:ofItemType ?item ; x:quantity ?stockQuantity .
+          FILTER(?stockQuantity > 0)
+        }
+      }
+      BIND(BOUND(?ability) && NOT EXISTS { ?personOrRule x:learnedAbility ?ability } AS ?abilityMissing)
+      BIND(BOUND(?item) && !BOUND(?equipped) AS ?itemMissing)
+    } UNION {
+      ?rule x:requiresItem ?item .
+      OPTIONAL {
+        SELECT ?item (SUM(IF(?inStock, ?quantity, 0)) AS ?stockCount)
+                     (SUM(IF(?inStock, 0, ?quantity)) AS ?equippedCount)
+        WHERE {
+          { ?snapshot imp:stockSnapshot/x:hasStockEntry ?entry . BIND(true AS ?inStock) }
+          UNION { ?snapshot imp:hasSoldierState/x:hasLoadoutEntry ?entry . BIND(false AS ?inStock) }
+          ?entry x:ofItemType ?item ; x:quantity ?quantity .
+          FILTER(?quantity > 0)
+        }
+        GROUP BY ?item
+      }
+      BIND(COALESCE(?stockCount, 0) AS ?stockTotal)
+      BIND(COALESCE(?equippedCount, 0) AS ?equippedTotal)
+      OPTIONAL {
+        ?tech prog:unlocksItem ?item .
+        OPTIONAL { ?tech prog:hasAcquisitionPhase/prog:phaseCode ?techPhase }
+        BIND(COALESCE(?techPhase, "research_or_project") AS ?technologyPhase)
+        BIND(EXISTS { ?snapshot prog:completedTech ?tech } AS ?completed)
+        BIND(IF(?completed, "completed", "completion_unverified") AS ?status)
+        BIND(IF(?completed, "unlocked", "unlock_unverified") AS ?unlockStatus)
+        BIND("requirements_unverified" AS ?manufactureStatus)
+      }
+      BIND(IF(BOUND(?tech), "develop", "inventory") AS ?route)
+      BIND(IF(?stockTotal > 0, "verify_issue_compatibility",
+        IF(?equippedTotal > 0, "review_equipped_items",
+          IF(NOT EXISTS { ?snapshot imp:stockSnapshot [] }, "verify_stock_before_acquisition",
+            IF(!BOUND(?tech), "verify_acquisition_source",
+              IF(?completed, "verify_acquisition_requirements",
+                 "verify_research_status_and_prerequisites"))))) AS ?nextStep)
+    }
+  }
+}

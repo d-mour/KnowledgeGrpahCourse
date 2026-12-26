@@ -1,0 +1,82 @@
+# Что может сделать выбранный противник и как отряд от этого защищён?
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX view: <urn:xcom:view:>
+
+SELECT DISTINCT ?action ?actionTarget ?outcome ?resultKind ?coverage
+                ?confirmed ?conditional ?notFound ?catalogueGap
+                ?victim ?unit ?label ?targetStatus ?rule ?ruleStatus
+                ?actor ?actorUnit ?actorLabel ?matchStatus ?missing ?assumed ?established
+WHERE {
+  ?snapshot imp:selectedSquad ?squad .
+  FILTER EXISTS { ?squad x:hasMember ?someMember . ?snapshot imp:hasSoldierState ?someMember }
+  OPTIONAL {
+    ?threat x:hasAction ?action .
+    OPTIONAL {
+      {
+        ?action x:hasDirectOutcome ?outcome .
+        BIND("direct" AS ?outcomeKind)
+        BIND("not_applicable" AS ?coverage)
+      } UNION {
+        ?action x:mayCauseEffect ?outcome .
+        {
+          SELECT ?outcome (SUM(IF(?state = "confirmed", 1, 0)) AS ?confirmed)
+                          (SUM(IF(?state = "conditional", 1, 0)) AS ?conditional)
+                          (SUM(IF(?state = "not_found", 1, 0)) AS ?notFound)
+                          (SUM(IF(?state = "catalogue_gap", 1, 0)) AS ?catalogueGap)
+                          (COUNT(*) AS ?total)
+          WHERE {
+            { SELECT DISTINCT ?outcome WHERE { ?threat x:hasAction/x:mayCauseEffect ?outcome } }
+            ?snapshot imp:selectedSquad ?squad ; imp:hasSoldierState ?victim .
+            ?squad x:hasMember ?victim .
+            OPTIONAL {
+              GRAPH view:applicability {
+                ?summary view:forTarget ?victim ; view:relation x:preventsEffect ; view:effect ?outcome ;
+                         view:enemy ?threat ; view:forRule view:AllRules ; view:bestStatus ?best .
+              }
+            }
+            BIND(COALESCE(?best, "catalogue_gap") AS ?state)
+          } GROUP BY ?outcome
+        }
+        ?snapshot imp:selectedSquad ?squad ; imp:hasSoldierState ?victim .
+        ?squad x:hasMember ?victim .
+        ?victim imp:unitId ?unit .
+        OPTIONAL { ?victim rdfs:label ?label }
+        OPTIONAL {
+          GRAPH view:applicability {
+            ?summary view:forTarget ?victim ; view:relation x:preventsEffect ; view:effect ?outcome ;
+                     view:enemy ?threat ; view:forRule view:AllRules ; view:bestStatus ?best .
+          }
+        }
+        BIND(COALESCE(?best, "catalogue_gap") AS ?targetStatus)
+        BIND("effect" AS ?outcomeKind)
+        BIND(IF(?catalogueGap = ?total, "catalogue_gap",
+                IF(?confirmed = ?total, "all_confirmed",
+                   IF(?notFound = ?total, "no_carrier_found", "partial_or_conditional"))) AS ?coverage)
+        OPTIONAL {
+          ?rule a x:Countermeasure ; x:preventsEffect ?outcome ; x:addressesEnemyType ?threat .
+          OPTIONAL {
+            ?squad x:hasMember ?actor .
+            ?actor imp:unitId ?actorUnit .
+            GRAPH view:applicability {
+              ?match view:rule ?rule ; view:actor ?actor ; view:target ?victim ; view:status ?matchStatus .
+              OPTIONAL { ?match view:missing ?missing }
+              OPTIONAL { ?match view:assumed ?assumed }
+              OPTIONAL { ?match view:established ?established }
+            }
+            OPTIONAL { ?actor rdfs:label ?actorLabel }
+          }
+          GRAPH view:applicability {
+            ?report view:forTarget ?victim ; view:relation x:preventsEffect ; view:effect ?outcome ;
+                    view:enemy ?threat ; view:forRule ?rule ; view:bestStatus ?bestRule .
+          }
+        }
+        BIND(COALESCE(?bestRule, "catalogue_gap") AS ?ruleStatus)
+      }
+    }
+    OPTIONAL { ?action x:hasActionTarget ?actionTarget }
+  }
+  BIND(IF(!BOUND(?action), "no_action", COALESCE(?outcomeKind, "no_outcome")) AS ?resultKind)
+}
+ORDER BY ?action ?outcome ?unit ?rule ?actorUnit ?missing ?assumed ?established

@@ -1,0 +1,28 @@
+# Какие способности отряд потеряет при исключении выбранного бойца?
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?ability (COUNT(DISTINCT ?reserve) AS ?reserveCount)
+       (GROUP_CONCAT(?name; separator=", ") AS ?names)
+WHERE {
+  ?snapshot imp:selectedSquad ?squad ; imp:hasSoldierState ?soldier .
+  ?squad x:hasMember ?soldier .
+  ?soldier x:learnedAbility ?ability .
+
+  FILTER NOT EXISTS {
+    ?squad x:hasMember ?other .
+    ?other x:learnedAbility ?ability .
+    FILTER(?other != ?soldier)
+  }
+
+  OPTIONAL {
+    ?snapshot imp:hasSoldierState ?reserve .
+    ?reserve x:learnedAbility ?ability .
+    FILTER NOT EXISTS { ?squad x:hasMember ?reserve }
+    OPTIONAL { ?reserve rdfs:label ?name }
+  }
+}
+GROUP BY ?ability
+HAVING (BOUND(?ability))
+ORDER BY ?reserveCount ?ability

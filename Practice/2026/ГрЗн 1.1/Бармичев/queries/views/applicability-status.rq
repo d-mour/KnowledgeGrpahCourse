@@ -1,0 +1,10 @@
+# Определяет итоговый статус применимости способа.
+PREFIX view: <urn:xcom:view:>
+
+CONSTRUCT { ?match view:status ?status }
+WHERE {
+  GRAPH view:applicability {
+    ?match view:actor ?actor .
+    BIND(IF(EXISTS { ?match view:missing ?condition }, "conditional", "confirmed") AS ?status)
+  }
+}

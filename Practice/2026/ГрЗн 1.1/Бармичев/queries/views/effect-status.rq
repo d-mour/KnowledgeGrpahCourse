@@ -1,0 +1,32 @@
+# Выбирает лучший статус для цели по каждому способу и по эффекту в целом.
+PREFIX x: <https://example.org/xcom-wotc/readiness#>
+PREFIX imp: <https://example.org/xcom-wotc/import#>
+PREFIX view: <urn:xcom:view:>
+
+CONSTRUCT {
+  [] view:forTarget ?victim ; view:relation ?relation ; view:effect ?effect ;
+     view:enemy ?enemy ; view:forRule ?key ; view:bestStatus ?status .
+}
+WHERE {
+  SELECT ?victim ?relation ?effect ?enemy ?key
+         (IF(COUNT(?match) = 0, "not_found",
+             IF(SUM(IF(COALESCE(?state = "confirmed", false), 1, 0)) > 0,
+                "confirmed", "conditional")) AS ?status)
+  WHERE {
+    ?snapshot imp:selectedSquad ?squad ; imp:hasSoldierState ?victim .
+    ?squad x:hasMember ?victim .
+    VALUES ?relation { x:preventsEffect x:removesEffect }
+    ?rule a x:Countermeasure ; ?relation ?effect .
+    { VALUES ?enemy { view:AnyEnemy } } UNION { ?rule x:addressesEnemyType ?enemy }
+    OPTIONAL {
+      ?squad x:hasMember ?actor .
+      GRAPH view:applicability {
+        ?match view:rule ?rule ; view:actor ?actor ; view:target ?victim ; view:status ?state .
+      }
+      FILTER(?relation = x:preventsEffect || ?actor != ?victim)
+    }
+    VALUES ?level { "rule" "effect" }
+    BIND(IF(?level = "rule", ?rule, view:AllRules) AS ?key)
+  }
+  GROUP BY ?victim ?relation ?effect ?enemy ?key
+}
