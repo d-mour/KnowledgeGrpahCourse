@@ -1,0 +1,48 @@
+# Q8. Какие команды упали в мировом рейтинге HLTV за последние 90 дней,
+# не совершая переходов в этот период?
+#
+#   ?asOf             — дата анализа из --as-of 
+#   ?ninetyDaysBefore — asOf − 90 дней 
+#   ?baseDate         — дата последнего среза HLTVWorldRanking не позже ninetyDaysBefore
+#   ?endDate          — дата последнего среза HLTVWorldRanking не позже asOf
+
+PREFIX cs2: <http://www.semanticweb.org/cs2-transfers/ontology#>
+
+SELECT DISTINCT ?teamName
+WHERE {
+  # Место команды в базовом срезе рейтинга.
+  {
+    SELECT ?team ?baseRank
+    WHERE {
+      ?br a cs2:TeamRanking ;
+          cs2:rankingSystem cs2:HLTVWorldRanking ;
+          cs2:rankingDate ?baseDate ;
+          cs2:rankedTeam ?team ;
+          cs2:rankPosition ?baseRank .
+    }
+  }
+  # Место команды в конечном срезе рейтинга.
+  {
+    SELECT ?team ?endRank
+    WHERE {
+      ?er a cs2:TeamRanking ;
+          cs2:rankingSystem cs2:HLTVWorldRanking ;
+          cs2:rankingDate ?endDate ;
+          cs2:rankedTeam ?team ;
+          cs2:rankPosition ?endRank .
+    }
+  }
+  FILTER(?endRank > ?baseRank)
+  ?team cs2:teamName ?teamName .
+
+  # Команды, у которых был реальный переход в окне 90 дней.
+  MINUS {
+    ?tr a cs2:Transfer ;
+        cs2:transferKind ?k ;
+        cs2:transferDate ?d .
+    VALUES ?k { cs2:DirectTransfer cs2:FreeAgentSigning cs2:Loan cs2:ReturnFromLoan cs2:Release }
+    FILTER(?d > ?ninetyDaysBefore && ?d <= ?asOf)
+    { ?tr cs2:fromTeam ?team . } UNION { ?tr cs2:toTeam ?team . }
+  }
+}
+ORDER BY ?teamName

@@ -1,0 +1,30 @@
+# Q5. Какие игроки за последние полгода были оформлены как временные замены при
+# подтверждённом переходе в команду?
+#
+#   ?asOf            — дата анализа из --as-of
+#   ?sixMonthsBefore — asOf − 6 календарных месяцев
+
+PREFIX cs2: <http://www.semanticweb.org/cs2-transfers/ontology#>
+
+SELECT (MIN(?nick) AS ?playerNick)
+WHERE {
+  # Временные замены в окне, для которых есть подтверждённый переход в ту же команду.
+  ?m a cs2:SubstituteMembership ;
+     cs2:membershipPlayer ?player ;
+     cs2:membershipTeam ?team ;
+     cs2:membershipStart ?startDate .
+  FILTER(?startDate >= ?sixMonthsBefore && ?startDate <= ?asOf)
+
+  ?tr a cs2:Transfer ;
+      cs2:transferredPlayer ?player ;
+      cs2:toTeam ?team ;
+      cs2:transferDate ?transferDate ;
+      cs2:transferKind ?kind ;
+      cs2:hasEvidence ?ev .
+  VALUES ?kind { cs2:DirectTransfer cs2:FreeAgentSigning cs2:Loan cs2:ReturnFromLoan }
+  FILTER(?transferDate = ?startDate)
+
+  ?player cs2:nickname ?nick .
+}
+GROUP BY ?player
+ORDER BY ?playerNick

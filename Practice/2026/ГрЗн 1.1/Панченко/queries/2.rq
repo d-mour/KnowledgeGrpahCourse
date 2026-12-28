@@ -1,0 +1,49 @@
+# Q2. Какие игроки в 2026 году перешли между командами топ-20?
+#
+#   ?topDate — дата среза HLTVWorldRanking; топ-20 определяется по нему
+#              внутри запроса (подзапросы для ?from и ?to)
+
+PREFIX cs2: <http://www.semanticweb.org/cs2-transfers/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (MIN(?nick) AS ?playerNick)
+WHERE {
+  ?tr a cs2:Transfer ;
+      cs2:fromTeam ?from ;
+      cs2:toTeam ?to ;
+      cs2:transferredPlayer ?player ;
+      cs2:transferKind ?kind ;
+      cs2:transferDate ?transferDate ;
+      cs2:hasEvidence ?ev .
+  VALUES ?kind { cs2:DirectTransfer cs2:FreeAgentSigning cs2:Loan cs2:ReturnFromLoan }
+  FILTER(?transferDate >= "2026-01-01"^^xsd:date && ?transferDate <= "2026-12-31"^^xsd:date)
+
+  ?player cs2:nickname ?nick .
+
+  # Команда from входит в топ-20 среза ?topDate.
+  {
+    SELECT DISTINCT ?from
+    WHERE {
+      ?rf a cs2:TeamRanking ;
+          cs2:rankingSystem cs2:HLTVWorldRanking ;
+          cs2:rankingDate ?topDate ;
+          cs2:rankedTeam ?from ;
+          cs2:rankPosition ?fromRank .
+      FILTER(?fromRank <= 20)
+    }
+  }
+  # Команда to входит в топ-20 среза ?topDate.
+  {
+    SELECT DISTINCT ?to
+    WHERE {
+      ?rt a cs2:TeamRanking ;
+          cs2:rankingSystem cs2:HLTVWorldRanking ;
+          cs2:rankingDate ?topDate ;
+          cs2:rankedTeam ?to ;
+          cs2:rankPosition ?toRank .
+      FILTER(?toRank <= 20)
+    }
+  }
+}
+GROUP BY ?player
+ORDER BY ?playerNick

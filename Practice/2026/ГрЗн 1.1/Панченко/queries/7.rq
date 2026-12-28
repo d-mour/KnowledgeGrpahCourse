@@ -1,0 +1,30 @@
+# Q7. Какие команды выиграли турнир в течение 90 дней после подтверждённого перехода игрока?
+
+PREFIX cs2: <http://www.semanticweb.org/cs2-transfers/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?teamName
+WHERE {
+  # Подтверждённый реальный переход игрока в команду.
+  ?tr a cs2:Transfer ;
+      cs2:toTeam ?team ;
+      cs2:transferKind ?k ;
+      cs2:transferDate ?transferDate .
+  FILTER EXISTS { ?tr cs2:hasEvidence ?ev }
+  VALUES ?k { cs2:DirectTransfer cs2:FreeAgentSigning cs2:Loan cs2:ReturnFromLoan }
+
+  # Победа на турнире (место 1) с датой из публикации результата.
+  ?res a cs2:TournamentResult ;
+       cs2:resultTeam ?team ;
+       cs2:placement ?pl ;
+       rdfs:seeAlso ?pub .
+  FILTER(STR(?pl) = "1")
+  ?pub a cs2:Publication ;
+       cs2:statedDate ?winDate .
+
+  FILTER(?winDate > ?transferDate && ?winDate <= ?transferDate + "P90D"^^xsd:dayTimeDuration)
+
+  ?team cs2:teamName ?teamName .
+}
+ORDER BY ?teamName
