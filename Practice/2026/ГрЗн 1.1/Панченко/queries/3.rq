@@ -1,0 +1,38 @@
+# Q3. У каких команд топ-20 положительный баланс переходов за 2026 год и сколько
+# игроков пришло и ушло?
+#
+#   * ?topDate — дата последнего среза HLTVWorldRanking
+#   * направление задаёт UNION: входящие (toTeam) дают ?inP, исходящие (fromTeam) — ?outP
+
+PREFIX cs2: <http://www.semanticweb.org/cs2-transfers/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?rank ?teamName
+       (COUNT(DISTINCT ?inP) AS ?inCount)
+       (COUNT(DISTINCT ?outP) AS ?outCount)
+       (COUNT(DISTINCT ?inP) - COUNT(DISTINCT ?outP) AS ?balance)
+WHERE {
+  ?r a cs2:TeamRanking ;
+     cs2:rankingSystem cs2:HLTVWorldRanking ;
+     cs2:rankingDate ?topDate ;
+     cs2:rankedTeam ?team ;
+     cs2:rankPosition ?rank .
+  FILTER(?rank <= 20)
+  ?team cs2:teamName ?teamName .
+
+  OPTIONAL {
+    { ?tr cs2:toTeam ?team ; cs2:transferredPlayer ?inP . }
+    UNION
+    { ?tr cs2:fromTeam ?team ; cs2:transferredPlayer ?outP . }
+
+    ?tr a cs2:Transfer ;
+        cs2:transferKind ?kind ;
+        cs2:transferDate ?date .
+    VALUES ?kind { cs2:DirectTransfer cs2:FreeAgentSigning cs2:Loan cs2:ReturnFromLoan cs2:Release }
+    FILTER(?date >= "2026-01-01"^^xsd:date && ?date <= "2026-12-31"^^xsd:date)
+    FILTER EXISTS { ?tr cs2:hasEvidence ?ev }
+  }
+}
+GROUP BY ?rank ?teamName
+HAVING (COUNT(DISTINCT ?inP) > COUNT(DISTINCT ?outP))
+ORDER BY DESC(?balance) ?rank ?teamName

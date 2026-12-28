@@ -1,0 +1,44 @@
+# Q4. Какой путь прошёл игрок за последние два года
+#
+#   ?player         — IRI игрока, найденного по нику из --player;
+#   ?asOf           — дата анализа из --as-of;
+#   ?twoYearsBefore — asOf − 2 календарных года с ограничением дня месяца
+
+PREFIX cs2: <http://www.semanticweb.org/cs2-transfers/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?teamName ?startDate ?endDate ?transferKind
+WHERE {
+  ?m a cs2:RosterMembership ;
+     cs2:membershipPlayer ?player ;
+     cs2:membershipTeam ?team ;
+     cs2:membershipStart ?startDate .
+  OPTIONAL { ?m cs2:membershipEnd ?endDate . }
+  FILTER(
+    ?startDate <= ?asOf
+    && (!BOUND(?endDate) || ?endDate >= ?twoYearsBefore)
+  )
+  ?team cs2:teamName ?teamName .
+
+  OPTIONAL {
+    {
+      SELECT ?m (GROUP_CONCAT(DISTINCT ?label; separator=" / ") AS ?transferKind)
+      WHERE {
+        ?m cs2:membershipPlayer ?player ;
+           cs2:membershipTeam ?team ;
+           cs2:membershipStart ?startDate .
+        ?tr a cs2:Transfer ;
+            cs2:transferredPlayer ?player ;
+            cs2:toTeam ?team ;
+            cs2:transferDate ?startDate ;
+            cs2:transferKind ?k .
+        FILTER EXISTS { ?tr cs2:hasEvidence ?ev }
+        VALUES ?k { cs2:DirectTransfer cs2:FreeAgentSigning cs2:Loan cs2:ReturnFromLoan }
+        ?k rdfs:label ?label .
+        FILTER(LANG(?label) = "ru")
+      }
+      GROUP BY ?m
+    }
+  }
+}
+ORDER BY ?startDate ?teamName

@@ -1,0 +1,50 @@
+# Q1. В каких командах место в мировом рейтинге HLTV улучшилось хотя бы на одну
+# позицию в течение 30 дней после подтверждённого перехода игрока?
+
+PREFIX cs2: <http://www.semanticweb.org/cs2-transfers/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?teamName
+WHERE {
+  # Базовый срез: последний срез рейтинга HLTV по команде перехода не позже даты перехода.
+  {
+    SELECT ?tr ?team ?transferDate (MAX(?d) AS ?baseDate)
+    WHERE {
+      ?tr a cs2:Transfer ;
+          cs2:transferKind ?kind ;
+          cs2:transferDate ?transferDate ;
+          cs2:toTeam ?team .
+      FILTER EXISTS { ?tr cs2:hasEvidence ?ev }
+      VALUES ?kind { cs2:DirectTransfer cs2:FreeAgentSigning cs2:Loan cs2:ReturnFromLoan }
+
+      ?cr a cs2:TeamRanking ;
+          cs2:rankingSystem cs2:HLTVWorldRanking ;
+          cs2:rankedTeam ?team ;
+          cs2:rankingDate ?d .
+      FILTER(?d <= ?transferDate)
+    }
+    GROUP BY ?tr ?team ?transferDate
+  }
+
+  # Место команды в базовом срезе.
+  ?br a cs2:TeamRanking ;
+      cs2:rankingSystem cs2:HLTVWorldRanking ;
+      cs2:rankedTeam ?team ;
+      cs2:rankingDate ?baseDate ;
+      cs2:rankPosition ?baseRank .
+
+  # Улучшение хотя бы на одну позицию в течение 30 дней после перехода.
+  FILTER EXISTS {
+    ?pr a cs2:TeamRanking ;
+        cs2:rankingSystem cs2:HLTVWorldRanking ;
+        cs2:rankedTeam ?team ;
+        cs2:rankingDate ?postDate ;
+        cs2:rankPosition ?postRank .
+    FILTER(?postDate > ?transferDate
+           && ?postDate <= ?transferDate + "P30D"^^xsd:dayTimeDuration
+           && ?postRank < ?baseRank)
+  }
+
+  ?team cs2:teamName ?teamName .
+}
+ORDER BY ?teamName
