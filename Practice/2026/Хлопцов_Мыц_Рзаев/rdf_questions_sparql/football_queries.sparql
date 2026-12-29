@@ -1,0 +1,172 @@
+
+# 1. Какие команды побеждали на выезде, несмотря на более низкую позицию
+# в чемпионате и меньшую стоимость стартового состава по сравнению с соперником?
+PREFIX ex: <http://example.org/footballkg#>
+SELECT DISTINCT ?match ?team ?homeRank ?awayRank ?homeValue ?awayValue WHERE {
+    ?match ex:hasOutcome ex:AwayWin ;
+           ex:awayTeam/ex:teamName ?team ;
+           ex:homeContext/ex:lineupMarketValueEUR ?homeValue ;
+           ex:awayContext/ex:lineupMarketValueEUR ?awayValue .
+    ?match ex:homeContext/ex:standingBefore/ex:rank ?homeRank ;
+           ex:awayContext/ex:standingBefore/ex:rank ?awayRank .
+    FILTER(?awayRank > ?homeRank && ?awayValue < ?homeValue)
+}
+ORDER BY ?match
+
+# 2. В каких матчах букмекерский фаворит не смог победить, имея больше
+# изменений в стартовом составе и меньше дней отдыха, чем соперник?
+PREFIX ex: <http://example.org/footballkg#>
+SELECT DISTINCT ?match ?team ?changes ?otherChanges ?rest ?otherRest
+WHERE {
+    ?match ex:hasOutcome ?outcome ;
+           ex:consensusExpectation/ex:favouriteOutcome ?favourite .
+    FILTER(?outcome != ?favourite)
+    {
+        ?match ex:homeContext ?favContext ;
+               ex:awayContext ?otherContext ;
+               ex:consensusExpectation/ex:favouriteOutcome ex:HomeWin .
+    }
+    UNION
+    {
+        ?match ex:awayContext ?favContext ;
+               ex:homeContext ?otherContext ;
+               ex:consensusExpectation/ex:favouriteOutcome ex:AwayWin .
+    }
+    ?favContext ex:startersChanged ?changes ;
+                ex:restDays ?rest ;
+                ex:contextTeam/ex:teamName ?team .
+    ?otherContext ex:startersChanged ?otherChanges ;
+                  ex:restDays ?otherRest .
+    FILTER(?changes > ?otherChanges && ?rest < ?otherRest)
+}
+ORDER BY ?match
+
+# 3. Какие команды побеждали при букмекерской вероятности победы ниже 30%,
+# несмотря на меньшее количество ударов в створ, чем у соперника?
+SELECT DISTINCT ?match ?team ?probability
+                ?winnerShots ?opponentShots
+WHERE {{
+        ?match ex:hasOutcome ex:HomeWin ;
+               ex:homeTeam ?winner ;
+               ex:consensusExpectation/ex:probHome ?probability ;
+               ex:homeShotsOnTarget ?winnerShots ;
+               ex:awayShotsOnTarget ?opponentShots .
+    } UNION {
+        ?match ex:hasOutcome ex:AwayWin ;
+               ex:awayTeam ?winner ;
+               ex:consensusExpectation/ex:probAway ?probability ;
+               ex:awayShotsOnTarget ?winnerShots ;
+               ex:homeShotsOnTarget ?opponentShots . }
+    ?winner ex:teamName ?team .
+    FILTER(?probability < 0.30 &&
+           ?winnerShots < ?opponentShots)
+}
+ORDER BY ?match
+
+# 4. В каких сезонах наблюдалась наибольшая средняя ошибка букмекерских
+# прогнозов в матчах с участием команд из топ-5 чемпионата?
+PREFIX ex: <http://example.org/footballkg#>
+SELECT ?season ?label (AVG(?error) AS ?meanBrier) (COUNT(?match) AS ?matches) WHERE {
+    { SELECT DISTINCT ?match ?season ?error WHERE {
+        ?match ex:inSeason ?season .
+        ?match ex:homeContext/ex:standingBefore/ex:rank ?homeRank ;
+               ex:awayContext/ex:standingBefore/ex:rank ?awayRank .
+        ?match ex:hasDiscrepancy/ex:brierScore ?error .
+        FILTER(?homeRank <= 5 || ?awayRank <= 5)
+    } }
+    OPTIONAL { ?season ex:seasonLabel ?label }
+}
+GROUP BY ?season ?label
+ORDER BY DESC(?meanBrier) ?season
+
+# 5. В каких матчах букмекеры расходились в определении фаворита,
+# несмотря на значительную разницу в турнирных позициях команд?
+# Параметр: значительная разница — от 5 позиций (можно изменить VALUES).
+PREFIX ex: <http://example.org/footballkg#>
+SELECT DISTINCT ?match ?homeRank ?awayRank ?bookmaker1 ?favourite1 ?bookmaker2 ?favourite2 WHERE {
+    VALUES ?minRankGap { 5 }
+    ?match ex:homeContext/ex:standingBefore/ex:rank ?homeRank ;
+           ex:awayContext/ex:standingBefore/ex:rank ?awayRank .
+    FILTER(ABS(?homeRank - ?awayRank) >= ?minRankGap)
+    ?match ex:hasOdds ?quote1, ?quote2 .
+    ?quote1 ex:isClosing true ; ex:offeredBy ?bookmaker1 ;
+            ex:impliesExpectation/ex:favouriteOutcome ?favourite1 .
+    ?quote2 ex:isClosing true ; ex:offeredBy ?bookmaker2 ;
+            ex:impliesExpectation/ex:favouriteOutcome ?favourite2 .
+    FILTER NOT EXISTS { ?bookmaker1 ex:isAggregate true }
+    FILTER NOT EXISTS { ?bookmaker2 ex:isAggregate true }
+    FILTER(STR(?bookmaker1) < STR(?bookmaker2) && ?favourite1 != ?favourite2)
+}
+ORDER BY ?match ?bookmaker1 ?bookmaker2
+
+# 6. Какие футболисты стоимостью менее 15 млн евро участвовали в победных
+# матчах, где их команда имела букмекерскую вероятность победы ниже 30%?
+PREFIX ex: <http://example.org/footballkg#>
+SELECT DISTINCT ?match ?team ?player ?name ?value ?probability WHERE {
+    ?match ex:hasOutcome ?outcome ; ex:homeTeam ?home ; ex:awayTeam ?away .
+    FILTER(?outcome IN (ex:HomeWin, ex:AwayWin))
+    BIND(IF(?outcome = ex:HomeWin, ?home, ?away) AS ?winner)
+    ?winner ex:teamName ?team .
+    ?match ex:hasDiscrepancy/ex:probOfActualOutcome ?probability .
+    FILTER(?probability < 0.30)
+    ?match ex:matchDate ?date ; ex:hasAppearance ?appearance .
+    ?appearance ex:forTeam ?winner ; ex:byPlayer ?player .
+    ?player ex:playerName ?name ; ex:hasMarketValue ?record .
+    ?record ex:valueDate ?valuedOn ; ex:marketValueEUR ?value .
+    FILTER(?valuedOn <= ?date && ?value < 15000000)
+    FILTER NOT EXISTS {
+        ?player ex:hasMarketValue/ex:valueDate ?newer .
+        FILTER(?valuedOn < ?newer && ?newer <= ?date)
+    }
+}
+ORDER BY ?match ?player
+
+# 7. Какие команды проигрывали ответный матч сопернику, которого ранее
+# победили в том же сезоне, оставаясь при этом фаворитами букмекеров?
+PREFIX ex: <http://example.org/footballkg#>
+SELECT DISTINCT ?team ?firstMatch ?returnMatch WHERE {
+    ?firstMatch ex:inLeague ?league ; ex:inSeason ?season ; ex:matchDate ?firstDate ;
+                ex:homeTeam ?home ; ex:awayTeam ?away ; ex:hasOutcome ?firstOutcome .
+    ?returnMatch ex:inLeague ?league ; ex:inSeason ?season ; ex:matchDate ?returnDate ;
+                 ex:homeTeam ?away ; ex:awayTeam ?home ; ex:hasOutcome ?returnOutcome ;
+                 ex:consensusExpectation/ex:favouriteOutcome ?favourite .
+    FILTER(?firstDate < ?returnDate)
+    FILTER(?firstOutcome = ?returnOutcome && ?firstOutcome IN (ex:HomeWin, ex:AwayWin))
+    FILTER((?firstOutcome = ex:HomeWin && ?favourite = ex:AwayWin) ||
+           (?firstOutcome = ex:AwayWin && ?favourite = ex:HomeWin))
+    BIND(IF(?firstOutcome = ex:HomeWin, ?home, ?away) AS ?loser)
+    ?loser ex:teamName ?team .
+}
+ORDER BY ?returnMatch
+
+# 8. У каких команд средняя ошибка букмекерских прогнозов была выше
+# в матчах с высокой ротацией стартового состава и коротким периодом отдыха?
+# Параметры: от 3 изменений и не более 3 дней отдыха (можно изменить VALUES).
+PREFIX ex: <http://example.org/footballkg#>
+SELECT ?club ?team (?highSum / ?highMatches AS ?meanHighBrier)
+       (?otherSum / ?otherMatches AS ?meanOtherBrier) ?highMatches ?otherMatches
+WHERE {
+    {
+        SELECT ?club
+               (SUM(IF(?high, ?error, 0)) AS ?highSum)
+               (SUM(IF(?high, 0, ?error)) AS ?otherSum)
+               (SUM(IF(?high, 1, 0)) AS ?highMatches)
+               (SUM(IF(?high, 0, 1)) AS ?otherMatches)
+        WHERE {
+            {
+                SELECT DISTINCT ?match ?club ?high ?error WHERE {
+                    VALUES (?minChanges ?maxRest) { (3 3) }
+                    ?match (ex:homeContext|ex:awayContext) ?context .
+                    ?context ex:contextTeam ?club ; ex:startersChanged ?changes ; ex:restDays ?rest .
+                    ?match ex:hasDiscrepancy/ex:brierScore ?error .
+                    BIND((?changes >= ?minChanges && ?rest <= ?maxRest) AS ?high)
+                }
+            }
+        }
+        GROUP BY ?club
+    }
+    ?club ex:teamName ?team .
+    FILTER(?highMatches > 0 && ?otherMatches > 0 &&
+           ?highSum * ?otherMatches > ?otherSum * ?highMatches)
+}
+ORDER BY DESC(?meanHighBrier - ?meanOtherBrier) ?club
