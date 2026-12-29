@@ -1,0 +1,692 @@
+@prefix ex:   <http://example.org/footballkg#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/footballkg> a owl:Ontology ;
+    owl:versionInfo "2.3" ;
+    rdfs:label "Football market expectations ontology"@en ;
+    rdfs:comment "Онтология для анализа расхождений между ожиданиями букмекерского рынка и результатами матчей европейских футбольных лиг."@ru ;
+    rdfs:comment """Версия 2.2: классы сгруппированы в иерархию (Агент, Структура соревнования, Спортивное событие, Запись во времени, Рыночные данные, Результат анализа, Справочник) и добавлены определяемые классы, к которым reasoner сам относит объекты (матч с победой гостей, матч-сенсация, закрывающая котировка и др.)."""@ru .
+
+########################################################################
+# КЛАССЫ
+########################################################################
+
+ex:League a owl:Class ;
+    rdfs:label "League"@en, "Лига"@ru .
+
+ex:Season a owl:Class ;
+    rdfs:label "Season"@en, "Сезон"@ru ;
+    rdfs:comment "Календарный сезон (например 2023/24), общий для всех лиг. Участие конкретной команды в конкретной лиге в этом сезоне описывает TeamSeason."@ru .
+
+ex:Team a owl:Class ;
+    rdfs:label "Team"@en, "Команда"@ru .
+
+ex:TeamSeason a owl:Class ;
+    rdfs:label "TeamSeason"@en, "Участие команды в сезоне лиги"@ru ;
+    rdfs:comment "Связка «команда — лига — сезон». К ней привязываются турнирные положения."@ru .
+
+ex:Standing a owl:Class ;
+    rdfs:label "Standing"@en, "Положение в турнирной таблице"@ru ;
+    rdfs:comment "Снимок строки турнирной таблицы для команды на дату или после тура."@ru .
+
+ex:Player a owl:Class ;
+    rdfs:label "Player"@en, "Игрок"@ru .
+
+ex:Match a owl:Class ;
+    rdfs:label "Match"@en, "Матч"@ru .
+
+ex:Outcome a owl:Class ;
+    rdfs:label "Outcome"@en, "Исход матча"@ru ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:oneOf ( ex:HomeWin ex:Draw ex:AwayWin ) ] .
+
+ex:PreMatchContext a owl:Class ;
+    rdfs:label "PreMatchContext"@en, "Состояние команды перед матчем"@ru ;
+    rdfs:comment "Признаки одной команды на момент перед конкретным матчем. У каждого матча два контекста: хозяев и гостей. Используются для поиска характеристик, связанных с расхождениями."@ru .
+
+ex:Appearance a owl:Class ;
+    rdfs:label "Appearance"@en, "Участие игрока в матче (состав)"@ru .
+
+ex:Membership a owl:Class ;
+    rdfs:label "Membership"@en, "Принадлежность игрока клубу в период времени"@ru .
+
+ex:MarketValueRecord a owl:Class ;
+    rdfs:label "MarketValueRecord"@en, "Оценка рыночной стоимости игрока на дату"@ru .
+
+ex:Bookmaker a owl:Class ;
+    rdfs:label "Bookmaker"@en, "Букмекер"@ru .
+
+ex:OddsQuote a owl:Class ;
+    rdfs:label "OddsQuote"@en, "Котировка (коэффициенты букмекера на матч)"@ru .
+
+ex:MarketExpectation a owl:Class ;
+    rdfs:label "MarketExpectation"@en, "Ожидание рынка (вероятности исходов без маржи)"@ru .
+
+ex:ConsensusExpectation a owl:Class ;
+    rdfs:subClassOf ex:MarketExpectation ;
+    rdfs:label "ConsensusExpectation"@en, "Консенсусное ожидание рынка"@ru ;
+    rdfs:comment "Ожидание, полученное по нескольким котировкам (например по средним закрывающим коэффициентам). Именно с ним сравнивается фактический результат матча."@ru .
+
+ex:Discrepancy a owl:Class ;
+    rdfs:label "Discrepancy"@en, "Расхождение между ожиданием и результатом"@ru .
+
+ex:Source a owl:Class ;
+    rdfs:label "Source"@en, "Источник данных"@ru .
+
+# Непересекающиеся классы
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:League ex:Season ex:Team ex:TeamSeason ex:Standing
+                  ex:Player ex:Match ex:Outcome ex:PreMatchContext
+                  ex:Appearance ex:Membership ex:MarketValueRecord
+                  ex:Bookmaker ex:OddsQuote ex:MarketExpectation
+                  ex:Discrepancy ex:Source ) .
+
+# Три именованных исхода (попарно различны)
+ex:HomeWin a owl:NamedIndividual, ex:Outcome ; rdfs:label "Home win"@en, "Победа хозяев"@ru .
+ex:Draw    a owl:NamedIndividual, ex:Outcome ; rdfs:label "Draw"@en, "Ничья"@ru .
+ex:AwayWin a owl:NamedIndividual, ex:Outcome ; rdfs:label "Away win"@en, "Победа гостей"@ru .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( ex:HomeWin ex:Draw ex:AwayWin ) .
+
+# Три источника данных
+ex:Src_FootballDataCoUk a owl:NamedIndividual, ex:Source ; rdfs:label "football-data.co.uk" .
+ex:Src_Transfermarkt    a owl:NamedIndividual, ex:Source ; rdfs:label "Transfermarkt" .
+ex:Src_FootballDataOrg  a owl:NamedIndividual, ex:Source ; rdfs:label "football-data.org" .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( ex:Src_FootballDataCoUk ex:Src_Transfermarkt ex:Src_FootballDataOrg ) .
+
+########################################################################
+# ОБЪЕКТНЫЕ СВОЙСТВА (связи)
+########################################################################
+
+# --- Матч: лига, сезон, команды, исход ---
+ex:inLeague a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "in league"@en, "в лиге"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:League .
+
+ex:inSeason a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "in season"@en, "в сезоне"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:Season .
+
+ex:participant a owl:ObjectProperty ;
+    rdfs:label "participant"@en, "участник матча"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:Team .
+
+ex:homeTeam a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:participant ;
+    rdfs:label "home team"@en, "хозяева"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:Team .
+
+ex:awayTeam a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:participant ;
+    rdfs:label "away team"@en, "гости"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:Team .
+
+ex:hasOutcome a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has outcome"@en, "имеет исход"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:Outcome .
+
+ex:previousMatchHome a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "previous match of home team"@en, "предыдущий матч хозяев"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:Match .
+
+ex:previousMatchAway a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "previous match of away team"@en, "предыдущий матч гостей"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:Match .
+
+# --- Участие в сезоне и турнирные таблицы ---
+ex:teamSeasonTeam a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "team"@en, "команда"@ru ;
+    rdfs:domain ex:TeamSeason ; rdfs:range ex:Team .
+
+ex:teamSeasonLeague a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "league"@en, "лига"@ru ;
+    rdfs:domain ex:TeamSeason ; rdfs:range ex:League .
+
+ex:teamSeasonSeason a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "season"@en, "сезон"@ru ;
+    rdfs:domain ex:TeamSeason ; rdfs:range ex:Season .
+
+ex:hasStanding a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "has standing"@en, "имеет положение в таблице"@ru ;
+    rdfs:domain ex:TeamSeason ; rdfs:range ex:Standing ;
+    owl:inverseOf ex:standingOf .
+
+ex:standingOf a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "standing of"@en, "положение относится к"@ru ;
+    rdfs:domain ex:Standing ; rdfs:range ex:TeamSeason .
+
+# --- Состояние команды перед матчем ---
+ex:hasPreMatchContext a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "has pre-match context"@en, "имеет предматчевый контекст"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:PreMatchContext .
+
+ex:homeContext a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:hasPreMatchContext ;
+    rdfs:label "home context"@en, "контекст хозяев"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:PreMatchContext .
+
+ex:awayContext a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:hasPreMatchContext ;
+    rdfs:label "away context"@en, "контекст гостей"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:PreMatchContext .
+
+ex:contextTeam a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "context team"@en, "команда контекста"@ru ;
+    rdfs:domain ex:PreMatchContext ; rdfs:range ex:Team .
+
+ex:standingBefore a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "standing before match"@en, "положение в таблице перед матчем"@ru ;
+    rdfs:domain ex:PreMatchContext ; rdfs:range ex:Standing .
+
+ex:lastMatch a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "last match"@en, "последний сыгранный матч"@ru ;
+    rdfs:domain ex:PreMatchContext ; rdfs:range ex:Match .
+
+# --- Коэффициенты и ожидания рынка ---
+ex:hasOdds a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "has odds"@en, "имеет котировку"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:OddsQuote .
+
+ex:offeredBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "offered by"@en, "предложена букмекером"@ru ;
+    rdfs:domain ex:OddsQuote ; rdfs:range ex:Bookmaker .
+
+ex:impliesExpectation a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "implies expectation"@en, "задаёт ожидание рынка"@ru ;
+    rdfs:domain ex:OddsQuote ; rdfs:range ex:MarketExpectation .
+
+ex:consensusExpectation a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "consensus expectation"@en, "консенсусное ожидание"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:ConsensusExpectation .
+
+ex:derivedFromQuote a owl:ObjectProperty ;
+    rdfs:label "derived from quote"@en, "рассчитано по котировке"@ru ;
+    rdfs:domain ex:ConsensusExpectation ; rdfs:range ex:OddsQuote .
+
+ex:favouriteOutcome a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "favourite outcome"@en, "исход-фаворит"@ru ;
+    rdfs:comment "Исход с наибольшей вероятностью в данном ожидании."@ru ;
+    rdfs:domain ex:MarketExpectation ; rdfs:range ex:Outcome .
+
+ex:hasDiscrepancy a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "has discrepancy"@en, "имеет расхождение"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:Discrepancy .
+
+ex:measuredAgainst a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "measured against expectation"@en, "рассчитано относительно ожидания"@ru ;
+    rdfs:domain ex:Discrepancy ; rdfs:range ex:MarketExpectation .
+
+# --- Составы ---
+ex:hasAppearance a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "has appearance"@en, "имеет запись состава"@ru ;
+    rdfs:domain ex:Match ; rdfs:range ex:Appearance .
+
+ex:byPlayer a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "by player"@en, "игрок"@ru ;
+    rdfs:domain ex:Appearance ; rdfs:range ex:Player .
+
+ex:forTeam a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "for team"@en, "за команду"@ru ;
+    rdfs:domain ex:Appearance ; rdfs:range ex:Team .
+
+# --- Принадлежность игроков клубам и стоимость ---
+ex:hasMembership a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "has membership"@en, "имеет период в клубе"@ru ;
+    rdfs:domain ex:Player ; rdfs:range ex:Membership .
+
+ex:membershipTeam a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "membership team"@en, "клуб периода"@ru ;
+    rdfs:domain ex:Membership ; rdfs:range ex:Team .
+
+ex:hasMarketValue a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+    rdfs:label "has market value record"@en, "имеет оценку стоимости"@ru ;
+    rdfs:domain ex:Player ; rdfs:range ex:MarketValueRecord .
+
+# --- Происхождение данных (provenance) ---
+ex:fromSource a owl:ObjectProperty ;
+    rdfs:label "from source"@en, "получено из источника"@ru ;
+    rdfs:range ex:Source .
+
+########################################################################
+# СВОЙСТВА-ЗНАЧЕНИЯ
+########################################################################
+
+# --- League, Season ---
+ex:leagueName a owl:DatatypeProperty ;
+    rdfs:domain ex:League ; rdfs:range xsd:string ; rdfs:label "league name"@en .
+ex:leagueCode a owl:DatatypeProperty ;
+    rdfs:domain ex:League ; rdfs:range xsd:string ;
+    rdfs:comment "Код лиги, например E0 (АПЛ) в football-data.co.uk."@ru .
+ex:competitionCode a owl:DatatypeProperty ;
+    rdfs:domain ex:League ; rdfs:range xsd:string ;
+    rdfs:comment "Код соревнования в football-data.org, например PL."@ru .
+ex:country a owl:DatatypeProperty ;
+    rdfs:domain ex:League ; rdfs:range xsd:string .
+ex:seasonLabel a owl:DatatypeProperty ;
+    rdfs:domain ex:Season ; rdfs:range xsd:string ;
+    rdfs:comment "Например 2023/24."@ru .
+ex:startDate a owl:DatatypeProperty ;
+    rdfs:domain ex:Season ; rdfs:range xsd:dateTime .
+ex:endDate a owl:DatatypeProperty ;
+    rdfs:domain ex:Season ; rdfs:range xsd:dateTime .
+
+# --- Team ---
+ex:teamName a owl:DatatypeProperty ;
+    rdfs:domain ex:Team ; rdfs:range xsd:string ;
+    rdfs:comment "Каноническое название, выбранное в графе."@ru .
+ex:shortName a owl:DatatypeProperty ;
+    rdfs:domain ex:Team ; rdfs:range xsd:string .
+ex:tla a owl:DatatypeProperty ;
+    rdfs:domain ex:Team ; rdfs:range xsd:string ;
+    rdfs:comment "Трёхбуквенный код (football-data.org)."@ru .
+
+# Исходные названия и идентификаторы для сопоставления сущностей.
+# Стратегия: одна каноническая сущность, идентификаторы всех источников — её свойства.
+ex:nameInFootballDataCoUk a owl:DatatypeProperty ;
+    rdfs:domain ex:Team ; rdfs:range xsd:string ;
+    rdfs:comment "Название команды в CSV football-data.co.uk, например Man United."@ru .
+ex:idFootballDataOrg a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Идентификатор в football-data.org (команды, игрока или соревнования)."@ru .
+ex:idTransfermarkt a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Идентификатор в Transfermarkt (команды или игрока)."@ru .
+
+# --- Standing ---
+ex:asOfDate a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Standing ; rdfs:range xsd:dateTime ;
+    rdfs:comment "Дата, на которую зафиксировано положение."@ru .
+ex:asOfMatchday a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Standing ; rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "Номер тура, после которого зафиксировано положение (0 — до старта сезона)."@ru .
+ex:rank a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Standing ; rdfs:range xsd:positiveInteger ;
+    rdfs:label "rank"@en, "место"@ru .
+ex:playedGames a owl:DatatypeProperty ;
+    rdfs:domain ex:Standing ; rdfs:range xsd:nonNegativeInteger .
+ex:won a owl:DatatypeProperty ;
+    rdfs:domain ex:Standing ; rdfs:range xsd:nonNegativeInteger .
+ex:drawn a owl:DatatypeProperty ;
+    rdfs:domain ex:Standing ; rdfs:range xsd:nonNegativeInteger .
+ex:lost a owl:DatatypeProperty ;
+    rdfs:domain ex:Standing ; rdfs:range xsd:nonNegativeInteger .
+ex:points a owl:DatatypeProperty ;
+    rdfs:domain ex:Standing ; rdfs:range xsd:nonNegativeInteger .
+ex:goalsFor a owl:DatatypeProperty ;
+    rdfs:domain ex:Standing ; rdfs:range xsd:nonNegativeInteger .
+ex:goalsAgainst a owl:DatatypeProperty ;
+    rdfs:domain ex:Standing ; rdfs:range xsd:nonNegativeInteger .
+ex:goalDifference a owl:DatatypeProperty ;
+    rdfs:domain ex:Standing ; rdfs:range xsd:integer .
+
+# --- Player ---
+ex:playerName a owl:DatatypeProperty ;
+    rdfs:domain ex:Player ; rdfs:range xsd:string .
+ex:birthDate a owl:DatatypeProperty ;
+    rdfs:domain ex:Player ; rdfs:range xsd:dateTime .
+ex:position a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Основная позиция игрока (Player) или позиция в конкретном матче (Appearance)."@ru .
+
+# --- MarketValueRecord ---
+ex:valueDate a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:MarketValueRecord ; rdfs:range xsd:dateTime .
+ex:marketValueEUR a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:MarketValueRecord ; rdfs:range xsd:decimal ;
+    rdfs:comment "Рыночная стоимость игрока в евро на дату valueDate (Transfermarkt)."@ru .
+
+# --- Match ---
+ex:matchDate a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:dateTime .
+ex:kickoffTime a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:dateTime .
+ex:matchday a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:positiveInteger .
+ex:homeGoals a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger .
+ex:awayGoals a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger .
+ex:homeShots a owl:DatatypeProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger .
+ex:awayShots a owl:DatatypeProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger .
+ex:homeShotsOnTarget a owl:DatatypeProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger .
+ex:awayShotsOnTarget a owl:DatatypeProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger .
+ex:homeCorners a owl:DatatypeProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger .
+ex:awayCorners a owl:DatatypeProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger .
+ex:homeYellowCards a owl:DatatypeProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger .
+ex:awayYellowCards a owl:DatatypeProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger .
+ex:homeRedCards a owl:DatatypeProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger .
+ex:awayRedCards a owl:DatatypeProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger .
+
+# --- PreMatchContext (признаки для анализа расхождений) ---
+ex:formWindow a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:PreMatchContext ; rdfs:range xsd:positiveInteger ;
+    rdfs:comment "N — число последних матчей, по которым считается форма (например 5)."@ru .
+ex:formPoints a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:PreMatchContext ; rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "Очки за последние N матчей."@ru .
+ex:formGoalDifference a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:PreMatchContext ; rdfs:range xsd:integer ;
+    rdfs:comment "Разница мячей за последние N матчей."@ru .
+ex:restDays a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:PreMatchContext ; rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "Дней с предыдущего матча команды."@ru .
+ex:lineupMarketValueEUR a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:PreMatchContext ; rdfs:range xsd:decimal ;
+    rdfs:comment "Суммарная стоимость стартового состава на дату матча."@ru .
+ex:squadMarketValueEUR a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:PreMatchContext ; rdfs:range xsd:decimal ;
+    rdfs:comment "Суммарная стоимость всей заявки на дату матча."@ru .
+ex:startersChanged a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:PreMatchContext ; rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "Сколько игроков стартового состава изменилось относительно прошлого матча (ротация)."@ru .
+ex:avgStarterAge a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:PreMatchContext ; rdfs:range xsd:decimal ;
+    rdfs:comment "Средний возраст стартового состава на дату матча."@ru .
+
+# --- Appearance ---
+ex:isStarter a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Appearance ; rdfs:range xsd:boolean .
+ex:minutesPlayed a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Appearance ; rdfs:range xsd:nonNegativeInteger .
+
+# --- Membership ---
+ex:validFrom a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Membership ; rdfs:range xsd:dateTime .
+ex:validTo a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Membership ; rdfs:range xsd:dateTime ;
+    rdfs:comment "Отсутствует, если игрок до сих пор в клубе."@ru .
+
+# --- Bookmaker ---
+ex:bookmakerName a owl:DatatypeProperty ;
+    rdfs:domain ex:Bookmaker ; rdfs:range xsd:string .
+ex:bookmakerCode a owl:DatatypeProperty ;
+    rdfs:domain ex:Bookmaker ; rdfs:range xsd:string ;
+    rdfs:comment "Префикс столбцов в football-data.co.uk, например B365, PS, Avg, Max."@ru .
+ex:isAggregate a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Bookmaker ; rdfs:range xsd:boolean ;
+    rdfs:comment "true для агрегированных «букмекеров» football-data.co.uk (среднее и максимум по рынку)."@ru .
+
+# --- OddsQuote ---
+ex:oddsHome a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:OddsQuote ; rdfs:range xsd:decimal .
+ex:oddsDraw a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:OddsQuote ; rdfs:range xsd:decimal .
+ex:oddsAway a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:OddsQuote ; rdfs:range xsd:decimal .
+ex:isClosing a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:OddsQuote ; rdfs:range xsd:boolean ;
+    rdfs:comment "true для закрывающих коэффициентов (перед началом матча)."@ru .
+
+# --- MarketExpectation ---
+ex:probHome a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:MarketExpectation ; rdfs:range xsd:decimal .
+ex:probDraw a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:MarketExpectation ; rdfs:range xsd:decimal .
+ex:probAway a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:MarketExpectation ; rdfs:range xsd:decimal .
+ex:overround a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:MarketExpectation ; rdfs:range xsd:decimal ;
+    rdfs:comment "Маржа букмекера: сумма величин 1/коэффициент минус 1."@ru .
+ex:normalizationMethod a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:MarketExpectation ; rdfs:range xsd:string ;
+    rdfs:comment "Способ снятия маржи: proportional (деление на сумму) или shin (метод Шина)."@ru .
+
+# --- Discrepancy ---
+ex:probOfActualOutcome a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Discrepancy ; rdfs:range xsd:decimal ;
+    rdfs:comment "Вероятность, которую рынок давал фактическому исходу."@ru .
+ex:brierScore a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Discrepancy ; rdfs:range xsd:decimal ;
+    rdfs:comment "Сумма квадратов разностей прогноза и факта по трём исходам (от 0 до 2)."@ru .
+ex:logLoss a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Discrepancy ; rdfs:range xsd:decimal ;
+    rdfs:comment "Минус натуральный логарифм probOfActualOutcome."@ru .
+ex:upsetThreshold a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Discrepancy ; rdfs:range xsd:decimal ;
+    rdfs:comment "Порог вероятности, ниже которого исход считается сенсацией."@ru .
+ex:isUpset a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Discrepancy ; rdfs:range xsd:boolean ;
+    rdfs:comment "true, если probOfActualOutcome < upsetThreshold."@ru .
+ex:favouriteWon a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Discrepancy ; rdfs:range xsd:boolean ;
+    rdfs:comment "true, если фактический исход совпал с исходом-фаворитом."@ru .
+
+########################################################################
+# ОГРАНИЧЕНИЯ
+########################################################################
+
+# Матч: ровно одна команда хозяев, одна гостей, одна дата, одна лига, один сезон
+ex:Match rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ex:homeTeam ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:Team ] ,
+    [ a owl:Restriction ; owl:onProperty ex:awayTeam ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:Team ] ,
+    [ a owl:Restriction ; owl:onProperty ex:inLeague ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:League ] ,
+    [ a owl:Restriction ; owl:onProperty ex:inSeason ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:Season ] ,
+    [ a owl:Restriction ; owl:onProperty ex:matchDate ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+    [ a owl:Restriction ; owl:onProperty ex:hasPreMatchContext ;
+      owl:maxQualifiedCardinality "2"^^xsd:nonNegativeInteger ; owl:onClass ex:PreMatchContext ] .
+
+# Команда не может играть сама с собой
+ex:homeTeam owl:propertyDisjointWith ex:awayTeam .
+ex:homeContext owl:propertyDisjointWith ex:awayContext .
+
+# Обязательные связи у вспомогательных сущностей
+ex:TeamSeason rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ex:teamSeasonTeam ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:Team ] ,
+    [ a owl:Restriction ; owl:onProperty ex:teamSeasonLeague ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:League ] ,
+    [ a owl:Restriction ; owl:onProperty ex:teamSeasonSeason ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:Season ] .
+
+ex:Standing rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ex:standingOf ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:TeamSeason ] .
+
+ex:PreMatchContext rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ex:contextTeam ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:Team ] .
+
+ex:Appearance rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ex:byPlayer ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:Player ] ,
+    [ a owl:Restriction ; owl:onProperty ex:forTeam ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:Team ] .
+
+ex:OddsQuote rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ex:offeredBy ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:Bookmaker ] .
+
+ex:Discrepancy rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ex:measuredAgainst ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:MarketExpectation ] .
+
+ex:ConsensusExpectation rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ex:derivedFromQuote ;
+      owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ex:OddsQuote ] .
+
+########################################################################
+# ИЕРАРХИЯ КЛАССОВ: ГРУППЫ ВЕРХНЕГО УРОВНЯ
+########################################################################
+
+ex:Agent a owl:Class ;
+    rdfs:label "Agent"@en, "Агент (участник деятельности)"@ru ;
+    rdfs:comment "Тот, кто действует в предметной области: организации и люди."@ru .
+ex:Organization a owl:Class ; rdfs:subClassOf ex:Agent ;
+    rdfs:label "Organization"@en, "Организация"@ru .
+ex:Person a owl:Class ; rdfs:subClassOf ex:Agent ;
+    rdfs:label "Person"@en, "Человек"@ru .
+[] a owl:AllDisjointClasses ; owl:members ( ex:Organization ex:Person ) .
+
+ex:CompetitionStructure a owl:Class ;
+    rdfs:label "CompetitionStructure"@en, "Структура соревнования"@ru ;
+    rdfs:comment "Лиги, сезоны и участие команд в них."@ru .
+
+ex:SportsEvent a owl:Class ;
+    rdfs:label "SportsEvent"@en, "Спортивное событие"@ru .
+
+ex:TemporalRecord a owl:Class ;
+    rdfs:label "TemporalRecord"@en, "Запись, привязанная ко времени"@ru ;
+    rdfs:comment "Факты, которые зависят от времени или контекста и поэтому оформлены отдельными сущностями (n-арные отношения): положение в таблице, период в клубе, стоимость на дату, участие в матче, состояние перед матчем."@ru .
+
+ex:MarketData a owl:Class ;
+    rdfs:label "MarketData"@en, "Рыночные данные"@ru ;
+    rdfs:comment "Коэффициенты букмекеров и полученные из них ожидания рынка."@ru .
+
+ex:AnalysisResult a owl:Class ;
+    rdfs:label "AnalysisResult"@en, "Результат анализа"@ru ;
+    rdfs:comment "Величины, вычисленные для ответа на исследовательский вопрос."@ru .
+
+ex:ReferenceEntity a owl:Class ;
+    rdfs:label "ReferenceEntity"@en, "Справочная сущность"@ru ;
+    rdfs:comment "Фиксированные справочники: исходы матча, источники данных."@ru .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:Agent ex:CompetitionStructure ex:SportsEvent ex:TemporalRecord
+                  ex:MarketData ex:AnalysisResult ex:ReferenceEntity ) .
+
+# Размещение исходных классов в группах
+ex:Team              rdfs:subClassOf ex:Organization .
+ex:Bookmaker         rdfs:subClassOf ex:Organization .
+ex:Player            rdfs:subClassOf ex:Person .
+ex:League            rdfs:subClassOf ex:CompetitionStructure .
+ex:Season            rdfs:subClassOf ex:CompetitionStructure .
+ex:TeamSeason        rdfs:subClassOf ex:CompetitionStructure .
+ex:Match             rdfs:subClassOf ex:SportsEvent .
+ex:Standing          rdfs:subClassOf ex:TemporalRecord .
+ex:Membership        rdfs:subClassOf ex:TemporalRecord .
+ex:MarketValueRecord rdfs:subClassOf ex:TemporalRecord .
+ex:Appearance        rdfs:subClassOf ex:TemporalRecord .
+ex:PreMatchContext   rdfs:subClassOf ex:TemporalRecord .
+ex:OddsQuote         rdfs:subClassOf ex:MarketData .
+ex:MarketExpectation rdfs:subClassOf ex:MarketData .
+ex:Discrepancy       rdfs:subClassOf ex:AnalysisResult .
+ex:Outcome           rdfs:subClassOf ex:ReferenceEntity .
+ex:Source            rdfs:subClassOf ex:ReferenceEntity .
+
+########################################################################
+# ОПРЕДЕЛЯЕМЫЕ КЛАССЫ (reasoner сам относит к ним объекты)
+########################################################################
+
+# --- Матчи по исходу ---
+ex:HomeWinMatch a owl:Class ; rdfs:subClassOf ex:Match ;
+    rdfs:label "HomeWinMatch"@en, "Матч с победой хозяев"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( ex:Match
+        [ a owl:Restriction ; owl:onProperty ex:hasOutcome ; owl:hasValue ex:HomeWin ] ) ] .
+ex:DrawMatch a owl:Class ; rdfs:subClassOf ex:Match ;
+    rdfs:label "DrawMatch"@en, "Матч, закончившийся вничью"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( ex:Match
+        [ a owl:Restriction ; owl:onProperty ex:hasOutcome ; owl:hasValue ex:Draw ] ) ] .
+ex:AwayWinMatch a owl:Class ; rdfs:subClassOf ex:Match ;
+    rdfs:label "AwayWinMatch"@en, "Матч с победой гостей"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( ex:Match
+        [ a owl:Restriction ; owl:onProperty ex:hasOutcome ; owl:hasValue ex:AwayWin ] ) ] .
+[] a owl:AllDisjointClasses ; owl:members ( ex:HomeWinMatch ex:DrawMatch ex:AwayWinMatch ) .
+
+# --- Матчи, где рынок ошибся ---
+ex:FavouriteFailedMatch a owl:Class ; rdfs:subClassOf ex:Match ;
+    rdfs:label "FavouriteFailedMatch"@en, "Матч, где фаворит не выиграл"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( ex:Match
+        [ a owl:Restriction ; owl:onProperty ex:hasDiscrepancy ; owl:someValuesFrom ex:FavouriteFailure ] ) ] .
+ex:UpsetMatch a owl:Class ; rdfs:subClassOf ex:FavouriteFailedMatch ;
+    rdfs:label "UpsetMatch"@en, "Матч-сенсация"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( ex:Match
+        [ a owl:Restriction ; owl:onProperty ex:hasDiscrepancy ; owl:someValuesFrom ex:Upset ] ) ] .
+
+# --- Расхождения ---
+ex:FavouriteFailure a owl:Class ; rdfs:subClassOf ex:Discrepancy ;
+    rdfs:label "FavouriteFailure"@en, "Расхождение: фаворит не выиграл"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( ex:Discrepancy
+        [ a owl:Restriction ; owl:onProperty ex:favouriteWon ; owl:hasValue false ] ) ] .
+ex:Upset a owl:Class ; rdfs:subClassOf ex:FavouriteFailure ;
+    rdfs:label "Upset"@en, "Сенсация"@ru ;
+    rdfs:comment "Фактическому исходу рынок давал вероятность ниже порога. Такой исход никогда не бывает фаворитом, поэтому сенсация — частный случай поражения фаворита."@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( ex:Discrepancy
+        [ a owl:Restriction ; owl:onProperty ex:isUpset ; owl:hasValue true ] ) ] .
+
+# --- Рыночные данные ---
+ex:ClosingQuote a owl:Class ; rdfs:subClassOf ex:OddsQuote ;
+    rdfs:label "ClosingQuote"@en, "Закрывающая котировка"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( ex:OddsQuote
+        [ a owl:Restriction ; owl:onProperty ex:isClosing ; owl:hasValue true ] ) ] .
+ex:AggregateBookmaker a owl:Class ; rdfs:subClassOf ex:Bookmaker ;
+    rdfs:label "AggregateBookmaker"@en, "Агрегированный букмекер (среднее/максимум по рынку)"@ru ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( ex:Bookmaker
+        [ a owl:Restriction ; owl:onProperty ex:isAggregate ; owl:hasValue true ] ) ] .
+
+
+########################################################################
+
+# Производные свойства v2.3
+
+# Схема новых свойств и правила их значения.
+
+@prefix ex:   <http://example.org/footballkg#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# These links are materialized from homeTeam/awayTeam and hasOutcome.
+# A draw has neither a winning nor a losing team.
+ex:winningTeam a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Match ; rdfs:range ex:Team ;
+    rdfs:label "winning team"@en, "команда-победитель"@ru ;
+    rdfs:comment "Производная связь: homeTeam при HomeWin, awayTeam при AwayWin; не задаётся для ничьей. Заполняется при загрузке данных."@ru ;
+    owl:propertyDisjointWith ex:losingTeam .
+
+ex:losingTeam a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Match ; rdfs:range ex:Team ;
+    rdfs:label "losing team"@en, "проигравшая команда"@ru ;
+    rdfs:comment "Производная связь: awayTeam при HomeWin, homeTeam при AwayWin; не задаётся для ничьей."@ru .
+
+# These are projections of the existing two team contexts in a match.
+# No favouriteContext is assigned if the consensus favours a draw.
+ex:favouriteContext a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:hasPreMatchContext ;
+    rdfs:domain ex:Match ; rdfs:range ex:PreMatchContext ;
+    rdfs:label "favourite team context"@en, "контекст команды-фаворита"@ru ;
+    rdfs:comment "Производная связь на homeContext при consensus favouriteOutcome=HomeWin или awayContext при AwayWin. Для Draw отсутствует."@ru .
+
+ex:opponentContext a owl:ObjectProperty, owl:FunctionalProperty,
+        owl:SymmetricProperty, owl:IrreflexiveProperty ;
+    rdfs:domain ex:PreMatchContext ; rdfs:range ex:PreMatchContext ;
+    rdfs:label "opponent context"@en, "контекст соперника"@ru ;
+    rdfs:comment "Связывает две стороны одного матча. При материализации создаются обе направленные связи."@ru .
+
+# Only the discrepancy measured against the match's consensus, not an arbitrary quote.
+ex:consensusDiscrepancy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:subPropertyOf ex:hasDiscrepancy ;
+    rdfs:domain ex:Match ; rdfs:range ex:Discrepancy ;
+    rdfs:label "consensus discrepancy"@en, "ошибка консенсусного прогноза"@ru ;
+    rdfs:comment "Производное под-свойство hasDiscrepancy, если discrepancy/measuredAgainst совпадает с consensusExpectation матча."@ru .
+
+# Match-wide outcome-relative shots complement the original home/away data.
+ex:winnerShotsOnTarget a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "winner shots on target"@en, "удары победителя в створ"@ru ;
+    rdfs:comment "Производная статистика: homeShotsOnTarget при HomeWin, awayShotsOnTarget при AwayWin."@ru .
+
+ex:loserShotsOnTarget a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain ex:Match ; rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "loser shots on target"@en, "удары проигравшего в створ"@ru ;
+    rdfs:comment "Производная статистика: awayShotsOnTarget при HomeWin, homeShotsOnTarget при AwayWin."@ru .
